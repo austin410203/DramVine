@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "品飲手帳";
+"CFBundleName" = "品飲手帳";
+"NSCameraUsageDescription" = "需要使用相機拍攝酒標，讓 AI 辨識酒款並記錄品飲。";
+"NSPhotoLibraryUsageDescription" = "需要讀取照片，選擇酒標照片加入品飲記錄。";

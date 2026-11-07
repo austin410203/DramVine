@@ -1,0 +1,47 @@
+name: DramVine
+options:
+  bundleIdPrefix: com.austin410203
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: zh-Hant
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    GENERATE_INFOPLIST_FILE: NO
+targets:
+  DramVine:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources/data
+        type: folder
+        buildPhase: resources
+      - path: Resources/img
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.austin410203.dramvine
+        PRODUCT_NAME: DramVine
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: 品飲手帳
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: zh-Hant
+        CFBundleLocalizations: [zh-Hant, en, ja, ko, es]
+        UILaunchScreen:
+          UIColorName: LaunchBG
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: 需要使用相機拍攝酒標，讓 AI 辨識酒款並記錄品飲。
+        NSPhotoLibraryUsageDescription: 需要讀取照片，選擇酒標照片加入品飲記錄。

@@ -3,3 +3,5 @@ node_modules/
 .dev.vars
 _art/raw/
 *.log
+ios/Resources/
+ios/*.xcodeproj/

@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "테이스팅 노트";
+"CFBundleName" = "테이스팅 노트";
+"NSCameraUsageDescription" = "라벨을 촬영해 AI가 술을 식별하고 테이스팅을 기록하기 위해 카메라를 사용합니다.";
+"NSPhotoLibraryUsageDescription" = "라벨 사진을 테이스팅 기록에 추가하기 위해 사진에 접근합니다.";

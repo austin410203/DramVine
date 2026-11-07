@@ -1,0 +1,160 @@
+# 品飲手帳 iOS（原生 SwiftUI，ios/）：在雲端 Mac 建置（這台是 Windows，沒有 Xcode）
+#  - mode=sim：編成模擬器版（不簽名）→ 開起來截圖（圖鑑、條目、記錄表單、手帳、記錄頁、侍酒師、五語）→ artifact ios-sim
+#  - mode=testflight：封存、Xcode 雲端簽名、上傳 TestFlight
+# TestFlight 需要 repo secrets：APPLE_TEAM_ID、ASC_KEY_ID、ASC_ISSUER_ID、ASC_KEY_P8（App Store Connect API 金鑰，Admin 角色）
+# 規則：repo 是 private 時，跑之前先改成 public，跑完改回 private（不花 Actions 付費分鐘數）。
+name: iOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: sim / testflight
+        type: choice
+        options: [sim, testflight]
+        default: sim
+      runner:
+        description: macOS runner（arm64 排不到機器時改 macos-15-intel）
+        type: choice
+        options: [macos-15, macos-15-intel]
+        default: macos-15
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  BUNDLE: com.austin410203.dramvine
+
+jobs:
+  sim:
+    if: inputs.mode == 'sim'
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Xcode 26
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
+          xcodebuild -version
+      - run: bash ios/prepare.sh
+      - run: brew install xcodegen && cd ios && xcodegen generate
+      - name: Build for the simulator
+        run: |
+          xcodebuild -project ios/DramVine.xcodeproj -scheme DramVine -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 || true
+          grep -E "error:|warning: unre|BUILD " build.log | head -150
+          test -f build/Build/Products/Debug-iphonesimulator/DramVine.app/DramVine && ! grep -q "BUILD FAILED" build.log
+      - name: Run and take screenshots
+        run: |
+          mkdir -p ci-out
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          devs = json.load(sys.stdin)['devices']
+          for rt in sorted(devs, reverse=True):
+              if 'iOS' in rt:
+                  for d in devs[rt]:
+                      if d['name'].startswith('iPhone') and 'Pro' in d['name']:
+                          print(d['udid']); sys.exit()
+          ")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/DramVine.app
+          shot() {   # 參數：檔名 秒數 [啟動參數…]
+            name=$1; secs=$2; shift 2
+            xcrun simctl launch --console-pty "$UDID" "$BUNDLE" "$@" > ci-out/console_$name.log 2>&1 &
+            sleep "$secs"; xcrun simctl io "$UDID" screenshot ci-out/$name.png
+            xcrun simctl terminate "$UDID" "$BUNDLE" || true; sleep 2
+          }
+          shot 01_gate 12 --lang zh
+          shot 02_explore 10 --ageok --lang zh --drink wine
+          shot 03_explore_white 8 --ageok --lang zh --drink white
+          shot 04_entry 9 --ageok --lang zh --entry how-to-taste
+          shot 05_entry_whisky 9 --ageok --lang zh --entry islay
+          shot 06_record 9 --ageok --lang zh --record wine
+          shot 07_journal 10 --ageok --demo --lang zh --tab journal
+          shot 08_note 10 --ageok --lang zh --note
+          shot 09_ask 8 --ageok --lang zh --tab ask
+          shot 10_me 8 --ageok --lang zh --tab me
+          shot 11_explore_en 8 --ageok --lang en --drink whisky
+          shot 12_record_ja 8 --ageok --lang ja --record white
+          shot 13_journal_ko 8 --ageok --lang ko --tab journal
+          shot 14_entry_es 8 --ageok --lang es --entry chardonnay
+          cat ci-out/console_*.log | tr -d '\r' | grep -iE "DRAMVINE|fatal|error" | head -60 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-sim
+          path: |
+            ci-out
+            build.log
+          if-no-files-found: ignore
+
+  testflight:
+    if: inputs.mode == 'testflight'
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Xcode 26
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
+          xcodebuild -version
+      - run: bash ios/prepare.sh
+      - run: brew install xcodegen && cd ios && xcodegen generate
+      - name: Write App Store Connect key
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          K="$RUNNER_TEMP/keys/AuthKey.p8"
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' | sed '/^[[:space:]]*$/d' > "$K"
+          if ! grep -q 'BEGIN PRIVATE KEY' "$K"; then
+            { echo '-----BEGIN PRIVATE KEY-----'; tr -d ' \n' < "$K" | fold -w 64; echo; echo '-----END PRIVATE KEY-----'; } > "$K.tmp" && mv "$K.tmp" "$K"
+          fi
+          openssl pkey -in "$K" -noout || { echo "::error::ASC_KEY_P8 is not a valid private key"; exit 1; }
+      - name: Archive
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID || '69a6de98-2fa2-47e3-e053-5b8c7c11a4d1' }}
+        run: |
+          xcodebuild -project ios/DramVine.xcodeproj -scheme DramVine -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/App.xcarchive archive \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey.p8" \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" > archive.log 2>&1 || true
+          grep -E "error:|ARCHIVE " archive.log | head -60
+          test -d build/App.xcarchive && ! grep -q "ARCHIVE FAILED" archive.log
+      - name: Export and upload to TestFlight
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID || '69a6de98-2fa2-47e3-e053-5b8c7c11a4d1' }}
+        run: |
+          cat > ExportOptions.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath build/App.xcarchive -exportPath build/export \
+            -exportOptionsPlist ExportOptions.plist -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey.p8" \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" | tail -n 60
+      - name: Remove the API key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: testflight-log
+          path: archive.log
+          if-no-files-found: ignore

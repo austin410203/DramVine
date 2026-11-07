@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Cuaderno de Cata";
+"CFBundleName" = "Cuaderno de Cata";
+"NSCameraUsageDescription" = "La cámara se usa para fotografiar etiquetas y que la IA identifique la botella para tus notas de cata.";
+"NSPhotoLibraryUsageDescription" = "El acceso a fotos te permite añadir la foto de la etiqueta a tus notas de cata.";

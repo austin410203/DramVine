@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "テイスティング手帳";
+"CFBundleName" = "テイスティング手帳";
+"NSCameraUsageDescription" = "ラベルを撮影してAIで銘柄を識別し、テイスティングを記録するためにカメラを使用します。";
+"NSPhotoLibraryUsageDescription" = "ラベルの写真をテイスティング記録に追加するために写真を読み込みます。";

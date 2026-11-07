@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Dram & Vine";
+"CFBundleName" = "Dram & Vine";
+"NSCameraUsageDescription" = "The camera is used to photograph wine and whisky labels so AI can identify the bottle for your tasting notes.";
+"NSPhotoLibraryUsageDescription" = "Photo access lets you add a label photo to your tasting notes.";
