@@ -22,6 +22,6 @@ Native SwiftUI app written for this product. The watercolour illustrations and i
 LANGUAGES
 Traditional Chinese, English, Japanese, Korean and Spanish, chosen from the device language (others fall back to English).
 
-Privacy policy: https://dramvine.austin410203.workers.dev/legal/privacy.html
-Support: https://dramvine.austin410203.workers.dev/legal/support.html
+Privacy policy: https://dramvine.austin410203.workers.dev/legal/privacy
+Support: https://dramvine.austin410203.workers.dev/legal/support
 Contact: hello@emptyoffice.app

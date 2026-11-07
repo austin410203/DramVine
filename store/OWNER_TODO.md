@@ -15,7 +15,7 @@ App Store Connect → App → 品飲手帳 Dram & Vine（6831868104）。以下�
 | 識別碼 | 裝置 ID | App 產生的隨機碼，只用來算每日 AI 次數 |
 | 診斷 | 其他診斷資料 | AI 失敗時送錯誤代碼與機型 |
 
-全部填完 → 右上「**發佈**」。隱私權政策網址已填：https://dramvine.austin410203.workers.dev/legal/privacy.html
+全部填完 → 右上「**發佈**」。隱私權政策網址已填：https://dramvine.austin410203.workers.dev/legal/privacy
 
 ## 2. 年齡分級（App 資訊 → 年齡分級 → 編輯）
 - 酒精、菸草或藥物的使用或相關內容：**頻繁／強烈**（整個 App 都在講酒）

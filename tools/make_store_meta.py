@@ -42,7 +42,7 @@ AI 功能免費使用，每人每天有次數上限（「我的」頁面看得�
 繁體中文、English、日本語、한국어、Español
 
 本 App 僅供已達法定飲酒年齡者使用。飲酒過量，有害健康。
-隱私權政策：%s/privacy.html''' % BASE)
+隱私權政策：%s/privacy''' % BASE)
 
 L['en-US'] = dict(
     name='Dram & Vine: Tasting Journal',
@@ -80,7 +80,7 @@ AI features are free with a daily limit per person (shown on the Me tab), reset 
 繁體中文、English、日本語、한국어、Español
 
 For people of legal drinking age only. Please drink responsibly.
-Privacy Policy: %s/privacy.html''' % BASE)
+Privacy Policy: %s/privacy''' % BASE)
 
 L['ja'] = dict(
     name='テイスティング手帳 Dram & Vine',
@@ -118,7 +118,7 @@ AI 機能は無料で、1 人 1 日の回数上限があります（「マイペ
 繁體中文、English、日本語、한국어、Español
 
 お酒は法定年齢になってから。飲酒は適量を。
-プライバシーポリシー：%s/privacy.html#ja''' % BASE)
+プライバシーポリシー：%s/privacy#ja''' % BASE)
 
 L['ko'] = dict(
     name='테이스팅 노트 Dram & Vine',
@@ -156,7 +156,7 @@ AI 기능은 무료이며 1인 1일 사용 한도가 있어요('내 정보'에�
 繁體中文、English、日本語、한국어、Español
 
 법정 음주 연령 이상만 이용하세요. 지나친 음주는 건강에 해롭습니다.
-개인정보 처리방침: %s/privacy.html#ko''' % BASE)
+개인정보 처리방침: %s/privacy#ko''' % BASE)
 
 ES = dict(
     name='Dram & Vine: Cuaderno de Cata',
@@ -194,7 +194,7 @@ Las funciones de IA son gratuitas con un límite diario por persona (visible en 
 繁體中文、English、日本語、한국어、Español
 
 Solo para personas con la edad legal para beber. Bebe con moderación.
-Política de privacidad: %s/privacy.html#es''' % BASE)
+Política de privacidad: %s/privacy#es''' % BASE)
 L['es-ES'] = ES
 L['es-MX'] = dict(ES, subtitle='Tu sumiller IA de bolsillo')
 
@@ -203,8 +203,8 @@ anchor = {'zh-Hant': 'zh', 'en-US': 'en', 'ja': 'ja', 'ko': 'ko', 'es-ES': 'es',
 LIMITS = {'name': 30, 'subtitle': 30, 'keywords': 100, 'promotionalText': 170, 'description': 4000}
 ok = True
 for loc, d in L.items():
-    d['privacyUrl'] = f'{BASE}/privacy.html#{anchor[loc]}'
-    d['supportUrl'] = f'{BASE}/support.html#{anchor[loc]}'
+    d['privacyUrl'] = f'{BASE}/privacy#{anchor[loc]}'
+    d['supportUrl'] = f'{BASE}/support#{anchor[loc]}'
     d['marketingUrl'] = 'https://emptyoffice.app/'
     d['shots'] = SHOTS[loc]
     for k, n in LIMITS.items():
