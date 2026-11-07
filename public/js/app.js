@@ -37,7 +37,7 @@ function ageGate() {
     <div class="warn">${esc(ui('warn'))}</div></div></div>`;
   app.onclick = e => {
     const a = e.target.closest('[data-a]')?.dataset.a;
-    if (a === 'yes') { LS.set('age', 'ok'); app.onclick = null; route(); }
+    if (a === 'yes') { LS.set('age', 'ok'); app.onclick = null; app.innerHTML = ''; route(); }
     if (a === 'no') $('.gate p', app).textContent = ui('age_blocked');
   };
 }
