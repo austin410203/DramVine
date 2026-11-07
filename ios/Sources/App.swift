@@ -1,5 +1,5 @@
 // 品飲手帳 Dram & Vine — iOS 原生版（SwiftUI）
-// 啟動參數（CI 截圖用）：--ageok 略過年齡確認、--demo 放示範記錄、--lang xx、--tab journal|ask|me、--entry <id>、--record <drink>、--note
+// 啟動參數（CI 截圖用）：--ageok 略過年齡確認、--demo 放示範記錄、--lang xx、--tab journal|ask|me、--entry <id>、--record <drink>、--note、--recordnote（編輯第一筆記錄）、--demochat（示範對話）
 import SwiftUI
 
 @main
@@ -35,7 +35,14 @@ struct DramVineApp: App {
         switch arg("--tab") { case "journal": app.tab = .journal; case "ask": app.tab = .ask; case "me": app.tab = .me; default: break }
         if let e = arg("--entry") { app.tab = .explore; app.pendingEntry = e }
         if let d = arg("--record") { app.record = .init(noteId: nil, from: nil, drink: d) }
-        if a.contains("--note"), let n = store.notes.first { app.tab = .journal; app.journalPath.append(Route.note(n.id)) }
+        let pick = store.notes.indices.contains(Int(arg("--pick") ?? "") ?? -1) ? store.notes[Int(arg("--pick")!)!] : store.notes.first   // --pick N：第 N 筆
+        if a.contains("--note"), let n = pick { app.tab = .journal; app.journalPath.append(Route.note(n.id)) }
+        if a.contains("--recordnote"), let n = pick { app.record = .init(noteId: n.id, from: nil, drink: n.drink) }
+        if a.contains("--demochat") {   // 商店截圖：示範對話（ui.demo_chat）
+            app.tab = .ask
+            let c = lib.list("demo_chat")
+            ChatModel.shared.msgs = c.enumerated().map { ChatMsg(role: $0.offset % 2 == 0 ? "user" : "assistant", content: $0.element) }
+        }
     }
 }
 

@@ -294,7 +294,13 @@
       "¿Qué tienen en común mis botellas mejor valoradas?",
       "¿Qué botella llevo a la próxima cena?"
     ],
-    "privacy_journal": "Con «Usar mi cuaderno» activado, se envía con tu pregunta un resumen en texto del cuaderno (sin fotos), solo para responder y sin guardarlo."
+    "privacy_journal": "Con «Usar mi cuaderno» activado, se envía con tu pregunta un resumen en texto del cuaderno (sin fotos), solo para responder y sin guardarlo.",
+    "demo_chat": [
+      "Recomiéndame la próxima botella según mi cuaderno",
+      "Le diste **4,5 estrellas** al burdeos de Saint-Julien y te encantaron su grosella negra, cedro y tabaco; la acidez viva de tu Sancerre también te gustó.\n\nPrueba ahora:\n- **Cabernet Sauvignon de Napa Valley**: la misma grosella negra y cedro, fruta más madura y taninos más redondos\n- **Bolgheri, Toscana**: un coupage de Cabernet y Merlot con un toque de vainilla y cuero\n\nDecántalo una hora antes y sírvelo a 16–18 °C.",
+      "¿Y un whisky de Islay?",
+      "Le diste 4 estrellas a Kildalton 10 con el ahumado en 5/5. Para cambiar, prueba un **Islay de barrica de jerez**: mantiene el humo de turba y suma frutos secos, cacao y un final más largo."
+    ]
   },
   "aromas": {
     "strawberry": "Fresa",

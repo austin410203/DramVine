@@ -1,5 +1,6 @@
 # 品飲手帳 iOS（原生 SwiftUI，ios/）：在雲端 Mac 建置（這台是 Windows，沒有 Xcode）
 #  - mode=sim：編成模擬器版（不簽名）→ 開起來截圖（圖鑑、條目、記錄表單、手帳、記錄頁、侍酒師、五語）→ artifact ios-sim
+#  - mode=store-shots：6.9 吋 iPhone Pro Max 五語商店截圖（侍酒師對話、圖鑑、條目、記錄表單、手帳、記錄頁）→ artifact ios-sim/store
 #  - mode=testflight：封存、Xcode 雲端簽名、上傳 TestFlight
 # 封存不簽名（CODE_SIGNING_ALLOWED=NO），匯出時才用 Apple 代管的 Distribution 憑證簽：雲端機器的 Development 憑證會撞到「已有憑證但沒有私鑰」，
 # 而自動簽名下又不能指定 Apple Distribution。絕不撤銷憑證（全部 App 共用）。
@@ -11,9 +12,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: sim / testflight
+        description: sim / store-shots / testflight
         type: choice
-        options: [sim, testflight]
+        options: [sim, store-shots, testflight]
         default: sim
       runner:
         description: macOS runner（arm64 排不到機器時改 macos-15-intel）
@@ -30,7 +31,7 @@ env:
 
 jobs:
   sim:
-    if: inputs.mode == 'sim'
+    if: inputs.mode == 'sim' || inputs.mode == 'store-shots'
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 45
     steps:
@@ -57,7 +58,7 @@ jobs:
           for rt in sorted(devs, reverse=True):
               if 'iOS' in rt:
                   for d in devs[rt]:
-                      if d['name'].startswith('iPhone') and 'Pro' in d['name']:
+                      if d['name'].startswith('iPhone') and ('Pro Max' if '${{ inputs.mode }}' == 'store-shots' else 'Pro') in d['name']:
                           print(d['udid']); sys.exit()
           ")
           xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
@@ -65,11 +66,26 @@ jobs:
           xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/DramVine.app
           shot() {   # 參數：檔名 秒數 [啟動參數…]
             name=$1; secs=$2; shift 2
-            xcrun simctl launch --console-pty "$UDID" "$BUNDLE" "$@" > ci-out/console_$name.log 2>&1 &
+            xcrun simctl launch --console-pty "$UDID" "$BUNDLE" "$@" > ci-out/console_$(basename $name).log 2>&1 &
             sleep "$secs"; xcrun simctl io "$UDID" screenshot ci-out/$name.png
             xcrun simctl terminate "$UDID" "$BUNDLE" || true; sleep 2
           }
           shot 00_warm 40 --ageok --lang zh
+          if [ "${{ inputs.mode }}" = store-shots ]; then
+            mkdir -p ci-out/store
+            for L in zh en ja ko es; do
+              xcrun simctl uninstall "$UDID" "$BUNDLE" || true
+              xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/DramVine.app
+              shot store/${L}_1_ask 30 --ageok --demo --lang $L --demochat
+              shot store/${L}_2_explore 22 --ageok --demo --lang $L --drink wine
+              shot store/${L}_3_entry 22 --ageok --demo --lang $L --entry cabernet-sauvignon
+              shot store/${L}_4_record 22 --ageok --demo --lang $L --recordnote --pick 2
+              shot store/${L}_5_note 22 --ageok --demo --lang $L --note --pick 2
+              shot store/${L}_6_journal 22 --ageok --demo --lang $L --tab journal
+              shot store/${L}_7_whisky 22 --ageok --demo --lang $L --entry islay
+            done
+            exit 0
+          fi
           shot 01_gate 22 --lang zh --resetage
           shot 02_explore 22 --ageok --lang zh --drink wine
           shot 03_explore_white 22 --ageok --lang zh --drink white

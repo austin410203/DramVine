@@ -294,7 +294,13 @@
       "What do my top-rated bottles have in common?",
       "Which bottle should I bring to my next dinner?"
     ],
-    "privacy_journal": "With “Use my journal” on, a text summary of your journal (no photos) is sent with your question, used only to answer and not stored."
+    "privacy_journal": "With “Use my journal” on, a text summary of your journal (no photos) is sent with your question, used only to answer and not stored.",
+    "demo_chat": [
+      "Recommend my next bottle based on my journal",
+      "You gave the Saint-Julien Bordeaux **4.5 stars** and loved its blackcurrant, cedar and tobacco, and the bright acidity of your Sancerre suited you too.\n\nTry next:\n- **Napa Valley Cabernet Sauvignon**: the same blackcurrant and cedar, riper fruit and rounder tannins\n- **Bolgheri, Tuscany**: a Cabernet–Merlot blend with a touch of vanilla and leather\n\nDecant it an hour ahead and serve at 16–18°C.",
+      "And for Islay whisky?",
+      "You rated Kildalton 10 at 4 stars with smoke at 5/5. For a change, try a **sherry-cask Islay**: the peat smoke stays, with added dried fruit and cocoa sweetness and a longer finish."
+    ]
   },
   "aromas": {
     "strawberry": "Strawberry",
