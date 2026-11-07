@@ -112,3 +112,23 @@ if BASE_TERRITORY not in priced:
     usd = next((e for e in eq if e['relationships']['territory']['data']['id'] == 'USA'), None)
     print(f'prices set for {n} territories; Taiwan NT${BASE_PRICE}' + (f", USA ${usd['attributes']['customerPrice']}" if usd else ''))
 print('subscription', PRODUCT, 'id', sid, 'state', call('GET', f'/v1/subscriptions/{sid}')['data']['attributes'].get('state'))
+
+# 5. 審核截圖（訂閱頁；store/iap_review.png，由 CI store-shots 的 en_8_paywall 產生）
+import hashlib, pathlib
+shot = pathlib.Path('store/iap_review.png')
+if shot.exists():
+    cur = call('GET', f'/v1/subscriptions/{sid}/appStoreReviewScreenshot', ok404=True)
+    if cur.get('data') and os.environ.get('REPLACE_SHOTS') == '1':
+        call('DELETE', f"/v1/subscriptionAppStoreReviewScreenshots/{cur['data']['id']}"); cur = {}
+    if not cur.get('data'):
+        img = shot.read_bytes()
+        r = call('POST', '/v1/subscriptionAppStoreReviewScreenshots', {'data': {'type': 'subscriptionAppStoreReviewScreenshots',
+            'attributes': {'fileName': shot.name, 'fileSize': len(img)}, 'relationships': {'subscription': rel('subscriptions', sid)}}})
+        for op in r['data']['attributes']['uploadOperations']:
+            req = urllib.request.Request(op['url'], data=img[op['offset']:op['offset'] + op['length']], method=op['method'],
+                                         headers={h['name']: h['value'] for h in op['requestHeaders']})
+            urllib.request.urlopen(req).read()
+        call('PATCH', f"/v1/subscriptionAppStoreReviewScreenshots/{r['data']['id']}", {'data': {'type': 'subscriptionAppStoreReviewScreenshots',
+            'id': r['data']['id'], 'attributes': {'uploaded': True, 'sourceFileChecksum': hashlib.md5(img).hexdigest()}}})
+        print('review screenshot uploaded')
+    print('subscription state', call('GET', f'/v1/subscriptions/{sid}')['data']['attributes'].get('state'))
