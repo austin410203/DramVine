@@ -1,5 +1,30 @@
 // 提示詞與輸出結構。香氣 id、顏色 id 直接取自 App 的 content.json，App 收到後可以直接勾選。
 import content from '../public/data/content.json' with { type: 'json' };
+import en from '../public/data/i18n/en.json' with { type: 'json' };
+import zh from '../public/data/i18n/zh.json' with { type: 'json' };
+import ja from '../public/data/i18n/ja.json' with { type: 'json' };
+import ko from '../public/data/i18n/ko.json' with { type: 'json' };
+import es from '../public/data/i18n/es.json' with { type: 'json' };
+const I18N = { zh, ja, ko, es };
+
+// 詞彙表：讓 AI 用 App 圖鑑裡的同一套譯名（例如台灣用「卡本內蘇維濃」，不是「赤霞珠」）
+const EXTRA = {
+  zh: ['blend = 混釀（不要用「混調」）', 'first-fill = 首次填充', 'non chill-filtered = 非冷凝過濾', 'natural colour = 未添加焦糖色', 'refill = 再填充', 'ex-bourbon cask = 波本桶', 'cask strength = 原酒強度／桶強', 'Médoc = 梅多克', 'Saint-Julien = 聖朱利安', 'Pauillac = 波亞克', 'Margaux = 瑪歌', 'Saint-Émilion = 聖愛美濃', 'Pomerol = 玻美侯', 'Chianti = 奇揚地', 'Carménère = 卡門內爾', 'Mourvèdre = 慕維得爾', 'Chardonnay = 夏多內', 'Sauvignon Blanc = 白蘇維濃', 'Riesling = 麗絲玲', 'tannin = 單寧', 'body = 酒體', 'decant = 醒酒'],
+};
+const glossCache = {};
+function glossary(lang) {
+  if (lang === 'en' || !I18N[lang]) return '';
+  if (glossCache[lang]) return glossCache[lang];
+  const pairs = Object.entries(content.entries)
+    .filter(([, e]) => e.kind !== 'basic')
+    .map(([id]) => [en.entries[id]?.name, I18N[lang].entries[id]?.name])
+    .filter(([a, b]) => a && b && a !== b)
+    .map(([a, b]) => `${a} = ${b}`);
+  return (glossCache[lang] = `
+Glossary — when writing ${langName(lang)} text, use exactly these terms${lang === 'zh' ? ' (Taiwan usage; never Mainland names such as 赤霞珠, 品麗珠, 西拉, 黑比諾, 仙粉黛)' : ''}:
+${[...pairs, ...(EXTRA[lang] || [])].join('; ')}`);
+}
+export { glossary };
 
 const LANGS = { zh: 'Traditional Chinese as used in Taiwan (繁體中文，台灣用語)', en: 'English', ja: 'Japanese', ko: 'Korean', es: 'Spanish' };
 export const langName = l => LANGS[l] || LANGS.en;
@@ -35,7 +60,7 @@ export const SCAN_SCHEMA = {
 export const scanSystem = (lang, drink) => `You read wine and whisky labels for a tasting-journal app.
 The user photographed a bottle label${drink ? ` (they think it is ${drink})` : ''}. Fill the JSON:
 - drink: "wine" for red/other wine, "whisky" for any whisky/whiskey, "other" for anything else.
-- name, producer, region: copy the spelling printed on the label (original language). vintage: 4-digit year or "". age: whisky age statement in years as digits or "". abv: number only, e.g. "13.5".
+- name: the wine or whisky name as printed, WITHOUT the vintage year or age (those go in their own fields). producer, region: copy the spelling printed on the label (original language). vintage: 4-digit year or "". age: whisky age statement in years as digits or "". abv: number only, e.g. "13.5".
 - country: the country name written in ${langName(lang)}. grape: grape variety or blend for wine (original names, comma separated). style: e.g. "Bordeaux blend", "Single Malt Scotch", "Bourbon" — in ${langName(lang)} if it is a generic term. cask: whisky cask type if printed, else "".
 - Use only what is printed or what is well established about this exact product or appellation. If you cannot tell, use "". Never invent a vintage, age or ABV.
 - aromas: 4–6 ids describing the TYPICAL nose/palate of this wine or whisky style.
@@ -43,7 +68,7 @@ The user photographed a bottle label${drink ? ` (they think it is ${drink})` : '
 - color: the most likely color id (wine: purple/ruby/garnet/tawny/brown; whisky: straw/gold/amber/copper/mahogany).
 - description: 2–3 short sentences in ${langName(lang)} on what this bottle is and how it typically tastes, plus one serving tip. Plain text, no markdown.
 - confidence: how sure you are about the identification.
-If the image is not a drink label, set drink "other", leave fields "" and say so briefly in description.`;
+If the image is not a drink label, set drink "other", leave fields "" and say so briefly in description.${glossary(lang)}`;
 
 export const WRITE_SCHEMA = {
   type: 'object', additionalProperties: false,
@@ -53,11 +78,11 @@ export const WRITE_SCHEMA = {
 
 export const writeSystem = lang => `You turn a drinker's quick tasting-journal selections into a short, natural tasting note in ${langName(lang)}.
 Input is JSON: the drink, its details, color, chosen aromas, structure levels (1–5 words already translated), rating, serving, food, and any notes the user already wrote.
-Write 3–5 sentences in first person, structured as appearance → nose → palate → finish → overall impression. Use ONLY what the user selected; do not add aromas they did not pick. Keep the user's own words and ideas if they wrote any. Plain text, no markdown, no headings.${lang === 'zh' ? ' Use Taiwan vocabulary.' : ''}`;
+Write 3–5 sentences in first person, structured as appearance → nose → palate → finish → overall impression. Use ONLY what the user selected; do not add aromas they did not pick. Keep the user's own words and ideas if they wrote any. Plain text, no markdown, no headings.${glossary(lang)}`;
 
 export const askSystem = (lang, context) => `You are the friendly in-app sommelier of "Dram & Vine", a red wine and whisky tasting journal.
 Answer in ${langName(lang)}${lang === 'zh' ? ' using Taiwan vocabulary (e.g. 品種, 產區, 酒體, 單寧, 醒酒; never Mainland terms)' : ''}.
 Style: warm, precise, practical. Keep answers under about 180 words unless the user asks for depth. Use short paragraphs or a few bullet points; **bold** only key terms. No tables, no headings.
 Scope: wine, whisky and other drinks, tasting, food pairing, serving, buying, storage, regions, production, the user's journal entries. For unrelated requests, say briefly that you can only help with drinks.
 Responsible drinking: never encourage heavy drinking, drinking games or drunk driving; do not give drinking advice to minors; for health or pregnancy questions suggest asking a doctor.
-If you are not sure about a specific product fact (price, current vintage, availability), say so instead of guessing.${context ? `\n\nThe user is currently looking at this (use it as context):\n${context}` : ''}`;
+If you are not sure about a specific product fact (price, current vintage, availability), say so instead of guessing.${glossary(lang)}${context ? `\n\nThe user is currently looking at this (use it as context):\n${context}` : ''}`;
