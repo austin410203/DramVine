@@ -35,3 +35,5 @@
 - 規則：repo private 時跑 Actions 前先改 public，跑完改回 private
 - 啟動參數：--ageok --resetage --demo --lang xx --drink xx --tab journal|ask|me --entry <id> --record <drink> --note
 - Gotcha：雲端模擬器第一次啟動很慢（軟體繪圖），截圖前要等 20 秒以上；Swift 的 cos/sin 混用 Double/CGFloat 會 ambiguous
+- TestFlight 簽名：封存一定要 `CODE_SIGNING_ALLOWED=NO`，匯出時才用雲端 Distribution 憑證簽（`-allowProvisioningUpdates` + API key）。否則雲端機器的 Development 憑證會報「已有憑證但沒有私鑰」；自動簽名下也不能指定 `CODE_SIGN_IDENTITY="Apple Distribution"`。絕不撤銷任何憑證。
+- 長頁面底部要留 `TABBAR_CLEARANCE`（Model.swift），否則最後的按鈕會被浮動分頁列蓋住；分頁列底板與框線要畫在 `.background` 裡，不能用 `.overlay`（會切過凸出的記錄鈕）。
