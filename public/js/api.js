@@ -10,6 +10,15 @@ const uid = (() => {
 })();
 const H = { 'content-type': 'application/json', 'x-uid': uid };
 
+// 手機端錯誤回報（只送錯誤代碼與瀏覽器資訊，不含照片或個人資料）
+export function report(where, err) {
+  try {
+    const msg = String(err?.code || err?.message || err).slice(0, 300);
+    console.warn('[dv]', where, msg);
+    navigator.sendBeacon?.('/api/log', new Blob([JSON.stringify({ where, msg, ua: navigator.userAgent.slice(0, 160) })], { type: 'application/json' }));
+  } catch {}
+}
+
 export class AIError extends Error { constructor(code) { super(code); this.code = code; } }
 
 async function post(path, body) {
@@ -18,7 +27,7 @@ async function post(path, body) {
   catch { throw new AIError('network'); }
   const j = await r.json().catch(() => null);
   if (!j) throw new AIError(r.status === 404 ? 'no_server' : 'upstream');
-  if (!j.ok) throw new AIError(j.error || 'upstream');
+  if (!j.ok) throw new AIError((j.error || 'upstream') + (j.detail ? '_' + j.detail : ''));
   return j.data;
 }
 
@@ -59,14 +68,15 @@ export async function askStream(messages, context, onText) {
     const { done, value } = await rd.read();
     if (done) break;
     s += dec.decode(value, { stream: true });
-    onText(s.replace(/\n*\[\[(error|refusal)\]\]\s*$/, ''));
+    onText(s.replace(/\n*\[\[(error[^\]]*|refusal)\]\]\s*$/, ''));
   }
-  if (/\[\[error\]\]\s*$/.test(s)) throw new AIError('upstream');
-  return { text: s.replace(/\n*\[\[(error|refusal)\]\]\s*$/, ''), demo: false };
+  const em = s.match(/\[\[error(?::(\w+))?\]\]\s*$/);
+  if (em) throw new AIError('upstream_' + (em[1] || ''));
+  return { text: s.replace(/\n*\[\[(error[^\]]*|refusal)\]\]\s*$/, ''), demo: false };
 }
 
 export function aiErrorText(e) {
-  return e?.code === 'quota' ? ui('ai_quota') : ui('ai_error');
+  return String(e?.code || '').startsWith('quota') ? ui('ai_quota') : `${ui('ai_error')}（${e?.code || e?.message || '?'}）`;
 }
 
 // ---- 示範資料 ----

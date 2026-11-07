@@ -14,6 +14,8 @@ const PRICE_IN = 0.10 / 1e6, PRICE_OUT = 0.50 / 1e6;     // Haiku 5.5（prompt �
 const CAPS = { scan: 12, ask: 40, write: 20, ip: 120, usd: 5 };   // 每位使用者每天、每個 IP 每天、全站每天美元
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+// Anthropic 錯誤的可讀摘要（狀態碼、類型、訊息），寫進 Cloudflare 日誌
+const errInfo = e => ({ status: e?.status, type: e?.error?.error?.type || e?.name, msg: String(e?.error?.error?.message || e?.message || e).slice(0, 400) });
 const usd = u => (u?.input_tokens || 0) * PRICE_IN + (u?.output_tokens || 0) * PRICE_OUT;
 
 export default {
@@ -22,6 +24,10 @@ export default {
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     try {
       if (url.pathname === '/api/quota') return json(await quotaInfo(req, env));
+    if (url.pathname === '/api/log' && req.method === 'POST') {
+      console.warn('client_error', (await req.text()).slice(0, 600));
+      return new Response(null, { status: 204 });
+    }
       if (req.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
       const body = await req.json().catch(() => null);
       if (!body) return json({ ok: false, error: 'bad_request' }, 400);
@@ -38,8 +44,9 @@ export default {
       if (op === 'write') return await write(client, env, body);
       return await ask(client, env, body);
     } catch (e) {
-      console.error(e);
-      return json({ ok: false, error: 'upstream' }, 502);
+      const info = errInfo(e);
+      console.error('api_error', url.pathname, JSON.stringify(info));
+      return json({ ok: false, error: 'upstream', detail: info.status || '' }, 502);
     }
   },
 };
@@ -103,6 +110,8 @@ function askHistory(body) {
     .map(m => ({ role: m.role, content: m.content.slice(0, 2000) }))
     .slice(-12);
   while (h.length && h[0].role !== 'user') h = h.slice(1);   // 截斷後開頭必須是使用者
+  // 合併連續同角色的訊息（例如上一題失敗、只剩兩則使用者訊息）
+  h = h.reduce((a, m) => { const l = a.at(-1); if (l && l.role === m.role) l.content += '\n\n' + m.content; else a.push({ ...m }); return a; }, []);
   return h.length && h.at(-1).role === 'user' ? h : null;
 }
 
@@ -126,8 +135,9 @@ async function ask(client, env, body) {
         await spend(env, final.usage);
         if (final.stop_reason === 'refusal') ctrl.enqueue(enc.encode('\n\n[[refusal]]'));
       } catch (e) {
-        console.error(e);
-        ctrl.enqueue(enc.encode('\n\n[[error]]'));
+        const info = errInfo(e);
+        console.error('ask_error', JSON.stringify(info), 'roles', history.map(m => m.role).join(','));
+        ctrl.enqueue(enc.encode(`\n\n[[error:${info.status || 'x'}]]`));
       }
       ctrl.close();
     },

@@ -30,14 +30,19 @@ export const delNote = id => tx('readwrite', s => s.delete(id));
 export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 // 照片壓縮：原圖最長邊 1600、縮圖 480、給 AI 的 1024（base64）
+// iPhone 相容：先用 createImageBitmap（會套用 EXIF 方向），失敗再用 <img> onload（不用 decode()，Safari 對大圖常失敗）
 export async function loadImage(file) {
+  if (window.createImageBitmap) {
+    try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch {}
+    try { return await createImageBitmap(file); } catch {}
+  }
   const url = URL.createObjectURL(file);
-  try {
+  return new Promise((res, rej) => {
     const img = new Image();
+    img.onload = () => { res(img); setTimeout(() => URL.revokeObjectURL(url), 60000); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('image_decode')); };
     img.src = url;
-    await img.decode();
-    return img;
-  } finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+  });
 }
 export function resize(img, max, type = 'image/jpeg', q = 0.86) {
   const k = Math.min(1, max / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
@@ -45,7 +50,7 @@ export function resize(img, max, type = 'image/jpeg', q = 0.86) {
   c.width = Math.round((img.naturalWidth || img.width) * k);
   c.height = Math.round((img.naturalHeight || img.height) * k);
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  return new Promise(res => c.toBlob(b => res(b), type, q));
+  return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('to_blob')), type, q));
 }
 export async function blobToBase64(blob) {
   const buf = new Uint8Array(await blob.arrayBuffer());

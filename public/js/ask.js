@@ -3,7 +3,7 @@ import { S } from './app.js';
 import { ui, entry, aroma } from './i18n.js';
 import { getNote } from './db.js';
 import { esc, $, ICON, miniMd } from './ui.js';
-import { askStream, aiErrorText } from './api.js';
+import { askStream, aiErrorText, report } from './api.js';
 
 const chat = { msgs: [], ctxKey: null, ctxText: '', ctxName: '' };
 
@@ -79,7 +79,7 @@ export async function renderAsk(el, r) {
       });
       if (!ans.content) throw new Error('empty');
     } catch (err) {
-      ans.content = aiErrorText(err); ans.err = true;
+      report('ask', err); ans.content = aiErrorText(err); ans.err = true;
       draw();
     }
     busy = false; send.disabled = !ta.value.trim();

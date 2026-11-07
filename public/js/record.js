@@ -3,7 +3,7 @@ import { S, LS, seg, bindSeg, levelKey, aromaColor } from './app.js';
 import { ui, aroma, entry, country } from './i18n.js';
 import { getNote, putNote, newId, loadImage, resize, blobToBase64 } from './db.js';
 import { esc, $, $$, ICON, stars, toast, todayISO, ico } from './ui.js';
-import { scanLabel, writeNote, aiErrorText } from './api.js';
+import { scanLabel, writeNote, aiErrorText, report } from './api.js';
 
 const TEXT_FIELDS = {
   wine: [['name', 'f_name', 'full'], ['producer', 'f_producer', 'full'], ['vintage', 'f_vintage', '', 'numeric'], ['abv', 'f_abv', '', 'decimal'], ['country', 'f_country'], ['region', 'f_region'], ['grape', 'f_grape', 'full'], ['price', 'f_price', 'full']],
@@ -141,7 +141,7 @@ export async function openRecord({ id, from, drink, onClose }) {
       photoURL = URL.createObjectURL(media.photo);
       refreshPhoto();
       if (!N.name) doScan();
-    } catch { toast(ui('ai_error')); }
+    } catch (err) { report('photo', err); toast(`${ui('ai_error')}（photo: ${err?.message || '?'}）`); }
   });
   body.addEventListener('click', e => {
     const h = e.target.closest('[data-help]');
@@ -173,7 +173,7 @@ export async function openRecord({ id, from, drink, onClose }) {
     try {
       const { data, demo } = await scanLabel(media.b64, N.drink);
       applyScan(data, demo);
-    } catch (err) { toast(aiErrorText(err)); }
+    } catch (err) { report('scan', err); toast(aiErrorText(err)); }
     busy = false; refreshPhoto();
   }
 
@@ -220,7 +220,7 @@ export async function openRecord({ id, from, drink, onClose }) {
       $('[data-f="notes"]', body).value = out;
       if (demo) toast(ui('ai_demo'));
       saveDraft();
-    } catch (err) { toast(aiErrorText(err)); }
+    } catch (err) { report('write', err); toast(aiErrorText(err)); }
     btn.disabled = false; btn.innerHTML = old;
   }
 
