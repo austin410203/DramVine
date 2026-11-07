@@ -13,6 +13,8 @@ final class ChatModel: ObservableObject {
 struct AskView: View {
     @EnvironmentObject var lib: Lib
     @EnvironmentObject var app: AppState
+    @EnvironmentObject var store: NoteStore
+    @AppStorage("useJournal") private var useJournal = true
     @ObservedObject private var chat = ChatModel.shared
     @State private var text = ""
     @FocusState private var focused: Bool
@@ -47,11 +49,20 @@ struct AskView: View {
                         }.padding(.horizontal, 12).padding(.vertical, 8).background(Theme.accentSoft(app.drink), in: RoundedRectangle(cornerRadius: 12)).padding(.horizontal, 20)
                     }
 
+                    Toggle(isOn: $useJournal) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(lib.ui("ask_use_journal")).font(.system(size: 14, weight: .bold))
+                            Text(store.notes.isEmpty ? lib.ui("ask_journal_empty") : lib.ui("ask_journal_on", ["n": "\(store.notes.count)"]))
+                                .font(.system(size: 12)).foregroundStyle(Theme.ink3)
+                        }
+                    }
+                    .tint(accent).padding(.horizontal, 14).padding(.vertical, 10).card(14).padding(.horizontal, 20)
+
                     ForEach(chat.msgs) { m in bubble(m, accent) }.padding(.horizontal, 16)
 
                     if chat.msgs.isEmpty {
                         FlowLayout(spacing: 8) {
-                            ForEach(lib.list("ask_suggest"), id: \.self) { q in
+                            ForEach((useJournal && !store.notes.isEmpty ? lib.list("ask_suggest_journal") : []) + lib.list("ask_suggest"), id: \.self) { q in
                                 Button { send(q) } label: {
                                     Text(q).font(.system(size: 13.5)).multilineTextAlignment(.leading).foregroundStyle(Theme.ink)
                                         .padding(.horizontal, 13).padding(.vertical, 9).card(14)
@@ -93,6 +104,37 @@ struct AskView: View {
         }
     }
 
+    /// 手帳摘要（只有文字，不含照片）：格式和網頁版 ask.js 的 journalSummary 相同
+    static func journalSummary(_ notes: [Note]) -> String {
+        guard !notes.isEmpty else { return "" }
+        let lib = Lib.shared
+        let list = Array(notes.sorted { $0.date > $1.date }.prefix(40))
+        var lines: [String] = []
+        for (i, n) in list.enumerated() {
+            let kindName = n.drink == "whisky" ? "whisky" : n.drink == "white" ? "white wine" : "red wine"
+            let what = [kindName, n.name, n.vintage.isEmpty ? (n.age.isEmpty ? "" : n.age + "y") : n.vintage].filter { !$0.isEmpty }.joined(separator: " ")
+            let whereStr = [n.producer, n.region, n.country].filter { !$0.isEmpty }.joined(separator: ", ")
+            let kind = [n.grape, n.style, n.cask].filter { !$0.isEmpty }.joined(separator: ", ")
+            let st = n.structure.sorted { $0.key < $1.key }.map { "\($0.key) \($0.value)" }.joined(separator: " ")
+            var bits: [String] = [what]
+            if !whereStr.isEmpty { bits.append("from \(whereStr)") }
+            if !kind.isEmpty { bits.append(kind) }
+            if !n.abv.isEmpty { bits.append(n.abv + "%") }
+            bits.append(n.rating > 0 ? "rated \(n.rating)/5" : "not rated")
+            if let a = n.again { bits.append("buy again: \(a)") }
+            if !n.aromas.isEmpty { bits.append("aromas: " + n.aromas.map(lib.aroma).joined(separator: ", ")) }
+            if !st.isEmpty { bits.append("structure (1-5): \(st)") }
+            if !n.food.isEmpty { bits.append("with food: \(n.food)") }
+            if !n.price.isEmpty { bits.append("price: \(n.price)") }
+            if !n.date.isEmpty { bits.append("on \(n.date)") }
+            if !n.notes.isEmpty { bits.append("notes: " + String(n.notes.replacingOccurrences(of: "\n", with: " ").prefix(160))) }
+            lines.append("\(i + 1). " + bits.joined(separator: "; "))
+        }
+        let rated = notes.filter { $0.rating > 0 }
+        let avg = rated.isEmpty ? "-" : String(format: "%.1f", rated.map(\.rating).reduce(0, +) / Double(rated.count))
+        return "Tasting journal: \(notes.count) entries (showing \(list.count), newest first), average rating \(avg)/5.\n" + lines.joined(separator: "\n")
+    }
+
     /// 極簡 Markdown：粗體、項目符號（AttributedString 只解析行內語法，保留換行）
     private func md(_ s: String) -> AttributedString {
         let lines = s.components(separatedBy: "\n").map { l -> String in
@@ -130,7 +172,7 @@ struct AskView: View {
         chat.busy = true
         Task {
             do {
-                try await API.ask(history, context: app.askContext?.text ?? "") { s in
+                try await API.ask(history, context: app.askContext?.text ?? "", journal: useJournal ? AskView.journalSummary(store.notes) : "") { s in
                     if idx < chat.msgs.count { chat.msgs[idx].content = s }
                 }
                 if idx < chat.msgs.count, chat.msgs[idx].content.isEmpty { throw API.APIError(code: "empty") }

@@ -49,6 +49,7 @@ struct MeView: View {
                     Text(lib.ui("me_about")).font(.system(size: 12, weight: .bold))
                     Text(lib.ui("me_about_text"))
                     Text(lib.ui("me_privacy"))
+                    Text(lib.ui("privacy_journal"))
                 }.font(.system(size: 12)).lineSpacing(4).foregroundStyle(Theme.ink3).padding(.horizontal, 24).padding(.top, 6)
 
                 VStack(spacing: 6) {

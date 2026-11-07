@@ -62,8 +62,8 @@ enum API {
     }
 
     /// 侍酒師：串流文字，onText 收到累積到目前的全文
-    static func ask(_ messages: [[String: String]], context: String, onText: @escaping (String) -> Void) async throws {
-        let r = request("api/ask", ["messages": messages, "context": context, "lang": Lib.shared.lang])
+    static func ask(_ messages: [[String: String]], context: String, journal: String = "", onText: @escaping (String) -> Void) async throws {
+        let r = request("api/ask", ["messages": messages, "context": context, "journal": journal, "lang": Lib.shared.lang])
         let res: (URLSession.AsyncBytes, URLResponse)
         do { res = try await URLSession.shared.bytes(for: r) } catch { throw APIError(code: "network") }
         let (bytes, resp) = res

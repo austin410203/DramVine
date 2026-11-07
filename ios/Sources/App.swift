@@ -55,7 +55,7 @@ struct RootView: View {
                 case .me: MeView()
                 }
             }
-            .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 78) }
+            .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 88) }   // 分頁列（含凸出的記錄鈕）的高度＋間距
             TabBar()
             if let t = app.toast {
                 Text(t).font(.system(size: 13.5)).foregroundStyle(Color(hex: "#fff4e6"))
