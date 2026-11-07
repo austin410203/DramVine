@@ -10,6 +10,8 @@ const TEXT_FIELDS = {
   whisky: [['name', 'f_name', 'full'], ['producer', 'f_producer', 'full'], ['age', 'f_age', '', 'numeric'], ['abv', 'f_abv', '', 'decimal'], ['country', 'f_country'], ['region', 'f_region'], ['style', 'f_style'], ['cask', 'f_cask'], ['price', 'f_price', 'full']],
 };
 
+TEXT_FIELDS.white = TEXT_FIELDS.wine;
+
 export async function openRecord({ id, from, drink, onClose }) {
   const app = document.getElementById('app');
   app.querySelectorAll('.sheet').forEach(s => s.remove());
@@ -17,7 +19,7 @@ export async function openRecord({ id, from, drink, onClose }) {
   let N = editing ? await getNote(id) : null;
   if (editing && !N) return onClose();
   if (!N) {
-    N = { id: newId(), drink: drink === 'whisky' ? 'whisky' : 'wine', date: todayISO(), aromas: [], structure: {}, ai: {}, createdAt: Date.now() };
+    N = { id: newId(), drink: ['whisky', 'white'].includes(drink) ? drink : 'wine', date: todayISO(), aromas: [], structure: {}, ai: {}, createdAt: Date.now() };
     if (from && S.content.entries[from]) prefillFrom(N, from);
     else restoreDraft(N);
   }
@@ -39,7 +41,7 @@ export async function openRecord({ id, from, drink, onClose }) {
   function render() {
     const d = N.drink;
     body.innerHTML = `
-      <div class="pad" style="display:flex;justify-content:center;margin-bottom:12px">${seg([['wine', ui('wine')], ['whisky', ui('whisky')]], d)}</div>
+      <div class="pad" style="display:flex;justify-content:center;margin-bottom:12px">${seg([['wine', ui('wine')], ['white', ui('white')], ['whisky', ui('whisky')]], d, 'three')}</div>
       ${photoBlock()}
       <div class="ai-slot"></div>
       ${card(1, 'step_basic', '', `<div class="fgrid">${TEXT_FIELDS[d].map(([k, l, cls, im]) => field(k, l, cls, im)).join('')}</div>`)}
@@ -69,7 +71,7 @@ export async function openRecord({ id, from, drink, onClose }) {
     paintRange($('[data-rating]', body));
   }
 
-  const card = (n, title, help, inner, extra = '') => `<div class="card fcard"><div class="fcard-h"><span class="n-ico">${ico(S.content.icons[(N.drink === 'whisky' && S.content.icons['w_' + title]) ? 'w_' + title : title])}<span class="n">${n}</span></span><h3>${esc(ui(title))}</h3>${extra}${help ? `<button class="help" data-help="${help}">${ICON.help}${esc(ui('help'))}</button>` : ''}</div><div class="helpbox hidden" data-helpbox="${help}">${help ? esc(ui(help)) : ''}</div>${inner}</div>`;
+  const card = (n, title, help, inner, extra = '') => `<div class="card fcard"><div class="fcard-h"><span class="n-ico">${ico(S.content.icons[({ whisky: 'w_', white: 'wh_' }[N.drink] || '') + title] || S.content.icons[title])}<span class="n">${n}</span></span><h3>${esc(ui(title))}</h3>${extra}${help ? `<button class="help" data-help="${help}">${ICON.help}${esc(ui('help'))}</button>` : ''}</div><div class="helpbox hidden" data-helpbox="${help}">${help ? esc(ui(help)) : ''}</div>${inner}</div>`;
   const field = (k, l, cls = '', im = '') => `<label class="field ${cls} ${N.ai[k] ? 'ai' : ''}"><span>${esc(ui(l))}${N.ai[k] ? `<em>${esc(ui('ai_filled'))}</em>` : ''}</span><input data-f="${k}" value="${esc(N[k] || '')}" ${im ? `inputmode="${im}"` : ''} autocomplete="off"></label>`;
   const chip = (a, c) => `<button class="chip ${N.ai.aromas?.includes(a) ? 'ai' : ''}" style="--c:${c}" data-aroma="${a}" aria-pressed="${N.aromas.includes(a)}"><i class="dot"></i>${esc(aroma(a))}</button>`;
   // AI 選到但不在本類清單內的香氣，也要能顯示與取消
@@ -178,7 +180,7 @@ export async function openRecord({ id, from, drink, onClose }) {
   }
 
   function applyScan(r, demo) {
-    if (r.drink === 'wine' || r.drink === 'whisky') { N.drink = r.drink; document.documentElement.dataset.drink = r.drink; }
+    if (['wine', 'white', 'whisky'].includes(r.drink)) { N.drink = r.drink; document.documentElement.dataset.drink = r.drink; }
     const map = { name: r.name, producer: r.producer, vintage: r.vintage, age: r.age, country: r.country, region: r.region, grape: r.grape, style: r.style, cask: r.cask, abv: r.abv };
     for (const [k, v] of Object.entries(map)) {
       if (!v) continue;

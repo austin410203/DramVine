@@ -261,7 +261,30 @@
     "nose": "Nariz",
     "palate": "Boca",
     "draft_restored": "Se recuperó el borrador sin guardar",
-    "tagline": "Tu sumiller IA de bolsillo"
+    "tagline": "Tu sumiller IA de bolsillo",
+    "white": "Vino blanco",
+    "hero_white_title": "Sol, acidez y aromas florales y frutales",
+    "hero_white_sub": "10 variedades · 8 regiones · 3 lecciones de iniciación",
+    "sec_wh_basics": "Iniciación",
+    "sec_wh_grapes": "Uvas blancas",
+    "sec_wh_regions": "Regiones clásicas",
+    "help_look_white": "Inclina la copa frente a un papel blanco para ver el color: los blancos jóvenes y frescos son amarillo pálido o amarillo limón; con crianza en barrica, envejecimiento o dulces, pasan a dorado e incluso ámbar.",
+    "help_aroma_white": "Los aromas del vino blanco son más sutiles, así que no lo sirvas demasiado frío. Busca primero la familia: ¿cítricos, manzana y pera, melocotón y albaricoque, frutas tropicales, flores, hierba, mineral? ¿Hay notas de mantequilla, pan tostado (barrica) o miel (envejecimiento)?",
+    "help_structure_white": "El vino blanco apenas tiene taninos; lo importante es el equilibrio entre acidez y dulzor. La acidez se nota en la salivación en las mejillas; el dulzor, en la punta de la lengua; el cuerpo es la densidad, como la diferencia entre agua y leche; y la persistencia es cuánto duran los sabores tras tragar.",
+    "g_wh_citrus": "Cítricos",
+    "g_wh_orchard": "Manzana y pera",
+    "g_wh_stone": "Fruta de hueso",
+    "g_wh_tropical": "Frutas tropicales",
+    "g_wh_floral": "Florales",
+    "g_wh_green": "Hierba y vegetal",
+    "g_wh_mineral": "Mineral",
+    "g_wh_oak": "Roble y mantequilla",
+    "g_wh_aged": "Envejecido y dulce",
+    "c_w_pale": "Pálido",
+    "c_w_lemon": "Amarillo limón",
+    "c_w_gold": "Dorado",
+    "c_w_deepgold": "Dorado intenso",
+    "c_w_amber": "Ámbar"
   },
   "aromas": {
     "strawberry": "Fresa",
@@ -328,7 +351,28 @@
     "ginger": "Jengibre",
     "nutmeg": "Nuez moscada",
     "oak": "Roble",
-    "sandalwood": "Sándalo"
+    "sandalwood": "Sándalo",
+    "lemon": "Limón",
+    "lime": "Lima",
+    "grapefruit": "Pomelo",
+    "quince": "Membrillo",
+    "apricot": "Albaricoque",
+    "nectarine": "Nectarina",
+    "pineapple": "Piña",
+    "passion_fruit": "Maracuyá",
+    "mango": "Mango",
+    "lychee": "Lichi",
+    "melon": "Melón",
+    "honeysuckle": "Madreselva",
+    "jasmine": "Jazmín",
+    "gooseberry": "Grosella espinosa",
+    "green_pepper_leaf": "Hoja de tomate",
+    "white_pepper": "Pimienta blanca",
+    "wet_stone": "Piedra mojada",
+    "flint": "Pedernal",
+    "butter": "Mantequilla",
+    "marmalade": "Mermelada de cítricos",
+    "petrol": "Petróleo"
   },
   "countries": {
     "FR": "Francia",
@@ -342,7 +386,10 @@
     "IE": "Irlanda",
     "JP": "Japón",
     "TW": "Taiwán",
-    "CA": "Canadá"
+    "CA": "Canadá",
+    "DE": "Alemania",
+    "AT": "Austria",
+    "NZ": "Nueva Zelanda"
   },
   "entries": {
     "how-to-taste": {
@@ -1350,6 +1397,405 @@
       ],
       "pairing": "",
       "tip": "En el nivel n.º 4, el interior se agrieta como piel de cocodrilo; de ahí el nombre Alligator Char."
+    },
+    "white-serving": {
+      "name": "Temperatura de servicio del vino blanco",
+      "sub": "Serving White Wine",
+      "tagline": "Demasiado frío esconde los aromas; demasiado templado resulta empalagoso y flojo.",
+      "intro": "El vino blanco suele servirse frío, pero cuanto más frío no es mejor. Con demasiado frío, los aromas quedan encerrados y solo se nota la acidez; con demasiada temperatura, el alcohol y el dulzor se hacen evidentes. Ajustar la temperatura al estilo del vino es el paso más sencillo para disfrutar un buen blanco.",
+      "steps": [
+        {
+          "h": "Frescos y ligeros: 7–10 °C",
+          "t": "Sauvignon Blanc, Riesling, Albariño y similares: unas 2–3 horas en la nevera y unos minutos fuera antes de servir."
+        },
+        {
+          "h": "Enfriado rápido en cubitera",
+          "t": "Hielo, agua y un puñado de sal: en unos 15–20 minutos un blanco a temperatura ambiente llega a la temperatura de servicio. Es más seguro que el congelador."
+        },
+        {
+          "h": "Con cuerpo: 10–13 °C",
+          "t": "Chardonnay con crianza en barrica o Viognier, algo menos fríos, para que salgan las notas de mantequilla y frutos secos. Usa una copa tulipán algo más pequeña que la de tinto."
+        },
+        {
+          "h": "Una vez abierto",
+          "t": "Vuelve a poner el tapón y guárdalo en la nevera; dura unos 3–5 días. Los espumosos, con tapón especial, deben beberse en 1–3 días."
+        }
+      ],
+      "tip": "En el verano de Taiwán el vino servido se calienta enseguida: sirve poco cada vez y devuelve la botella a la cubitera."
+    },
+    "white-styles": {
+      "name": "Cuatro estilos de vino blanco",
+      "sub": "Styles of White Wine",
+      "tagline": "Fresco, aromático, redondo, dulce: empieza por saber cuál te apetece.",
+      "intro": "Las diferencias entre blancos vienen sobre todo de tres cosas: la acidez, el uso de barrica y el azúcar residual. Combinándolas se obtienen cuatro estilos; al pedir o comprar vino, usar estas cuatro palabras ayuda a que te entiendan enseguida.",
+      "steps": [
+        {
+          "h": "Fresco y de alta acidez",
+          "t": "Sin barrica, acidez viva, con notas cítricas y de hierba: Sauvignon Blanc, Albariño, Chablis. Ideal con mariscos y ensaladas."
+        },
+        {
+          "h": "Con cuerpo y barrica",
+          "t": "Fermentado o criado en barrica de roble, con mantequilla, vainilla y pan tostado: por ejemplo, el Chardonnay de California o Borgoña. Ideal con salsas cremosas y pollo asado."
+        },
+        {
+          "h": "Dulce y semiseco",
+          "t": "Conservan parte del azúcar: por ejemplo, el Riesling Spätlese alemán o el Sauternes de podredumbre noble. Ideal con platos picantes, quesos azules y postres."
+        },
+        {
+          "h": "Aromático",
+          "t": "Aromas florales y frutales muy intensos: Gewürztraminer, Viognier. Ideal con cocina del sudeste asiático y curris."
+        }
+      ],
+      "tip": "En la etiqueta, Trocken (Alemania) o Sec (Francia) significan seco; Halbtrocken o Demi-Sec, semiseco."
+    },
+    "sweet-wines": {
+      "name": "El secreto de los blancos dulces",
+      "sub": "Late Harvest, Noble Rot & Ice Wine",
+      "tagline": "Vendimia tardía, podredumbre noble, vino de hielo: el azúcar de la uva, concentrado.",
+      "intro": "Un buen vino dulce es dulce sin resultar empalagoso, porque una acidez alta sostiene el azúcar. La clave está en que la uva pierda agua y concentre azúcar; hay tres métodos habituales.",
+      "steps": [
+        {
+          "h": "Vendimia tardía (Late Harvest)",
+          "t": "La uva permanece más tiempo en la cepa y sigue acumulando azúcar. En Alemania se llama Spätlese o Auslese."
+        },
+        {
+          "h": "Podredumbre noble (Noble Rot)",
+          "t": "Las nieblas matinales de otoño favorecen el hongo Botrytis, que absorbe el agua de la uva y aporta aromas de miel y orejones de albaricoque. Sus regiones más representativas son Sauternes y Tokaj, en Hungría."
+        },
+        {
+          "h": "Vino de hielo (Ice Wine)",
+          "t": "Se espera a que las uvas se congelen, por debajo de −7 °C, para vendimiarlas y prensarlas: solo sale el jugo dulce y concentrado. Los más famosos son los de Alemania y Canadá."
+        },
+        {
+          "h": "Cómo beberlo",
+          "t": "Servido a 8–10 °C, en copa pequeña y a sorbos. Va bien con foie gras, queso azul o tarta de frutas, y también solo como postre."
+        }
+      ],
+      "tip": "Los blancos dulces tienen mucha acidez y mucho azúcar: una vez abiertos, duran una o dos semanas en la nevera."
+    },
+    "chardonnay": {
+      "name": "Chardonnay",
+      "sub": "Burgundy, France",
+      "tagline": "La reina camaleónica de las blancas: del fresco Chablis al cremoso californiano.",
+      "intro": "La uva blanca más popular del mundo, originaria de Borgoña. Su aroma es neutro, por eso refleja muy bien el clima de la región y la técnica del enólogo: en zonas frías da manzana verde y limón; en zonas cálidas, melocotón y frutas tropicales; y con barrica y fermentación maloláctica, mantequilla, vainilla y pan tostado.",
+      "notes": [
+        {
+          "h": "Perfil de sabor",
+          "t": "Manzana verde, limón, melocotón; con barrica, mantequilla, vainilla, pan tostado y frutos secos."
+        },
+        {
+          "h": "Regiones representativas",
+          "t": "Borgoña, en Francia (Chablis, Meursault), California, Margaret River en Australia y Champaña (Blanc de Blancs)."
+        }
+      ],
+      "pairing": "Langosta con mantequilla, pollo asado, mariscos gratinados, pasta con salsa blanca.",
+      "tip": "El «Blanc de Blancs» de Champaña está elaborado con 100 % Chardonnay."
+    },
+    "sauvignon-blanc": {
+      "name": "Sauvignon Blanc",
+      "sub": "Loire, France",
+      "tagline": "Pomelo, maracuyá y hierba recién cortada: fresco y desbordante.",
+      "intro": "Originaria del Valle del Loira y de Burdeos, destaca por su acidez viva y sus aromas definidos; suele elaborarse sin barrica y beberse joven. La versión de Marlborough, en Nueva Zelanda, es especialmente rica en frutas tropicales, lo que la ha hecho muy popular en todo el mundo.",
+      "notes": [
+        {
+          "h": "Perfil de sabor",
+          "t": "Pomelo, lima, maracuyá, grosella espinosa, hierba, hoja de tomate."
+        },
+        {
+          "h": "Regiones representativas",
+          "t": "Sancerre y Pouilly-Fumé en Francia, Marlborough en Nueva Zelanda, Chile, Sudáfrica."
+        }
+      ],
+      "pairing": "Queso de cabra, ostras, mariscos fríos, espárragos, cocina vietnamita.",
+      "tip": "En Burdeos se ensambla con Semillón; incluso en el dulce Sauternes aporta la acidez."
+    },
+    "riesling": {
+      "name": "Riesling",
+      "sub": "Mosel, Germany",
+      "tagline": "Acidez alta, transparencia y gran longevidad; encanta de muy seco a muy dulce.",
+      "intro": "La uva blanca más importante de Alemania, considerada por muchos sumilleres la más noble de las blancas. De acidez altísima y sin barrica, refleja con precisión el suelo del viñedo. Hay estilos de seco a dulce y, con los años, desarrolla su característico aroma a «petróleo» y notas de miel.",
+      "notes": [
+        {
+          "h": "Perfil de sabor",
+          "t": "Lima, manzana verde, melocotón blanco, piedra mojada; con los años, petróleo y miel."
+        },
+        {
+          "h": "Niveles de dulzor",
+          "t": "Categorías Prädikat alemanas: Kabinett → Spätlese → Auslese → BA → TBA; cuanto más tardía la vendimia, más concentración."
+        }
+      ],
+      "pairing": "Cocina tailandesa, salteados picantes, cerdo, pato, sushi.",
+      "tip": "Trocken significa seco; si no sabes cuán dulce es, cuanto menor el alcohol, normalmente más dulce."
+    },
+    "pinot-grigio": {
+      "name": "Pinot Grigio",
+      "sub": "Pinot Grigio / Pinot Gris",
+      "tagline": "El fresco vino de diario de Italia, la riqueza redonda de Alsacia.",
+      "intro": "Variante de la Pinot Noir, de piel rosa grisácea. En el noreste de Italia se llama Pinot Grigio: estilo fresco, de acidez media y muy fácil de beber. En Alsacia, Francia, se llama Pinot Gris, con más cuerpo y matices de especias y miel.",
+      "notes": [
+        {
+          "h": "Perfil de sabor",
+          "t": "Pera, limón, manzana verde, almendra, flores blancas."
+        },
+        {
+          "h": "Regiones representativas",
+          "t": "Friuli, Véneto y Alto Adigio en Italia; Alsacia en Francia; Oregón en Estados Unidos."
+        }
+      ],
+      "pairing": "Pescado al vapor, pasta con mariscos, ensaladas, cocina japonesa.",
+      "tip": "Para algo fresco, elige un Pinot Grigio italiano; para algo con cuerpo, un Pinot Gris de Alsacia."
+    },
+    "chenin-blanc": {
+      "name": "Chenin Blanc",
+      "sub": "Loire, France",
+      "tagline": "Membrillo y miel: da espumosos, secos y dulces de podredumbre noble.",
+      "intro": "Variedad emblemática del tramo medio del Valle del Loira. Su acidez es muy alta, por lo que permite todos los estilos: espumoso, blanco seco, semiseco y dulce de podredumbre noble; además, envejece muy bien. Sudáfrica es hoy el lugar del mundo donde más se cultiva.",
+      "notes": [
+        {
+          "h": "Perfil de sabor",
+          "t": "Membrillo, manzana verde, pera, miel, flores blancas; con los años, notas de cera de abeja."
+        },
+        {
+          "h": "Regiones representativas",
+          "t": "Vouvray, Savennières y Saumur en Francia; Swartland en Sudáfrica."
+        }
+      ],
+      "pairing": "Cerdo asado, pollo frito crujiente, curri, tarta de manzana.",
+      "tip": "La etiqueta de Vouvray puede decir Sec (seco), Demi-Sec (semiseco) o Moelleux (dulce)."
+    },
+    "gewurztraminer": {
+      "name": "Gewürztraminer",
+      "sub": "Alsace, France",
+      "tagline": "Intenso aroma de lichi y rosa, inconfundible.",
+      "intro": "«Gewürz» significa «especia» en alemán. De piel rosada, acidez baja y mucho cuerpo, tiene el aroma más fácil de reconocer de todas las uvas: lichi, rosa y jengibre. Va muy bien con la cocina asiática de especias intensas.",
+      "notes": [
+        {
+          "h": "Perfil de sabor",
+          "t": "Lichi, rosa, jengibre, melocotón, miel."
+        },
+        {
+          "h": "Regiones representativas",
+          "t": "Alsacia en Francia, Alemania, Alto Adigio en Italia, Nueva Zelanda."
+        }
+      ],
+      "pairing": "Curri verde tailandés, carnes asadas cantonesas, cocina india, queso Munster.",
+      "tip": "En una cata a ciegas, si notas un lichi evidente, lo más probable es que sea esta."
+    },
+    "viognier": {
+      "name": "Viognier",
+      "sub": "Rhône, France",
+      "tagline": "Albaricoque, madreselva y textura plena.",
+      "intro": "Variedad de Condrieu, en el Ródano norte; casi desapareció en la década de 1960 y hoy renace por todo el mundo. De aroma intenso y perfumado, acidez baja y cuerpo redondo; a veces se fermenta en pequeña proporción junto con la Syrah.",
+      "notes": [
+        {
+          "h": "Perfil de sabor",
+          "t": "Albaricoque, melocotón, madreselva, jazmín, mango."
+        },
+        {
+          "h": "Regiones representativas",
+          "t": "Condrieu y Château-Grillet en Francia, California, Australia."
+        }
+      ],
+      "pairing": "Langosta, vieiras, curri de pollo, postres de albaricoque.",
+      "tip": "Conviene beberlo joven, cuando sus aromas son más exuberantes."
+    },
+    "semillon": {
+      "name": "Semillón",
+      "sub": "Bordeaux, France",
+      "tagline": "El alma de los dulces de podredumbre noble, y también secos longevos.",
+      "intro": "Importante uva blanca de Burdeos, de piel fina y muy propensa a la podredumbre noble; es la protagonista del Sauternes. En el Hunter Valley australiano se elabora como blanco seco, de bajo alcohol y sin barrica, que tras diez años de envejecimiento desarrolla sorprendentes aromas de miel y pan tostado.",
+      "notes": [
+        {
+          "h": "Perfil de sabor",
+          "t": "Limón, miel, mermelada de cítricos, albaricoque, pan tostado."
+        },
+        {
+          "h": "Regiones representativas",
+          "t": "Sauternes y Pessac-Léognan en Francia; Hunter Valley en Australia."
+        }
+      ],
+      "pairing": "Foie gras, queso azul, tarta de frutas (dulce); pescado a la parrilla (seco).",
+      "tip": "A menudo se ensambla con Sauvignon Blanc: el Semillón aporta cuerpo y el Sauvignon, acidez."
+    },
+    "albarino": {
+      "name": "Albariño",
+      "sub": "Rías Baixas, Spain",
+      "tagline": "Lima y sal marina con la brisa del Atlántico.",
+      "intro": "Variedad emblemática de Galicia, en el noroeste de España. Sus viñedos están cerca del Atlántico y se cultivan en pérgola para evitar la humedad. De acidez viva, con cítricos y melocotón blanco, y un final a menudo ligeramente salino, es uno de los mejores compañeros del marisco.",
+      "notes": [
+        {
+          "h": "Perfil de sabor",
+          "t": "Lima, pomelo, melocotón blanco, flores blancas, sal marina."
+        },
+        {
+          "h": "Regiones representativas",
+          "t": "Rías Baixas en España; Vinho Verde en Portugal (allí se llama Alvarinho)."
+        }
+      ],
+      "pairing": "Ostras, paella de marisco, calamares fritos, pescado a la sal.",
+      "tip": "Servido a unos 8 °C, también combina muy bien con los mariscos salteados de Taiwán."
+    },
+    "gruner-veltliner": {
+      "name": "Grüner Veltliner",
+      "sub": "Wachau, Austria",
+      "tagline": "La insignia de Austria: lima, pimienta blanca y textura crujiente.",
+      "intro": "La uva más plantada de Austria, con estilos que van de lo fresco y fácil de beber a lo concentrado y longevo. Su rasgo principal es un toque picante de pimienta blanca y guisante verde; su acidez es fresca y es muy versátil, hasta con espárragos y alcachofas, difíciles de maridar.",
+      "notes": [
+        {
+          "h": "Perfil de sabor",
+          "t": "Lima, manzana verde, pimienta blanca, hoja de tomate, hierba."
+        },
+        {
+          "h": "Regiones representativas",
+          "t": "Wachau, Kamptal y Kremstal en Austria."
+        }
+      ],
+      "pairing": "Escalope vienés, espárragos, ensaladas, rollitos vietnamitas.",
+      "tip": "Las categorías de Wachau, Steinfeder → Federspiel → Smaragd, indican cuerpo creciente."
+    },
+    "chablis": {
+      "name": "Chablis",
+      "sub": "Chablis, France",
+      "tagline": "Caliza y fósiles de ostras: el Chardonnay más puro.",
+      "intro": "La región más septentrional de Borgoña, de clima frío y suelos de caliza kimmeridgiense llenos de antiguos fósiles de ostras. Aquí el Chardonnay suele elaborarse sin barrica o con muy poca; tiene acidez alta, limón y mineralidad, un estilo muy distinto al del Chardonnay californiano.",
+      "notes": [
+        {
+          "h": "Clasificación",
+          "t": "Petit Chablis → Chablis → Chablis Premier Cru → Chablis Grand Cru (7 pagos Grand Cru)."
+        },
+        {
+          "h": "Estilo",
+          "t": "Manzana verde, limón, piedra mojada, sal marina; los Grand Cru, con los años, miel y frutos secos."
+        }
+      ],
+      "pairing": "Ostras, almejas al vino blanco, sushi, pescado al vapor.",
+      "tip": "«Chablis con ostras» es uno de los maridajes más clásicos."
+    },
+    "loire": {
+      "name": "Valle del Loira",
+      "sub": "Loire Valley, France",
+      "tagline": "El río de los castillos, cuna del Sauvignon Blanc y el Chenin Blanc.",
+      "intro": "Se extiende casi mil kilómetros a lo largo del río más largo de Francia y se le llama «el jardín de Francia». Río arriba, Sancerre y Pouilly-Fumé destacan por el Sauvignon Blanc; en el tramo medio, Vouvray y Savennières son bastiones del Chenin Blanc; y río abajo, el fresco Muscadet marida con ostras.",
+      "notes": [
+        {
+          "h": "Regiones conocidas",
+          "t": "Sancerre, Pouilly-Fumé, Vouvray, Savennières, Muscadet."
+        },
+        {
+          "h": "Estilo",
+          "t": "Fresco, de alta acidez y mineral; los precios suelen ser más asequibles que en Borgoña."
+        }
+      ],
+      "pairing": "Queso de cabra, pescado de río, ostras, platos de verduras.",
+      "tip": "El Pouilly-Fumé suele tener un toque ahumado mineral, como de pedernal."
+    },
+    "mosel": {
+      "name": "Mosela",
+      "sub": "Mosel, Germany",
+      "tagline": "Los viñedos más empinados del mundo: Riesling sobre pizarra.",
+      "intro": "En el oeste de Alemania, a lo largo del sinuoso río Mosela, los viñedos alcanzan pendientes de más de 60 grados y se vendimian a mano. Los suelos de pizarra azul y roja retienen el calor y drenan bien, y dan Rieslings de bajo alcohol, alta acidez y gran delicadeza.",
+      "notes": [
+        {
+          "h": "Estilo",
+          "t": "Lima, manzana verde, melocotón blanco, mineralidad de pizarra; de seco a muy dulce."
+        },
+        {
+          "h": "Pueblos conocidos",
+          "t": "Bernkastel, Piesport, Wehlen, Ürzig."
+        }
+      ],
+      "pairing": "Platos de cerdo, salchichas alemanas, cocina de Sichuan, sushi.",
+      "tip": "Muchos Rieslings del Mosela tienen solo 7–9 % de alcohol y un toque dulce: ideales para empezar."
+    },
+    "alsace": {
+      "name": "Alsacia",
+      "sub": "Alsace, France",
+      "tagline": "Pueblos de cuento entre Francia y Alemania, paraíso de los blancos aromáticos.",
+      "intro": "Situada en el noreste de Francia, junto a Alemania, los Vosgos frenan la lluvia y la convierten en una de las regiones más secas del país. La etiqueta suele indicar directamente la variedad; las más importantes son Riesling, Gewürztraminer, Pinot Gris y Moscatel.",
+      "notes": [
+        {
+          "h": "Variedades",
+          "t": "Las cuatro variedades nobles: Riesling, Gewürztraminer, Pinot Gris y Moscatel."
+        },
+        {
+          "h": "Clasificación",
+          "t": "Alsace AOC → Alsace Grand Cru (51 pagos Grand Cru); los dulces son VT (vendimia tardía) y SGN (podredumbre noble)."
+        }
+      ],
+      "pairing": "Choucroute, tarta de cebolla, queso Munster, cocina asiática.",
+      "tip": "Los vinos de Alsacia suelen venir en botellas esbeltas tipo flauta, fáciles de reconocer."
+    },
+    "marlborough": {
+      "name": "Marlborough",
+      "sub": "Marlborough, New Zealand",
+      "tagline": "El lugar que enamoró al mundo del Sauvignon Blanc.",
+      "intro": "En el extremo norte de la Isla Sur de Nueva Zelanda, con mucho sol y noches frescas, hay gran amplitud térmica. Desde la década de 1980, su Sauvignon Blanc conquistó el mundo con explosivos aromas de maracuyá, pomelo y hierba; sigue siendo la región más importante del país.",
+      "notes": [
+        {
+          "h": "Estilo",
+          "t": "Maracuyá, pomelo, lima, grosella espinosa, hierba; acidez viva."
+        },
+        {
+          "h": "Otras variedades",
+          "t": "El Pinot Noir y los espumosos también ganan reconocimiento."
+        }
+      ],
+      "pairing": "Ensalada de mariscos, platos con pesto, ensaladas tailandesas, sashimi.",
+      "tip": "Casi todos usan tapón de rosca: es práctico y conserva la frescura de la fruta."
+    },
+    "rias-baixas": {
+      "name": "Rías Baixas",
+      "sub": "Rías Baixas, Spain",
+      "tagline": "La España verde junto a las rías del Atlántico.",
+      "intro": "En el extremo noroeste de España, en Galicia, la costa está cortada por numerosas rías y el clima es fresco y lluvioso, muy distinto de la España calurosa que se imagina. Las uvas se cultivan en pérgolas sostenidas por columnas de granito y casi todo es Albariño.",
+      "notes": [
+        {
+          "h": "Estilo",
+          "t": "Lima, melocotón blanco, flores blancas, sal marina; fresco y salino."
+        },
+        {
+          "h": "Subzonas",
+          "t": "Val do Salnés, O Rosal, Condado do Tea."
+        }
+      ],
+      "pairing": "Pulpo a feira, ostras, mejillones, sardinas a la parrilla.",
+      "tip": "El maridaje favorito de los locales es el pulpo cocido con pimentón."
+    },
+    "wachau": {
+      "name": "Wachau",
+      "sub": "Wachau, Austria",
+      "tagline": "Blancos de primer nivel en terrazas de piedra junto al Danubio.",
+      "intro": "Valle Patrimonio Mundial a orillas del Danubio, en Austria, con empinadas terrazas de muros de piedra donde se cultivan Grüner Veltliner y Riesling. Días cálidos y noches con aire frío del bosque dan a la uva madurez y acidez fresca a la vez.",
+      "notes": [
+        {
+          "h": "Clasificación",
+          "t": "Steinfeder (ligero) → Federspiel (medio) → Smaragd (con cuerpo); Smaragd toma su nombre de un lagarto verde local."
+        },
+        {
+          "h": "Variedades",
+          "t": "Principalmente Grüner Veltliner y Riesling."
+        }
+      ],
+      "pairing": "Escalope vienés, pollo asado, espárragos, cocina asiática.",
+      "tip": "Los vinos Smaragd pueden envejecer diez años o más."
+    },
+    "sauternes": {
+      "name": "Sauternes",
+      "sub": "Sauternes, France",
+      "tagline": "Vino dorado dulce nacido de la niebla otoñal y la podredumbre noble.",
+      "intro": "Al sur de Burdeos, donde se unen el río Ciron y el Garona, la niebla matinal de otoño provoca la podredumbre noble en las uvas, que se concentran y se pasifican. Elaborado sobre todo con Semillón y algo de Sauvignon Blanc, exige varias pasadas de vendimia grano a grano y da producciones mínimas: es el vino blanco dulce más famoso del mundo.",
+      "notes": [
+        {
+          "h": "Estilo",
+          "t": "Miel, orejones de albaricoque, mermelada de cítricos, azafrán, almendra tostada; dulce con acidez que lo sostiene."
+        },
+        {
+          "h": "Clasificación",
+          "t": "En la clasificación de 1855, Château d'Yquem fue el único catalogado como «Premier Cru Supérieur»."
+        }
+      ],
+      "pairing": "Foie gras, queso azul, crema catalana, tarta de frutas.",
+      "tip": "Servido a 8–10 °C; una media botella de 375 ml basta para cuatro o cinco personas."
     }
   }
 }

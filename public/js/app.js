@@ -136,7 +136,7 @@ function viewExplore(el) {
   const sizeOf = id => ({ basics: 'basic', w_basics: 'basic', regions: 'wide', scotch_regions: 'wide', casks: 'wide' }[id] || 'tile');
   el.innerHTML = `
     <div class="large-title"><div><span class="en">Dram &amp; Vine</span><h1>${esc(ui('tab_explore'))}</h1></div>
-      ${seg([['wine', ui('wine')], ['whisky', ui('whisky')]], d, 'small')}</div>
+      ${seg([['wine', ui('wine')], ['white', ui('white')], ['whisky', ui('whisky')]], d, 'small three')}</div>
     <div class="hero">${`<img src="img/hero-${d}.webp" alt="" onerror="this.remove()">`}<div class="txt"><h2>${esc(ui(`hero_${d}_title`))}</h2><p>${esc(ui(`hero_${d}_sub`))}</p></div></div>
     <label class="search">${ICON.search}<input type="search" placeholder="${esc(ui('search'))}" value="${esc(S.q)}"></label>
     <div class="results"></div>
@@ -171,9 +171,9 @@ function bars(profile, drink) {
     return `<div class="bar"><span class="lbl">${esc(ui('s_' + k))}</span><span class="pips">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= v ? 'on' : ''}"></i>`).join('')}</span><span class="val">${esc(Array.isArray(lv) ? lv[v - 1] : '')}</span></div>`;
   }).join('')}</div>`;
 }
-export const levelKey = (k, drink) => k === 'sweetness' ? `lv_sweetness_${drink}` : `lv_${k}`;
+export const levelKey = (k, drink) => k === 'sweetness' ? `lv_sweetness_${drink === 'whisky' ? 'whisky' : 'wine'}` : `lv_${k}`;
 export function aromaColor(id, drink) {
-  for (const d of [drink, drink === 'wine' ? 'whisky' : 'wine']) for (const g of S.content.aromaGroups[d]) if (g.items.includes(id)) return g.color;
+  for (const d of [drink, 'wine', 'white', 'whisky']) for (const g of S.content.aromaGroups[d] || []) if (g.items.includes(id)) return g.color;
   return 'var(--gold)';
 }
 
@@ -242,7 +242,7 @@ async function viewJournal(el) {
       <div class="stat"><div class="v" style="font:700 16px/1.6 var(--serif-zh)">${top ? esc(aroma(top[0])) : '–'}</div><div class="k">${esc(ui('stat_top'))}</div></div>
     </div>
     <label class="search">${ICON.search}<input type="search" placeholder="${esc(ui('search').replace(/…$/, ''))}…" value="${esc(S.jQuery)}"></label>
-    <div class="toolbar">${seg([['all', ui('filter_all')], ['wine', ui('wine')], ['whisky', ui('whisky')]], d0, 'small f')}${seg([['recent', ui('sort_recent')], ['rating', ui('sort_rating')]], S.jSort, 'small s')}</div>
+    <div class="toolbar">${seg([['all', ui('filter_all')], ['wine', ui('wine')], ['white', ui('white')], ['whisky', ui('whisky')]], d0, 'small f')}${seg([['recent', ui('sort_recent')], ['rating', ui('sort_rating')]], S.jSort, 'small s')}</div>
     <div class="grid2">${list.map(n => {
       const th = noteThumb(n);
       return `<button class="card ncard" data-n="${n.id}"><div style="position:relative">${pic(n.id, { drink: n.drink, label: n.name, src: th || null })}<span class="badge">${esc(ui(n.drink))}</span>${n.rating ? `<span class="rt">★ ${n.rating.toFixed(1)}</span>` : ''}</div>
@@ -271,8 +271,8 @@ async function viewNote(el, r) {
   const st = n.structure || {};
   const color = S.content.colors[d].find(c => c.id === n.color);
   const meta = [
-    [ui('f_producer'), n.producer], [d === 'wine' ? ui('f_vintage') : ui('f_age'), d === 'wine' ? n.vintage : n.age],
-    [ui('f_region'), [n.region, n.country].filter(Boolean).join(', ')], [d === 'wine' ? ui('f_grape') : ui('f_style'), d === 'wine' ? n.grape : n.style],
+    [ui('f_producer'), n.producer], [d !== 'whisky' ? ui('f_vintage') : ui('f_age'), d !== 'whisky' ? n.vintage : n.age],
+    [ui('f_region'), [n.region, n.country].filter(Boolean).join(', ')], [d !== 'whisky' ? ui('f_grape') : ui('f_style'), d !== 'whisky' ? n.grape : n.style],
     [ui('f_cask'), d === 'whisky' ? n.cask : ''], [ui('f_abv'), n.abv ? n.abv + '%' : ''], [ui('f_price'), n.price],
     [ui('f_serve'), d === 'whisky' && n.serve ? ui('serve_' + n.serve) : ''],
   ].filter(([, v]) => v);

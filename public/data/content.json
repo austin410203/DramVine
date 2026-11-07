@@ -181,6 +181,96 @@
           "tobacco"
         ]
       }
+    ],
+    "white": [
+      {
+        "id": "wh_citrus",
+        "color": "#d6b62a",
+        "items": [
+          "lemon",
+          "lime",
+          "grapefruit",
+          "citrus"
+        ]
+      },
+      {
+        "id": "wh_orchard",
+        "color": "#8fae3a",
+        "items": [
+          "apple",
+          "pear",
+          "quince"
+        ]
+      },
+      {
+        "id": "wh_stone",
+        "color": "#e39a4d",
+        "items": [
+          "peach",
+          "apricot",
+          "nectarine"
+        ]
+      },
+      {
+        "id": "wh_tropical",
+        "color": "#e0a32b",
+        "items": [
+          "pineapple",
+          "passion_fruit",
+          "mango",
+          "lychee",
+          "melon"
+        ]
+      },
+      {
+        "id": "wh_floral",
+        "color": "#b493c6",
+        "items": [
+          "blossom",
+          "honeysuckle",
+          "rose",
+          "jasmine"
+        ]
+      },
+      {
+        "id": "wh_green",
+        "color": "#6f9a45",
+        "items": [
+          "grass",
+          "gooseberry",
+          "green_pepper_leaf",
+          "white_pepper"
+        ]
+      },
+      {
+        "id": "wh_mineral",
+        "color": "#8c9196",
+        "items": [
+          "wet_stone",
+          "flint",
+          "sea_salt"
+        ]
+      },
+      {
+        "id": "wh_oak",
+        "color": "#c29a5a",
+        "items": [
+          "butter",
+          "vanilla",
+          "toast",
+          "almond"
+        ]
+      },
+      {
+        "id": "wh_aged",
+        "color": "#b07a2a",
+        "items": [
+          "honey",
+          "marmalade",
+          "petrol",
+          "ginger"
+        ]
+      }
     ]
   },
   "structure": {
@@ -198,6 +288,14 @@
       "smoke",
       "spice",
       "body",
+      "finish"
+    ],
+    "white": [
+      "sweetness",
+      "acidity",
+      "body",
+      "fruit",
+      "alcohol",
       "finish"
     ]
   },
@@ -244,6 +342,28 @@
       {
         "id": "mahogany",
         "hex": "#6e2c14"
+      }
+    ],
+    "white": [
+      {
+        "id": "w_pale",
+        "hex": "#efe9b8"
+      },
+      {
+        "id": "w_lemon",
+        "hex": "#e8d97a"
+      },
+      {
+        "id": "w_gold",
+        "hex": "#dcb448"
+      },
+      {
+        "id": "w_deepgold",
+        "hex": "#c8902a"
+      },
+      {
+        "id": "w_amber",
+        "hex": "#a86a22"
       }
     ]
   },
@@ -336,6 +456,44 @@
           "wine-cask",
           "mizunara",
           "new-charred-oak"
+        ]
+      }
+    ],
+    "white": [
+      {
+        "id": "wh_basics",
+        "items": [
+          "white-serving",
+          "white-styles",
+          "sweet-wines"
+        ]
+      },
+      {
+        "id": "wh_grapes",
+        "items": [
+          "chardonnay",
+          "sauvignon-blanc",
+          "riesling",
+          "pinot-grigio",
+          "chenin-blanc",
+          "gewurztraminer",
+          "viognier",
+          "semillon",
+          "albarino",
+          "gruner-veltliner"
+        ]
+      },
+      {
+        "id": "wh_regions",
+        "items": [
+          "chablis",
+          "loire",
+          "mosel",
+          "alsace",
+          "marlborough",
+          "rias-baixas",
+          "wachau",
+          "sauternes"
         ]
       }
     ]
@@ -1438,6 +1596,422 @@
       "noteIcons": [
         "nose"
       ]
+    },
+    "white-serving": {
+      "kind": "basic",
+      "drink": "white",
+      "stepIcons": [
+        "thermometer",
+        "ice_ball",
+        "tulip_glass",
+        "cork_bottle"
+      ]
+    },
+    "white-styles": {
+      "kind": "basic",
+      "drink": "white",
+      "stepIcons": [
+        "lemon",
+        "wine_barrel",
+        "cake",
+        "balance"
+      ]
+    },
+    "sweet-wines": {
+      "kind": "basic",
+      "drink": "white",
+      "stepIcons": [
+        "clock",
+        "grapes",
+        "sun",
+        "laurel"
+      ],
+      "related": [
+        "sauternes",
+        "riesling",
+        "semillon"
+      ]
+    },
+    "chardonnay": {
+      "kind": "grape",
+      "drink": "white",
+      "origin": "FR",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 3,
+        "body": 4,
+        "fruit": 3,
+        "alcohol": 4
+      },
+      "aromas": [
+        "apple",
+        "lemon",
+        "butter",
+        "vanilla",
+        "toast",
+        "peach"
+      ],
+      "related": [
+        "chablis",
+        "white-styles"
+      ],
+      "temp": "10–13°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "sauvignon-blanc": {
+      "kind": "grape",
+      "drink": "white",
+      "origin": "FR",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 5,
+        "body": 2,
+        "fruit": 4,
+        "alcohol": 3
+      },
+      "aromas": [
+        "grapefruit",
+        "lime",
+        "gooseberry",
+        "grass",
+        "passion_fruit"
+      ],
+      "related": [
+        "loire",
+        "marlborough"
+      ],
+      "temp": "7–10°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "riesling": {
+      "kind": "grape",
+      "drink": "white",
+      "origin": "DE",
+      "profile": {
+        "sweetness": 2,
+        "acidity": 5,
+        "body": 2,
+        "fruit": 4,
+        "alcohol": 2
+      },
+      "aromas": [
+        "lime",
+        "apple",
+        "peach",
+        "wet_stone",
+        "petrol",
+        "honey"
+      ],
+      "related": [
+        "mosel",
+        "alsace",
+        "sweet-wines"
+      ],
+      "temp": "7–10°C",
+      "noteIcons": [
+        "nose",
+        "laurel"
+      ]
+    },
+    "pinot-grigio": {
+      "kind": "grape",
+      "drink": "white",
+      "origin": "FR",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 3,
+        "body": 2,
+        "fruit": 3,
+        "alcohol": 3
+      },
+      "aromas": [
+        "pear",
+        "lemon",
+        "apple",
+        "almond",
+        "blossom"
+      ],
+      "related": [
+        "alsace"
+      ],
+      "temp": "7–10°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "chenin-blanc": {
+      "kind": "grape",
+      "drink": "white",
+      "origin": "FR",
+      "profile": {
+        "sweetness": 2,
+        "acidity": 5,
+        "body": 3,
+        "fruit": 4,
+        "alcohol": 3
+      },
+      "aromas": [
+        "quince",
+        "apple",
+        "honey",
+        "pear",
+        "blossom"
+      ],
+      "related": [
+        "loire",
+        "sweet-wines"
+      ],
+      "temp": "8–11°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "gewurztraminer": {
+      "kind": "grape",
+      "drink": "white",
+      "origin": "FR",
+      "profile": {
+        "sweetness": 2,
+        "acidity": 2,
+        "body": 4,
+        "fruit": 5,
+        "alcohol": 4
+      },
+      "aromas": [
+        "lychee",
+        "rose",
+        "ginger",
+        "peach",
+        "honey"
+      ],
+      "related": [
+        "alsace"
+      ],
+      "temp": "8–11°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "viognier": {
+      "kind": "grape",
+      "drink": "white",
+      "origin": "FR",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 2,
+        "body": 4,
+        "fruit": 5,
+        "alcohol": 4
+      },
+      "aromas": [
+        "apricot",
+        "peach",
+        "honeysuckle",
+        "jasmine",
+        "mango"
+      ],
+      "related": [
+        "chardonnay"
+      ],
+      "temp": "10–13°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "semillon": {
+      "kind": "grape",
+      "drink": "white",
+      "origin": "FR",
+      "profile": {
+        "sweetness": 3,
+        "acidity": 3,
+        "body": 4,
+        "fruit": 3,
+        "alcohol": 3
+      },
+      "aromas": [
+        "lemon",
+        "honey",
+        "marmalade",
+        "apricot",
+        "toast"
+      ],
+      "related": [
+        "sauternes",
+        "sweet-wines"
+      ],
+      "temp": "8–12°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "albarino": {
+      "kind": "grape",
+      "drink": "white",
+      "origin": "ES",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 4,
+        "body": 2,
+        "fruit": 4,
+        "alcohol": 3
+      },
+      "aromas": [
+        "lime",
+        "grapefruit",
+        "peach",
+        "sea_salt",
+        "blossom"
+      ],
+      "related": [
+        "rias-baixas"
+      ],
+      "temp": "7–10°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "gruner-veltliner": {
+      "kind": "grape",
+      "drink": "white",
+      "origin": "AT",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 4,
+        "body": 2,
+        "fruit": 3,
+        "alcohol": 3
+      },
+      "aromas": [
+        "lime",
+        "apple",
+        "white_pepper",
+        "green_pepper_leaf",
+        "grass"
+      ],
+      "related": [
+        "wachau"
+      ],
+      "temp": "7–10°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "chablis": {
+      "kind": "region",
+      "drink": "white",
+      "origin": "FR",
+      "related": [
+        "chardonnay",
+        "burgundy"
+      ],
+      "noteIcons": [
+        "laurel",
+        "tulip_glass"
+      ]
+    },
+    "loire": {
+      "kind": "region",
+      "drink": "white",
+      "origin": "FR",
+      "related": [
+        "sauvignon-blanc",
+        "chenin-blanc"
+      ],
+      "noteIcons": [
+        "map_pin",
+        "tulip_glass"
+      ]
+    },
+    "mosel": {
+      "kind": "region",
+      "drink": "white",
+      "origin": "DE",
+      "related": [
+        "riesling"
+      ],
+      "noteIcons": [
+        "tulip_glass",
+        "chateau"
+      ]
+    },
+    "alsace": {
+      "kind": "region",
+      "drink": "white",
+      "origin": "FR",
+      "related": [
+        "riesling",
+        "gewurztraminer",
+        "pinot-grigio"
+      ],
+      "noteIcons": [
+        "grapes",
+        "laurel"
+      ]
+    },
+    "marlborough": {
+      "kind": "region",
+      "drink": "white",
+      "origin": "NZ",
+      "related": [
+        "sauvignon-blanc"
+      ],
+      "noteIcons": [
+        "tulip_glass",
+        "grapes"
+      ]
+    },
+    "rias-baixas": {
+      "kind": "region",
+      "drink": "white",
+      "origin": "ES",
+      "related": [
+        "albarino"
+      ],
+      "noteIcons": [
+        "tulip_glass",
+        "map_pin"
+      ]
+    },
+    "wachau": {
+      "kind": "region",
+      "drink": "white",
+      "origin": "AT",
+      "related": [
+        "gruner-veltliner",
+        "riesling"
+      ],
+      "noteIcons": [
+        "laurel",
+        "grapes"
+      ]
+    },
+    "sauternes": {
+      "kind": "region",
+      "drink": "white",
+      "origin": "FR",
+      "related": [
+        "semillon",
+        "sauvignon-blanc",
+        "sweet-wines"
+      ],
+      "noteIcons": [
+        "tulip_glass",
+        "laurel"
+      ]
     }
   },
   "icons": {
@@ -1458,6 +2032,8 @@
     "w_step_basic": "whisky_bottle",
     "w_step_look": "glencairn",
     "w_step_aroma": "nose",
-    "w_step_structure": "balance"
+    "w_step_structure": "balance",
+    "wh_step_look": "tulip_glass",
+    "wh_step_basic": "wine_label"
   }
 }

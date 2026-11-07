@@ -41,7 +41,7 @@ export const SCAN_SCHEMA = {
   type: 'object',
   additionalProperties: false,
   properties: {
-    drink: { type: 'string', enum: ['wine', 'whisky', 'other'] },
+    drink: { type: 'string', enum: ['wine', 'white', 'whisky', 'other'] },
     name: str, producer: str, vintage: str, age: str, country: str, region: str,
     grape: str, style: str, cask: str, abv: str,
     aromas: { type: 'array', items: { type: 'string', enum: AROMAS } },
@@ -59,13 +59,13 @@ export const SCAN_SCHEMA = {
 
 export const scanSystem = (lang, drink) => `You read wine and whisky labels for a tasting-journal app.
 The user photographed a bottle label${drink ? ` (they think it is ${drink})` : ''}. Fill the JSON:
-- drink: "wine" for red/other wine, "whisky" for any whisky/whiskey, "other" for anything else.
+- drink: "wine" for red wine, "white" for white wine (also rosé, sparkling and sweet white wines), "whisky" for any whisky/whiskey, "other" for anything else.
 - name: the wine or whisky name as printed, WITHOUT the vintage year or age (those go in their own fields). producer, region: copy the spelling printed on the label (original language). vintage: 4-digit year or "". age: whisky age statement in years as digits or "". abv: number only, e.g. "13.5".
 - country: the country name written in ${langName(lang)}. grape: grape variety or blend for wine (original names, comma separated). style: e.g. "Bordeaux blend", "Single Malt Scotch", "Bourbon" — in ${langName(lang)} if it is a generic term. cask: whisky cask type if printed, else "".
 - Use only what is printed or what is well established about this exact product or appellation. If you cannot tell, use "". Never invent a vintage, age or ABV.
 - aromas: 4–6 ids describing the TYPICAL nose/palate of this wine or whisky style.
 - structure: the typical profile as integers 1–5 for every key (sweetness, acidity, tannin, body, alcohol, finish, fruit, smoke, spice). 1 = very low, 5 = very high. Use 3 when unsure.
-- color: the most likely color id (wine: purple/ruby/garnet/tawny/brown; whisky: straw/gold/amber/copper/mahogany).
+- color: the most likely color id (red wine: purple/ruby/garnet/tawny/brown; white wine: w_pale/w_lemon/w_gold/w_deepgold/w_amber; whisky: straw/gold/amber/copper/mahogany).
 - description: 2–3 short sentences in ${langName(lang)} on what this bottle is and how it typically tastes, plus one serving tip. Plain text, no markdown.
 - confidence: how sure you are about the identification.
 If the image is not a drink label, set drink "other", leave fields "" and say so briefly in description.${glossary(lang)}`;

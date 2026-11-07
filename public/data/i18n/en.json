@@ -261,7 +261,30 @@
     "nose": "Nose",
     "palate": "Palate",
     "draft_restored": "Unsaved draft restored",
-    "tagline": "Your pocket AI sommelier"
+    "tagline": "Your pocket AI sommelier",
+    "white": "White wine",
+    "hero_white_title": "Sunshine, acidity and floral fruit",
+    "hero_white_sub": "10 grapes · 8 regions · 3 starter lessons",
+    "sec_wh_basics": "Basics",
+    "sec_wh_grapes": "White grapes",
+    "sec_wh_regions": "Classic regions",
+    "help_look_white": "Tilt the glass against a white background to judge colour. Young, fresh whites are pale to light lemon; oak-aged, mature or sweet wines turn gold to amber.",
+    "help_aroma_white": "White wine aromas are more delicate, so don't serve it too cold. Start with the broad families: citrus, apple and pear, peach and apricot, tropical fruit, floral, grassy, mineral? Any butter, toast (oak) or honey (age)?",
+    "help_structure_white": "White wines have no noticeable tannin; the focus is the balance of acidity and sweetness. Acidity: how much your cheeks water. Sweetness: felt on the tip of the tongue. Body: the weight, like water versus milk. Finish: how long the flavour lingers after you swallow.",
+    "g_wh_citrus": "Citrus",
+    "g_wh_orchard": "Apple & pear",
+    "g_wh_stone": "Stone fruit",
+    "g_wh_tropical": "Tropical fruit",
+    "g_wh_floral": "Floral",
+    "g_wh_green": "Grass & herbs",
+    "g_wh_mineral": "Mineral",
+    "g_wh_oak": "Oak & butter",
+    "g_wh_aged": "Aged & sweet notes",
+    "c_w_pale": "Pale",
+    "c_w_lemon": "Lemon",
+    "c_w_gold": "Gold",
+    "c_w_deepgold": "Deep gold",
+    "c_w_amber": "Amber"
   },
   "aromas": {
     "strawberry": "Strawberry",
@@ -328,7 +351,28 @@
     "ginger": "Ginger",
     "nutmeg": "Nutmeg",
     "oak": "Oak",
-    "sandalwood": "Sandalwood"
+    "sandalwood": "Sandalwood",
+    "lemon": "Lemon",
+    "lime": "Lime",
+    "grapefruit": "Grapefruit",
+    "quince": "Quince",
+    "apricot": "Apricot",
+    "nectarine": "Nectarine",
+    "pineapple": "Pineapple",
+    "passion_fruit": "Passion fruit",
+    "mango": "Mango",
+    "lychee": "Lychee",
+    "melon": "Melon",
+    "honeysuckle": "Honeysuckle",
+    "jasmine": "Jasmine",
+    "gooseberry": "Gooseberry",
+    "green_pepper_leaf": "Tomato leaf",
+    "white_pepper": "White pepper",
+    "wet_stone": "Wet stone",
+    "flint": "Flint",
+    "butter": "Butter",
+    "marmalade": "Marmalade",
+    "petrol": "Petrol"
   },
   "countries": {
     "FR": "France",
@@ -342,7 +386,10 @@
     "IE": "Ireland",
     "JP": "Japan",
     "TW": "Taiwan",
-    "CA": "Canada"
+    "CA": "Canada",
+    "DE": "Germany",
+    "AT": "Austria",
+    "NZ": "New Zealand"
   },
   "entries": {
     "how-to-taste": {
@@ -1350,6 +1397,405 @@
       ],
       "pairing": "",
       "tip": "The inside of a #4 char barrel cracks into an alligator-skin pattern, hence the nickname Alligator Char."
+    },
+    "white-serving": {
+      "name": "Serving temperature for white wine",
+      "sub": "Serving White Wine",
+      "tagline": "Too cold and the aromas vanish; too warm and it turns flabby and cloying.",
+      "intro": "White wine is usually served chilled, but colder is not always better. Over-chilling locks in the aromas and leaves only acidity, while serving it too warm makes alcohol and sweetness stand out. Matching the temperature to the wine's style is the simplest step toward enjoying a good white.",
+      "steps": [
+        {
+          "h": "Light and crisp: 7–10°C",
+          "t": "Sauvignon Blanc, Riesling, Albariño and the like: refrigerate for about 2–3 hours, then let it sit out a few minutes before pouring."
+        },
+        {
+          "h": "Quick chill in an ice bucket",
+          "t": "Ice, water and a handful of salt bring a room-temperature bottle down to serving temperature in about 15–20 minutes, and it's safer than the freezer."
+        },
+        {
+          "h": "Full-bodied: 10–13°C",
+          "t": "Oak-aged Chardonnay and Viognier should be a little less cold so the butter and nut aromas can open up. Use a tulip glass slightly smaller than a red wine glass."
+        },
+        {
+          "h": "Storing after opening",
+          "t": "Re-cork and refrigerate; it keeps for about 3–5 days. Sparkling wine needs a proper sparkling stopper and should be finished within 1–3 days."
+        }
+      ],
+      "tip": "In Taiwan's summer a poured glass warms up fast, so pour a little at a time and keep the bottle in the ice bucket."
+    },
+    "white-styles": {
+      "name": "Four styles of white wine",
+      "sub": "Styles of White Wine",
+      "tagline": "Crisp, aromatic, rounded, sweet: know which one you're after.",
+      "intro": "White wines differ mainly in three things: acidity, whether oak is used, and residual sugar. Combined, they fall into roughly four styles. Use these four words when ordering or buying and the staff will quickly grasp your taste.",
+      "steps": [
+        {
+          "h": "Crisp, high-acid",
+          "t": "Unoaked with bright acidity, showing citrus and grassy notes, such as Sauvignon Blanc, Albariño and Chablis. Great with seafood and salads."
+        },
+        {
+          "h": "Full-bodied, oaked",
+          "t": "Fermented or aged in oak, with butter, vanilla and toast, such as Chardonnay from California or Burgundy. Great with creamy sauces and roast chicken."
+        },
+        {
+          "h": "Sweet and off-dry",
+          "t": "Some sugar is retained, as in German Spätlese Riesling or Sauternes. Great with spicy dishes, blue cheese and dessert."
+        },
+        {
+          "h": "Aromatic",
+          "t": "Especially intense floral and fruity aromas, such as Gewürztraminer and Viognier. Great with Southeast Asian food and curries."
+        }
+      ],
+      "tip": "On the label, Trocken (Germany) and Sec (France) mean dry; Halbtrocken and Demi-Sec mean off-dry."
+    },
+    "sweet-wines": {
+      "name": "The secrets of sweet white wine",
+      "sub": "Late Harvest, Noble Rot & Ice Wine",
+      "tagline": "Late harvest, noble rot, ice wine: grape sugar, concentrated.",
+      "intro": "A good sweet wine is sweet without being cloying, thanks to high acidity that balances the sugar. The key is to reduce the water in the grapes and concentrate the sugar, and there are three common ways to do it.",
+      "steps": [
+        {
+          "h": "Late Harvest",
+          "t": "Grapes are left on the vine longer so sugar keeps building. In Germany these are labelled Spätlese and Auslese."
+        },
+        {
+          "h": "Noble Rot",
+          "t": "Autumn morning mists let the Botrytis fungus settle on the grapes, drawing out water and adding aromas of honey and dried apricot. Sauternes and Tokaj in Hungary are the classic examples."
+        },
+        {
+          "h": "Ice Wine",
+          "t": "Grapes are left until they freeze at below -7°C, then picked and pressed while frozen, yielding only a concentrated sweet juice. Germany and Canada are the most famous sources."
+        },
+        {
+          "h": "How to enjoy it",
+          "t": "Chill to 8–10°C and sip slowly from a small glass. Pair with foie gras, blue cheese or fruit tart, or enjoy it on its own as dessert."
+        }
+      ],
+      "tip": "With both high acidity and high sugar, an opened sweet wine keeps one to two weeks in the fridge."
+    },
+    "chardonnay": {
+      "name": "Chardonnay",
+      "sub": "Burgundy, France",
+      "tagline": "The chameleon king of white grapes, from crisp Chablis to buttery California.",
+      "intro": "The world's most popular white grape, originally from Burgundy. Its aromas are fairly neutral, so it reflects regional climate and winemaking very clearly: cool regions bring green apple and lemon, warm regions bring peach and tropical fruit, and oak and malolactic fermentation add butter, vanilla and toast.",
+      "notes": [
+        {
+          "h": "Flavour profile",
+          "t": "Green apple, lemon, yellow peach; with oak, butter, vanilla, toast and nuts."
+        },
+        {
+          "h": "Key regions",
+          "t": "Burgundy, France (Chablis, Meursault), California, Margaret River in Australia, and Champagne (Blanc de Blancs)."
+        }
+      ],
+      "pairing": "Buttered lobster, roast chicken, baked seafood gratin, cream-sauce pasta.",
+      "tip": "Champagne labelled Blanc de Blancs is made from 100% Chardonnay."
+    },
+    "sauvignon-blanc": {
+      "name": "Sauvignon Blanc",
+      "sub": "Loire, France",
+      "tagline": "Grapefruit, passion fruit and freshly cut grass: crisp and exuberant.",
+      "intro": "Originally from France's Loire Valley and Bordeaux, it is known for bright, high acidity and vivid aromas, and is usually unoaked and drunk young. The Marlborough, New Zealand style is especially rich in tropical fruit, which made it hugely popular worldwide.",
+      "notes": [
+        {
+          "h": "Flavour profile",
+          "t": "Grapefruit, lime, passion fruit, gooseberry, cut grass, tomato leaf."
+        },
+        {
+          "h": "Key regions",
+          "t": "Sancerre and Pouilly-Fumé in France, Marlborough in New Zealand, Chile, South Africa."
+        }
+      ],
+      "pairing": "Goat's cheese, oysters, chilled seafood salads, asparagus, Vietnamese food.",
+      "tip": "Bordeaux blends it with Sémillon, and even sweet Sauternes uses it to supply acidity."
+    },
+    "riesling": {
+      "name": "Riesling",
+      "sub": "Mosel, Germany",
+      "tagline": "High acid, transparent and age-worthy, charming from bone dry to lusciously sweet.",
+      "intro": "Germany's most important white grape, regarded by many sommeliers as the noblest of white varieties. With very high acidity and usually no oak, it expresses vineyard soil with precision. Styles range from dry to sweet, and with age it develops its distinctive petrol note and honeyed aromas.",
+      "notes": [
+        {
+          "h": "Flavour profile",
+          "t": "Lime, green apple, white peach, wet stone; with age, petrol and honey."
+        },
+        {
+          "h": "Sweetness levels",
+          "t": "Germany's Prädikat ladder: Kabinett → Spätlese → Auslese → BA → TBA; the later the harvest, the richer the wine."
+        }
+      ],
+      "pairing": "Thai food, spicy stir-fries, pork, duck, sushi.",
+      "tip": "Trocken on the label means dry; when sweetness isn't stated, lower alcohol usually means sweeter."
+    },
+    "pinot-grigio": {
+      "name": "Pinot Grigio",
+      "sub": "Pinot Grigio / Pinot Gris",
+      "tagline": "Italy's crisp everyday sipper, Alsace's rounded and opulent cousin.",
+      "intro": "A mutation of Pinot Noir with greyish-pink skins. In northeastern Italy it is called Pinot Grigio and is crisp, medium in acidity and easy to drink; in Alsace, France, it is called Pinot Gris and is fuller-bodied, with spice and honeyed notes.",
+      "notes": [
+        {
+          "h": "Flavour profile",
+          "t": "Pear, lemon, green apple, almond, white blossom."
+        },
+        {
+          "h": "Key regions",
+          "t": "Friuli, Veneto and Alto Adige in Italy; Alsace in France; Oregon in the US."
+        }
+      ],
+      "pairing": "Steamed fish, seafood pasta, salads, Japanese cuisine.",
+      "tip": "For crisp, choose Italian Pinot Grigio; for full-bodied, choose Alsace Pinot Gris."
+    },
+    "chenin-blanc": {
+      "name": "Chenin Blanc",
+      "sub": "Loire, France",
+      "tagline": "Quince and honey; made sparkling, dry or as noble-rot sweet wine.",
+      "intro": "The signature grape of the middle Loire Valley. Its high acidity allows many styles: sparkling, dry, off-dry and sweet noble-rot wines, all very age-worthy. South Africa has the largest plantings in the world today.",
+      "notes": [
+        {
+          "h": "Flavour profile",
+          "t": "Quince, green apple, pear, honey, white blossom; beeswax with age."
+        },
+        {
+          "h": "Key regions",
+          "t": "Vouvray, Savennières and Saumur in France; Swartland in South Africa."
+        }
+      ],
+      "pairing": "Roast pork, Taiwanese fried chicken, curry, apple tart.",
+      "tip": "A Vouvray label may say Sec (dry), Demi-Sec (off-dry) or Moelleux (sweet)."
+    },
+    "gewurztraminer": {
+      "name": "Gewürztraminer",
+      "sub": "Alsace, France",
+      "tagline": "Intense lychee and rose: unmistakable at first sniff.",
+      "intro": "Gewürz in the name is German for \"spice\". With pink-skinned grapes, low acidity and a rich body, it has the most recognisable aroma of any grape: lychee, rose and ginger, ideal with heavily spiced Asian dishes.",
+      "notes": [
+        {
+          "h": "Flavour profile",
+          "t": "Lychee, rose, ginger, peach, honey."
+        },
+        {
+          "h": "Key regions",
+          "t": "Alsace in France, Germany, Alto Adige in Italy, New Zealand."
+        }
+      ],
+      "pairing": "Thai green curry, Cantonese roast meats, Indian food, Munster cheese.",
+      "tip": "If you smell pronounced lychee in a blind tasting, it's very likely this grape."
+    },
+    "viognier": {
+      "name": "Viognier",
+      "sub": "Rhône, France",
+      "tagline": "Apricot, honeysuckle and a rich texture.",
+      "intro": "The grape of Condrieu in the northern Rhône, it nearly went extinct in the 1960s but has since revived around the world. Intensely perfumed, low in acidity and round in body, it is sometimes co-fermented in small amounts with Syrah.",
+      "notes": [
+        {
+          "h": "Flavour profile",
+          "t": "Apricot, peach, honeysuckle, jasmine, mango."
+        },
+        {
+          "h": "Key regions",
+          "t": "Condrieu and Château-Grillet in France, California, Australia."
+        }
+      ],
+      "pairing": "Lobster, scallops, chicken curry, apricot desserts.",
+      "tip": "Drink it young, when the aromas are at their most exuberant."
+    },
+    "semillon": {
+      "name": "Sémillon",
+      "sub": "Bordeaux, France",
+      "tagline": "The soul of noble-rot sweet wine, and also a long-lived dry white.",
+      "intro": "An important white grape of Bordeaux, thin-skinned and prone to noble rot, and the star of Sauternes. In Australia's Hunter Valley it is made into low-alcohol, unoaked dry white that develops striking honey and toast aromas after ten years of age.",
+      "notes": [
+        {
+          "h": "Flavour profile",
+          "t": "Lemon, honey, marmalade, apricot, toast."
+        },
+        {
+          "h": "Key regions",
+          "t": "Sauternes and Pessac-Léognan in France; Hunter Valley in Australia."
+        }
+      ],
+      "pairing": "Foie gras, blue cheese and fruit tart (sweet style); grilled fish (dry style).",
+      "tip": "Often blended with Sauvignon Blanc: Sémillon gives body, Sauvignon Blanc gives acidity."
+    },
+    "albarino": {
+      "name": "Albariño",
+      "sub": "Rías Baixas, Spain",
+      "tagline": "Lime and sea salt on the Atlantic breeze.",
+      "intro": "The signature grape of Galicia in northwest Spain. Vineyards lie close to the Atlantic and vines are often trained on pergolas to stay clear of humidity. Bright acidity with citrus and white peach, and often a faint saline finish, make it one of the best partners for seafood.",
+      "notes": [
+        {
+          "h": "Flavour profile",
+          "t": "Lime, grapefruit, white peach, white blossom, sea salt."
+        },
+        {
+          "h": "Key regions",
+          "t": "Rías Baixas, Spain; Vinho Verde, Portugal (called Alvarinho)."
+        }
+      ],
+      "pairing": "Oysters, Spanish seafood paella, fried squid, salt-baked fish.",
+      "tip": "Chilled to around 8°C, it also goes well with Taiwanese stir-fried seafood."
+    },
+    "gruner-veltliner": {
+      "name": "Grüner Veltliner",
+      "sub": "Wachau, Austria",
+      "tagline": "Austria's signature: lime, white pepper and a crisp, zesty palate.",
+      "intro": "Austria's most planted grape, in styles from light and easy-drinking to rich and age-worthy. Its hallmark is a white pepper and green bean spiciness with fresh acidity, making it very versatile, even with tricky pairings like asparagus and artichoke.",
+      "notes": [
+        {
+          "h": "Flavour profile",
+          "t": "Lime, green apple, white pepper, tomato leaf, grass."
+        },
+        {
+          "h": "Key regions",
+          "t": "Wachau, Kamptal and Kremstal in Austria."
+        }
+      ],
+      "pairing": "Wiener schnitzel, asparagus, salads, Vietnamese spring rolls.",
+      "tip": "Wachau's tiers run Steinfeder → Federspiel → Smaragd, with body increasing at each step."
+    },
+    "chablis": {
+      "name": "Chablis",
+      "sub": "Chablis, France",
+      "tagline": "Limestone and oyster fossils: the purest Chardonnay.",
+      "intro": "The northernmost region of Burgundy, with a cool climate and Kimmeridgian limestone soils full of ancient oyster fossils. Chardonnay here is mostly unoaked or only lightly oaked, with high acidity and lemon and mineral notes, a style quite unlike California Chardonnay.",
+      "notes": [
+        {
+          "h": "Classification",
+          "t": "Petit Chablis → Chablis → Chablis Premier Cru → Chablis Grand Cru (7 Grand Cru vineyards)."
+        },
+        {
+          "h": "Style",
+          "t": "Green apple, lemon, wet stone, sea salt; Grand Cru gains honey and nuts with age."
+        }
+      ],
+      "pairing": "Oysters, clams in white wine, sushi, steamed fish.",
+      "tip": "Chablis with oysters is one of the classic food and wine pairings."
+    },
+    "loire": {
+      "name": "Loire Valley",
+      "sub": "Loire Valley, France",
+      "tagline": "The river of châteaux, home of Sauvignon Blanc and Chenin Blanc.",
+      "intro": "Stretching nearly a thousand kilometres along France's longest river, it is known as the \"Garden of France\". Upstream, Sancerre and Pouilly-Fumé are famed for Sauvignon Blanc; in the middle, Vouvray and Savennières are strongholds of Chenin Blanc; downstream, Muscadet makes a crisp white to go with oysters.",
+      "notes": [
+        {
+          "h": "Notable appellations",
+          "t": "Sancerre, Pouilly-Fumé, Vouvray, Savennières, Muscadet."
+        },
+        {
+          "h": "Style",
+          "t": "Crisp, high-acid and mineral, usually more affordable than Burgundy."
+        }
+      ],
+      "pairing": "Goat's cheese, freshwater fish, oysters, vegetable dishes.",
+      "tip": "Pouilly-Fumé often shows a smoky, flint-like minerality."
+    },
+    "mosel": {
+      "name": "Mosel",
+      "sub": "Mosel, Germany",
+      "tagline": "The world's steepest vineyards: Riesling on slate.",
+      "intro": "Along the winding Mosel river in western Germany, vineyard slopes reach over 60 degrees and must be harvested by hand. Blue and red slate soils absorb heat and drain well, producing very delicate Riesling that is low in alcohol and high in acidity.",
+      "notes": [
+        {
+          "h": "Style",
+          "t": "Lime, green apple, white peach and slate minerality, from dry to lusciously sweet."
+        },
+        {
+          "h": "Notable villages",
+          "t": "Bernkastel, Piesport, Wehlen, Ürzig."
+        }
+      ],
+      "pairing": "Pork dishes, German sausages, Sichuan food, sushi.",
+      "tip": "Many Mosel Rieslings have only 7–9% alcohol and a touch of sweetness, making them a great place to start."
+    },
+    "alsace": {
+      "name": "Alsace",
+      "sub": "Alsace, France",
+      "tagline": "Fairy-tale towns between France and Germany, a paradise for aromatic whites.",
+      "intro": "In northeastern France next to Germany, the Vosges mountains block the rain, making this one of France's driest regions. Labels usually name the grape directly, with Riesling, Gewürztraminer, Pinot Gris and Muscat the most important.",
+      "notes": [
+        {
+          "h": "Grapes",
+          "t": "The four noble grapes: Riesling, Gewürztraminer, Pinot Gris, Muscat."
+        },
+        {
+          "h": "Classification",
+          "t": "Alsace AOC → Alsace Grand Cru (51 Grand Cru vineyards); sweet wines are VT (late harvest) and SGN (noble rot)."
+        }
+      ],
+      "pairing": "Choucroute garnie, tarte flambée, Munster cheese, Asian cuisine.",
+      "tip": "Alsace wines usually come in tall, slender flute bottles, which makes them easy to spot."
+    },
+    "marlborough": {
+      "name": "Marlborough",
+      "sub": "Marlborough, New Zealand",
+      "tagline": "The place that made the world fall in love with Sauvignon Blanc.",
+      "intro": "At the northern tip of New Zealand's South Island, with abundant sunshine and cool nights, giving a wide day-night temperature swing. Since the 1980s its Sauvignon Blanc, bursting with passion fruit, grapefruit and cut grass, has conquered the world, and it remains New Zealand's most important region.",
+      "notes": [
+        {
+          "h": "Style",
+          "t": "Passion fruit, grapefruit, lime, gooseberry, cut grass, with bright acidity."
+        },
+        {
+          "h": "Other grapes",
+          "t": "Pinot Noir and sparkling wines are also gaining recognition."
+        }
+      ],
+      "pairing": "Seafood salad, pesto dishes, Thai salads, sashimi.",
+      "tip": "Most are sealed with screw caps, which are convenient and preserve fresh fruit aromas."
+    },
+    "rias-baixas": {
+      "name": "Rías Baixas",
+      "sub": "Rías Baixas, Spain",
+      "tagline": "Green Spain beside the Atlantic inlets.",
+      "intro": "In Galicia, in the northwest corner of Spain, the coastline is cut by many rías (inlets), and the climate is cool and rainy, nothing like the hot Spain of popular imagination. Vines are often trained on pergolas held up by granite posts, and almost only Albariño is grown.",
+      "notes": [
+        {
+          "h": "Style",
+          "t": "Lime, white peach, white blossom, sea salt; crisp with a saline edge."
+        },
+        {
+          "h": "Subzones",
+          "t": "Val do Salnés, O Rosal, Condado do Tea."
+        }
+      ],
+      "pairing": "Galician octopus, oysters, mussels, grilled sardines.",
+      "tip": "The local favourite pairing is boiled octopus with paprika."
+    },
+    "wachau": {
+      "name": "Wachau",
+      "sub": "Wachau, Austria",
+      "tagline": "Top whites from stone-walled terraces on the Danube.",
+      "intro": "A UNESCO World Heritage valley along Austria's Danube, where steep stone-walled terraces grow Grüner Veltliner and Riesling. Warm days and cool forest winds at night give the grapes both ripeness and fresh acidity.",
+      "notes": [
+        {
+          "h": "Classification",
+          "t": "Steinfeder (light) → Federspiel (medium) → Smaragd (full-bodied); Smaragd is named after the local green lizard."
+        },
+        {
+          "h": "Grapes",
+          "t": "Mainly Grüner Veltliner and Riesling."
+        }
+      ],
+      "pairing": "Wiener schnitzel, roast chicken, asparagus, Asian cuisine.",
+      "tip": "Smaragd wines can be cellared for ten years or more."
+    },
+    "sauternes": {
+      "name": "Sauternes",
+      "sub": "Sauternes, France",
+      "tagline": "Golden sweet wine from autumn mists and noble rot.",
+      "intro": "In southern Bordeaux, where the Ciron and Garonne rivers meet, autumn morning mists let noble rot infect the grapes and shrivel them. Made mainly from Sémillon with some Sauvignon Blanc, and requiring several passes of grape-by-grape picking at very low yields, it is the world's most famous sweet white wine.",
+      "notes": [
+        {
+          "h": "Style",
+          "t": "Honey, dried apricot, marmalade, saffron, toasted almond; sweet but supported by acidity."
+        },
+        {
+          "h": "Classification",
+          "t": "In the 1855 classification, Château d'Yquem alone was named \"Premier Cru Supérieur\"."
+        }
+      ],
+      "pairing": "Foie gras, blue cheese, crème brûlée, fruit tart.",
+      "tip": "Chill to 8–10°C; a 375 ml half bottle is enough for four or five people to share."
     }
   }
 }

@@ -11,7 +11,7 @@ from art_prompts import SHEETS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, '_art', 'raw')
 OUT = os.path.join(ROOT, 'public', 'img', 'e')
-SPECIAL = {'hero-wine': 'hero-wine', 'hero-whisky': 'hero-whisky', 'empty': 'empty', 'sommelier': 'sommelier'}
+SPECIAL = {'hero-wine': 'hero-wine', 'hero-whisky': 'hero-whisky', 'hero-white': 'hero-white', 'empty': 'empty', 'sommelier': 'sommelier'}
 
 
 def seam(arr, axis, guess, span):

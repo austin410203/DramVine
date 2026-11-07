@@ -402,3 +402,11 @@ input[type=range].unset { --p: 0%; }
 .gate .tagline { margin-top: 10px; font: 600 15px/1.4 var(--serif-zh); color: #f1d9ae; letter-spacing: .12em; }
 .gate .mark { border-radius: 50%; width: 120px; height: 120px; object-fit: cover; box-shadow: 0 0 0 3px #b8935a, 0 16px 40px rgba(0,0,0,.45); }
 .stage-tag { margin: 18px 0 0; font: 700 18px/1.4 var(--serif-zh); color: #f1d9ae; letter-spacing: .08em; }
+
+/* 白酒：橄欖金 */
+[data-drink="white"] { --accent: #8a7417; --accent-2: #b39a2e; --accent-soft: #f3edcf; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-drink="white"] { --accent: #d8c160; --accent-2: #ead77e; --accent-soft: #33301a; } }
+.ph.white { --ph1: #c9b45a; --ph2: #6d5c1c; }
+.seg.three button { padding-left: 10px; padding-right: 10px; }
+.toolbar { flex-wrap: wrap; row-gap: 8px; }
+.toolbar .seg.f button { padding-left: 9px; padding-right: 9px; }

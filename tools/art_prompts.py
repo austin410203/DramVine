@@ -149,3 +149,39 @@ def icon_prompt(key):
             "Hand-painted watercolor and gouache with fine sepia ink outline, like a vintage wine-atlas book plate: muted burgundy, "
             "ochre, olive, copper and antique gold. No text, no letters, no numbers, no labels, no logos. Cells, left to right, top to bottom: "
             + cells + ".")
+
+# ---- 白酒（2026-11-07 新增）----
+SHEETS.update({
+  "G3": (3, 2, False, ["chardonnay", "sauvignon-blanc", "riesling", "pinot-grigio", "chenin-blanc", "gewurztraminer"], [
+    "a Chardonnay cluster: golden-green round berries, with a lemon, a slice of yellow apple and a curl of butter",
+    "a Sauvignon Blanc cluster: small pale green berries, with a lime, gooseberries and a sprig of fresh-cut grass",
+    "a Riesling cluster: small greenish-gold berries with a slate stone, white peach and lime",
+    "a Pinot Grigio cluster: pinkish-grey coppery berries, with a pear and a lemon wedge",
+    "a Chenin Blanc cluster: golden berries, with a quince, a honeycomb piece and a green apple",
+    "a Gewurztraminer cluster: pink-skinned berries, with lychees, a rose and a piece of ginger",
+  ]),
+  "G4": (2, 2, True, ["viognier", "semillon", "albarino", "gruner-veltliner"], [
+    "a Viognier cluster: golden berries with apricots and white honeysuckle flowers",
+    "a Semillon cluster: golden berries with a jar of honey and a lemon, a sweet-wine glass",
+    "an Albariño cluster: green-gold berries with a lime, a scallop shell and sea spray",
+    "a Grüner Veltliner cluster: green berries with white pepper corns, green beans and a lime",
+  ]),
+  "R4": (2, 2, True, ["chablis", "loire", "mosel", "alsace"], [
+    "Chablis: gentle hills of vineyards on pale limestone soil with fossil oyster shells, a small village",
+    "Loire Valley: a Renaissance château beside a wide calm river, vineyards on the bank",
+    "Mosel: very steep slate-terraced vineyards above a winding river with a small village",
+    "Alsace: a colourful half-timbered village among vineyards at the foot of the Vosges mountains",
+  ]),
+  "R5": (2, 2, True, ["marlborough", "rias-baixas", "wachau", "sauternes"], [
+    "Marlborough, New Zealand: neat vineyards on a wide valley floor with dry golden hills",
+    "Rías Baixas, Galicia: green pergola-trained vineyards near an Atlantic estuary with granite posts",
+    "Wachau: terraced stone-walled vineyards above the Danube river with an abbey on the hill",
+    "Sauternes: a château among vineyards in misty autumn morning, golden botrytised grapes",
+  ]),
+  "B3": (2, 2, True, ["white-serving", "white-styles", "sweet-wines", "hero-white"], [
+    "a bottle of white wine in an ice bucket with a glass of pale golden wine and a thermometer",
+    "three glasses of white wine from pale lemon-green to deep gold, next to a lemon and a small oak barrel",
+    "a small glass of golden sweet wine beside a cluster of shrivelled noble-rot grapes and frozen grapes with frost",
+    "a still life on a sunny garden table: a chilled bottle of white wine, two glasses of pale gold wine, green grapes, lemons and white flowers",
+  ]),
+})

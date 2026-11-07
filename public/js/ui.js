@@ -38,7 +38,7 @@ export function stars(v) {
 export function pic(id, { drink = 'wine', label = '', cls = '', src } = {}) {
   const url = src === null ? null : src || `img/e/${id}.webp`;
   const g = esc((label || id).replace(/^[^A-Za-zÀ-ɏ一-鿿]+/, '').charAt(0).toUpperCase());
-  return `<div class="ph ${drink === 'whisky' ? 'whisky' : ''} ${cls}"><span class="glyph">${g}</span>${url === null ? '' : `<img class="loading" src="${esc(url)}" alt="" loading="lazy" onload="this.classList.remove('loading');this.previousElementSibling.style.display='none'" onerror="this.remove()">`}</div>`;
+  return `<div class="ph ${drink === 'whisky' || drink === 'white' ? drink : ''} ${cls}"><span class="glyph">${g}</span>${url === null ? '' : `<img class="loading" src="${esc(url)}" alt="" loading="lazy" onload="this.classList.remove('loading');this.previousElementSibling.style.display='none'" onerror="this.remove()">`}</div>`;
 }
 
 // 手繪說明小圖示：img/i/<name>.webp
