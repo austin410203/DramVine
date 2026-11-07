@@ -55,6 +55,12 @@ SHOTS = [
         'ja': ('アイラのピートからシェリー樽まで', 'ウイスキーの産地・スタイル・樽を解説'),
         'ko': ('아일라 피트부터 셰리 캐스크까지', '위스키 산지, 스타일, 캐스크를 한 번에'),
         'es': ('De la turba de Islay al jerez', 'Regiones, estilos y barricas de whisky')}),
+    ('8_paywall', {
+        'zh': ('免費開始，想多用就升級 Pro', '每月更多 AI 額度，隨時可取消'),
+        'en': ('Start free, upgrade when you want more', 'A bigger monthly AI allowance; cancel any time'),
+        'ja': ('無料で始めて、もっと使うなら Pro', '毎月の AI 枠を拡大、いつでも解約できます'),
+        'ko': ('무료로 시작하고 더 쓰고 싶으면 Pro', '월간 AI 사용량 확대, 언제든 취소 가능'),
+        'es': ('Empieza gratis y mejora cuando quieras', 'Más IA al mes; cancela cuando quieras')}),
 ]
 
 
