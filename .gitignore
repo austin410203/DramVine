@@ -5,3 +5,4 @@ _art/raw/
 *.log
 ios/Resources/
 ios/*.xcodeproj/
+keys/

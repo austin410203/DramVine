@@ -138,8 +138,8 @@ struct Radar: View {
             let c = CGPoint(x: size.width / 2, y: size.height / 2 + 4)
             let R = min(size.width, size.height) / 2 - 34
             func pt(_ i: Int, _ r: CGFloat) -> CGPoint {
-                let a = -Double.pi / 2 + Double(i) * 2 * Double.pi / Double(n)
-                return CGPoint(x: c.x + cos(a) * r, y: c.y + sin(a) * r)
+                let a: Double = -Double.pi / 2 + Double(i) * 2 * Double.pi / Double(n)
+                return CGPoint(x: c.x + CGFloat(Foundation.cos(a)) * r, y: c.y + CGFloat(Foundation.sin(a)) * r)
             }
             for k in 1...5 {
                 var p = Path()
