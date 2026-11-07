@@ -69,7 +69,6 @@ struct ExploreView: View {
                         }.padding(.horizontal, 20).padding(.vertical, 4)
                     }
                 }
-                if i == 1 { HouseAd() }
             }
         }.padding(.top, 26)
     }
@@ -126,26 +125,6 @@ struct EntryCard: View {
             }.padding(.horizontal, 12).padding(.vertical, 10).frame(width: w, alignment: .leading)
         }
         .frame(width: w).card()
-    }
-}
-
-/// 免費版的自家廣告（之後 Pro 會移除）
-struct HouseAd: View {
-    var body: some View {
-        let lib = Lib.shared
-        HStack(spacing: 12) {
-            Text(lib.ui("ad_label")).font(.system(size: 10)).tracking(1.5).padding(.horizontal, 6).padding(.vertical, 3)
-                .overlay(RoundedRectangle(cornerRadius: 6).stroke(Theme.line)).foregroundStyle(Theme.ink3)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(lib.ui("me_pro")).font(.system(size: 13, weight: .bold)).foregroundStyle(Theme.ink)
-                Text(lib.ui("ad_house")).font(.system(size: 13)).foregroundStyle(Theme.ink2)
-            }
-            Spacer()
-        }
-        .padding(14)
-        .background(Theme.paper2, in: RoundedRectangle(cornerRadius: 16))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.line, style: StrokeStyle(lineWidth: 1, dash: [4, 3])))
-        .padding(.horizontal, 20)
     }
 }
 

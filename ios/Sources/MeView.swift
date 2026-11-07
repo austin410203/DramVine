@@ -1,4 +1,4 @@
-// 我的：Pro（即將推出）、語言、今日 AI 次數、匯出／匯入、關於與隱私
+// 我的：語言、今日 AI 次數、匯出／匯入、關於與隱私（1.0 不放 Pro 卡片與自家廣告：還沒上線的功能不進送審版本）
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -15,16 +15,6 @@ struct MeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 LargeTitle(kicker: "Settings", title: lib.ui("me_title")) { EmptyView() }
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(lib.ui("me_pro")).font(.serif(20))
-                    Text(lib.ui("me_pro_desc")).font(.system(size: 13)).lineSpacing(4).foregroundStyle(Color(hex: "#d9c0a0"))
-                    Text(lib.ui("me_pro_soon")).font(.system(size: 11)).tracking(1.5).padding(.horizontal, 10).padding(.vertical, 5)
-                        .overlay(Capsule().stroke(Color(hex: "#a07c4e"))).foregroundStyle(Color(hex: "#e8c890")).padding(.top, 4)
-                }
-                .foregroundStyle(Color(hex: "#f7e3bf")).padding(18).frame(maxWidth: .infinity, alignment: .leading)
-                .background(RadialGradient(colors: [Color(hex: "#5a2a2f"), Color(hex: "#2a1416"), Color(hex: "#1a0d0e")], center: .topLeading, startRadius: 0, endRadius: 420), in: RoundedRectangle(cornerRadius: 20))
-                .shadow(color: .black.opacity(0.25), radius: 16, y: 10)
-                .padding(.horizontal, 20)
 
                 VStack(spacing: 0) {
                     HStack {
@@ -50,6 +40,10 @@ struct MeView: View {
                     Text(lib.ui("me_about_text"))
                     Text(lib.ui("me_privacy"))
                     Text(lib.ui("privacy_journal"))
+                    HStack(spacing: 18) {
+                        Link(lib.ui("me_privacy_link"), destination: URL(string: "https://dramvine.austin410203.workers.dev/legal/privacy.html#\(lib.lang)")!)
+                        Link(lib.ui("me_support_link"), destination: URL(string: "https://dramvine.austin410203.workers.dev/legal/support.html#\(lib.lang)")!)
+                    }.font(.system(size: 13, weight: .semibold)).padding(.top, 2)
                 }.font(.system(size: 12)).lineSpacing(4).foregroundStyle(Theme.ink3).padding(.horizontal, 24).padding(.top, 6)
 
                 VStack(spacing: 6) {
