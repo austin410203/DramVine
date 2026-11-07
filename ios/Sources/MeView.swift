@@ -1,4 +1,4 @@
-// 我的：語言、今日 AI 次數、匯出／匯入、關於與隱私（1.0 不放 Pro 卡片與自家廣告：還沒上線的功能不進送審版本）
+// 我的：Pro 訂閱卡片、語言、本月 AI 額度、匯出／匯入、關於與隱私
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -8,6 +8,8 @@ struct MeView: View {
     @EnvironmentObject var store: NoteStore
     @AppStorage("lang") private var langPref = "auto"
     @State private var quota = "…"
+    @State private var pct: Int?
+    @ObservedObject private var pro = ProStore.shared
     @State private var exportURL: URL?
     @State private var importing = false
 
@@ -15,6 +17,7 @@ struct MeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 LargeTitle(kicker: "Settings", title: lib.ui("me_title")) { EmptyView() }
+                ProCard(pct: pct)
 
                 VStack(spacing: 0) {
                     HStack {
@@ -53,8 +56,12 @@ struct MeView: View {
             }.padding(.bottom, TABBAR_CLEARANCE)
         }
         .background(Theme.paper)
-        .task {
-            if let q = await API.quota(), q.ok, q.ai == true, let l = q.left { quota = "📷 \(l.scan) · 💬 \(l.ask)" } else { quota = lib.ui("ai_demo") }
+        .task(id: pro.isPro) {
+            if let q = await API.quota(), q.ok, q.ai == true {
+                if q.plan == "pro", let p = q.pct { pct = p; quota = "\(p)%" }
+                else if let l = q.left { pct = nil; quota = "📷 \(l.scan) · 💬 \(l.ask)" + (l.write.map { " · ✍️ \($0)" } ?? "") }
+                else { quota = lib.ui("ai_demo") }
+            } else { quota = lib.ui("ai_demo") }
         }
         .sheet(item: Binding(get: { exportURL.map { ShareItem(url: $0) } }, set: { if $0 == nil { exportURL = nil } })) { item in
             ShareSheet(items: [item.url])

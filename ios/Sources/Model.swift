@@ -146,6 +146,8 @@ final class AppState: ObservableObject {
     @Published var record: RecordRequest?
     @Published var askContext: (key: String, name: String, text: String)?
     @Published var toast: String?
+    @Published var paywall = false   // Pro 訂閱頁
+    static var demoPrice: String?    // --paywall 截圖用
     @Published var journalPath = NavigationPath()
     @Published var explorePath = NavigationPath()
     @Published var pendingEntry: String? {

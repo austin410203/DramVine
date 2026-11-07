@@ -12,6 +12,7 @@ struct RecordView: View {
     @State private var n: Note
     @State private var photo: UIImage?
     @State private var photoChanged = false
+    @State private var paywall = false   // 免費次數用完時在這個 sheet 上再開訂閱頁
     @State private var aiFields: Set<String> = []
     @State private var aiAromas: Set<String> = []
     @State private var aiStructure: Set<String> = []
@@ -110,6 +111,8 @@ struct RecordView: View {
             .tint(accent)
         }
         .sheet(isPresented: $showCamera) { CameraPicker { img in setPhoto(img) }.ignoresSafeArea() }
+        .sheet(isPresented: $paywall) { PaywallView() }
+        .onReceive(NotificationCenter.default.publisher(for: .dvPaywall)) { _ in if !ProStore.shared.isPro { paywall = true } }
         .onChange(of: pickerItem) { _, item in
             guard let item else { return }
             Task {

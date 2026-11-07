@@ -13,11 +13,14 @@ HOW TO TEST QUICKLY
 4. Journal tab: the saved note with its flavour radar. "Ask the sommelier about this" opens a chat about it.
 5. Sommelier tab: with "Use my journal" on, tap "Recommend my next bottle based on my journal".
 
+SUBSCRIPTION (auto-renewable, monthly)
+com.austin410203.dramvine.pro.monthly, "Dram & Vine Pro", NT$120 per month (Taiwan base price). Free users get 15 label scans, 30 sommelier questions and 15 written notes per month. Pro raises the monthly AI allowance (shared budget, roughly 800 questions or 1,300 scans), enforced on our server, which verifies the StoreKit signed transaction. Where to find it: the Pro card at the top of the Me tab ("Upgrade to Pro"), or the sheet that opens when the free monthly allowance runs out. The sheet shows the price per month, the contents, Subscribe, Restore purchases, the auto-renewal terms, the Terms of Use (Apple EULA) and the Privacy Policy. After subscribing, the Me tab shows the remaining allowance and "Manage subscription".
+
 AI DETAILS
-The AI features use Anthropic's Claude model through our own server (a Cloudflare Worker); the API key is kept on the server, never in the app. Only the label photo (resized) or the typed question is sent, plus, if the user turns on "Use my journal", a text summary of their notes (no photos). Our server does not store photos, notes or conversations. To control cost there is a daily limit per person (12 label scans, 40 questions, 20 written notes), shown on the Me tab; it resets every day. The sommelier is instructed never to encourage heavy drinking or drunk driving, not to give drinking advice to minors, and to refer health or pregnancy questions to a doctor.
+The AI features use Anthropic's Claude model through our own server (a Cloudflare Worker); the API key is kept on the server, never in the app. Only the label photo (resized) or the typed question is sent, plus, if the user turns on "Use my journal", a text summary of their notes (no photos). Our server does not store photos, notes or conversations. Usage limits are shown on the Me tab. The sommelier is instructed never to encourage heavy drinking or drunk driving, not to give drinking advice to minors, and to refer health or pregnancy questions to a doctor.
 
 BUILT FOR THIS APP
-Native SwiftUI app written for this product. The watercolour illustrations and icons were made for this app. There are no ads, no in-app purchases and no tracking in this version.
+Native SwiftUI app written for this product. The watercolour illustrations and icons were made for this app. There are no ads and no tracking.
 
 LANGUAGES
 Traditional Chinese, English, Japanese, Korean and Spanish, chosen from the device language (others fall back to English).

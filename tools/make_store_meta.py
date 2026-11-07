@@ -38,11 +38,16 @@ L['zh-Hant'] = dict(
 ・照片牆、搜尋、依種類篩選，每筆記錄都有風味雷達圖
 ・資料只存在你的手機裡，可以匯出備份、換手機再匯入
 
-AI 功能免費使用，每人每天有次數上限（「我的」頁面看得到剩餘次數），隔天自動恢復。不用註冊、沒有廣告。
+■ 免費與 Pro
+・免費版每月：15 次酒標辨識、30 次侍酒師提問、15 次整理品飲描述
+・品飲手帳 Pro 月訂閱（台灣 NT$120／月）：每月 AI 額度大幅提高，例如約 800 次提問或約 1,300 次酒標辨識，三種功能共用、每期自動恢復
+・訂閱會自動續訂，可隨時在 Apple 帳號的訂閱項目取消
+不用註冊、沒有廣告。
 繁體中文、English、日本語、한국어、Español
 
 本 App 僅供已達法定飲酒年齡者使用。飲酒過量，有害健康。
-隱私權政策：%s/privacy''' % BASE)
+隱私權政策：%s/privacy
+使用條款（Apple EULA）：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/''' % BASE)
 
 L['en-US'] = dict(
     name='Dram & Vine: Tasting Journal',
@@ -76,11 +81,16 @@ YOUR JOURNAL
 - Photo wall, search and filters, with a flavour radar for every note
 - Your notes stay on your phone; export a backup and import it on a new phone
 
-AI features are free with a daily limit per person (shown on the Me tab), reset every day. No sign-up, no ads.
+FREE AND PRO
+- Free every month: 15 label scans, 30 sommelier questions and 15 written notes
+- Dram & Vine Pro monthly subscription: a much bigger monthly AI allowance (for example about 800 questions or about 1,300 label scans), shared by all three features and refilled every period
+- The subscription renews automatically; cancel any time in your Apple Account subscriptions
+No sign-up, no ads.
 繁體中文、English、日本語、한국어、Español
 
 For people of legal drinking age only. Please drink responsibly.
-Privacy Policy: %s/privacy''' % BASE)
+Privacy Policy: %s/privacy
+Terms of Use (Apple EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/''' % BASE)
 
 L['ja'] = dict(
     name='テイスティング手帳 Dram & Vine',
@@ -114,11 +124,16 @@ L['ja'] = dict(
 ・写真の一覧、検索、種類での絞り込み。記録ごとにフレーバーレーダー
 ・データは端末の中だけに保存。書き出してバックアップし、新しい端末で読み込めます
 
-AI 機能は無料で、1 人 1 日の回数上限があります（「マイページ」で確認でき、毎日回復します）。登録不要、広告なし。
+■ 無料版と Pro
+・無料版は毎月：ラベル読み取り 15 回、ソムリエへの質問 30 回、コメント作成 15 回
+・テイスティング手帳 Pro（月額サブスクリプション）：毎月の AI 枠が大幅アップ。たとえば質問約 800 回、またはラベル読み取り約 1,300 回分を 3 つの機能で共有し、期間ごとに回復
+・自動更新。Apple アカウントのサブスクリプションからいつでも解約できます
+登録不要、広告なし。
 繁體中文、English、日本語、한국어、Español
 
 お酒は法定年齢になってから。飲酒は適量を。
-プライバシーポリシー：%s/privacy#ja''' % BASE)
+プライバシーポリシー：%s/privacy#ja
+利用規約（Apple EULA）：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/''' % BASE)
 
 L['ko'] = dict(
     name='테이스팅 노트 Dram & Vine',
@@ -152,11 +167,16 @@ L['ko'] = dict(
 ・사진 모아보기, 검색, 종류별 필터, 기록마다 풍미 레이더 차트
 ・데이터는 휴대폰에만 저장되며, 내보내기로 백업하고 새 휴대폰에서 가져올 수 있어요
 
-AI 기능은 무료이며 1인 1일 사용 한도가 있어요('내 정보'에서 확인, 매일 초기화). 가입 없음, 광고 없음.
+■ 무료 버전과 Pro
+・무료 버전은 매월: 라벨 인식 15회, 소믈리에 질문 30회, 노트 정리 15회
+・테이스팅 노트 Pro 월간 구독: 월간 AI 사용량이 크게 늘어요(예: 질문 약 800회 또는 라벨 인식 약 1,300회). 세 기능이 함께 쓰고 기간마다 충전돼요
+・자동 갱신되며 Apple 계정의 구독에서 언제든 취소할 수 있어요
+가입 없음, 광고 없음.
 繁體中文、English、日本語、한국어、Español
 
 법정 음주 연령 이상만 이용하세요. 지나친 음주는 건강에 해롭습니다.
-개인정보 처리방침: %s/privacy#ko''' % BASE)
+개인정보 처리방침: %s/privacy#ko
+이용 약관(Apple EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/''' % BASE)
 
 ES = dict(
     name='Dram & Vine: Cuaderno de Cata',
@@ -190,11 +210,16 @@ TU CUADERNO
 - Muro de fotos, búsqueda y filtros, con un radar de sabor en cada nota
 - Tus notas se quedan en tu teléfono; exporta una copia e impórtala en un teléfono nuevo
 
-Las funciones de IA son gratuitas con un límite diario por persona (visible en la pestaña Yo) que se renueva cada día. Sin registro y sin anuncios.
+GRATIS Y PRO
+- Gratis cada mes: 15 lecturas de etiquetas, 30 preguntas al sumiller y 15 notas redactadas
+- Suscripción mensual Dram & Vine Pro: mucho más uso de IA al mes (por ejemplo unas 800 preguntas o unas 1.300 lecturas de etiquetas), compartido entre las tres funciones y renovado cada periodo
+- Se renueva automáticamente; cancélala cuando quieras en las suscripciones de tu cuenta de Apple
+Sin registro y sin anuncios.
 繁體中文、English、日本語、한국어、Español
 
 Solo para personas con la edad legal para beber. Bebe con moderación.
-Política de privacidad: %s/privacy#es''' % BASE)
+Política de privacidad: %s/privacy#es
+Condiciones de uso (Apple EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/''' % BASE)
 L['es-ES'] = ES
 L['es-MX'] = dict(ES, subtitle='Tu sumiller IA de bolsillo')
 

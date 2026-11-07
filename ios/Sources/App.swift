@@ -15,6 +15,7 @@ struct DramVineApp: App {
         if a.contains("--ageok") { UserDefaults.standard.set(true, forKey: "ageOK") }
         if a.contains("--resetage") { UserDefaults.standard.set(false, forKey: "ageOK") }
         if a.contains("--demo") { NoteStore.shared.seedDemo() }
+        if a.contains("--paywall") { AppState.demoPrice = "NT$120" }
     }
 
     var body: some Scene {
@@ -25,6 +26,7 @@ struct DramVineApp: App {
                 .environmentObject(app)
                 .tint(Theme.accent(app.drink))
                 .onAppear(perform: applyLaunchArgs)
+                .onAppear { ProStore.shared.start() }
         }
     }
 
@@ -38,6 +40,7 @@ struct DramVineApp: App {
         let pick = store.notes.indices.contains(Int(arg("--pick") ?? "") ?? -1) ? store.notes[Int(arg("--pick")!)!] : store.notes.first   // --pick N：第 N 筆
         if a.contains("--note"), let n = pick { app.tab = .journal; app.journalPath.append(Route.note(n.id)) }
         if a.contains("--recordnote"), let n = pick { app.record = .init(noteId: n.id, from: nil, drink: n.drink) }
+        if a.contains("--paywall") { app.paywall = true }
         if a.contains("--demochat") {   // 商店截圖：示範對話（ui.demo_chat）
             app.tab = .ask
             let c = lib.list("demo_chat")
@@ -75,6 +78,8 @@ struct RootView: View {
         .animation(.easeInOut(duration: 0.25), value: app.toast)
         .animation(.easeInOut(duration: 0.3), value: ageOK)
         .sheet(item: $app.record) { req in RecordView(req: req) }
+        .sheet(isPresented: $app.paywall) { PaywallView(demoPrice: AppState.demoPrice) }
+        .onReceive(NotificationCenter.default.publisher(for: .dvPaywall)) { _ in if app.record == nil, !ProStore.shared.isPro { app.paywall = true } }
         .id(lib.lang)   // 換語言時整個重畫
     }
 }

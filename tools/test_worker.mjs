@@ -30,7 +30,8 @@ globalThis.fetch = async (input, init = {}) => {
 
 // 假的 Durable Object
 const store = new Map();
-const storage = { get: async k => store.get(k), put: async (k, v) => { if (typeof k === 'object') for (const [a, b] of Object.entries(k)) store.set(a, b); else store.set(k, v); }, deleteAll: async () => store.clear() };
+const storage = { get: async k => store.get(k), put: async (k, v) => { if (typeof k === 'object') for (const [a, b] of Object.entries(k)) store.set(a, b); else store.set(k, v); }, deleteAll: async () => store.clear(),
+  delete: async k => { for (const x of [].concat(k)) store.delete(x); }, list: async ({ prefix }) => new Map([...store].filter(([k]) => k.startsWith(prefix))) };
 const dobj = new Quota({ storage });
 const env = {
   ANTHROPIC_API_KEY: 'sk-test',
@@ -70,11 +71,26 @@ ok(r.status === 400, 'ask rejects history not starting with user');
 
 r = await call('/api/quota');
 j = await r.json();
-ok(j.ai && j.left.scan === 11 && j.left.ask === 39, 'quota counts per user: ' + JSON.stringify(j.left));
+ok(j.ai && j.plan === 'free' && j.left.scan === 14 && j.left.ask === 29 && j.left.write === 14, 'free monthly quota counts per user: ' + JSON.stringify(j.left));
 
-for (let i = 0; i < 12; i++) await call('/api/scan', { image: tiny, lang: 'zh' });
+for (let i = 0; i < 14; i++) await call('/api/scan', { image: tiny, lang: 'zh' });
 r = await call('/api/scan', { image: tiny, lang: 'zh' });
-ok(r.status === 429, 'scan daily cap enforced');
+ok(r.status === 429 && (await r.json()).detail === 'cap_user', 'free monthly scan cap enforced (15)');
+
+// 假的 x-sub（不是 Apple 簽章）→ 當成免費使用者，不會拿到 Pro
+r = await worker.fetch(new Request('https://x/api/quota', { headers: { 'x-uid': 'u2', 'x-sub': 'aaa.bbb.ccc' } }), env);
+j = await r.json();
+ok(j.plan === 'free' && j.left.scan === 15, 'forged subscription is ignored');
+
+// Pro 計費週期：依實際成本累計，到 US$0.92 就擋
+const q = m => dobj.fetch(new Request('https://quota/', { method: 'POST', body: JSON.stringify({ day: new Date().toISOString().slice(0, 10), month: new Date().toISOString().slice(0, 7), ...m }) })).then(x => x.json());
+const P = { op: 'take', pro: 'tx1:111', ip: 'ipx', proUsd: 0.92, proDaily: 300 };
+ok((await q(P)).ok, 'pro take allowed');
+await q({ op: 'spend', pro: 'tx1:111', usd: 0.5 });
+ok((await q({ op: 'peek', pro: 'tx1:111' })).usd === 0.5, 'pro spend accumulates');
+await q({ op: 'spend', pro: 'tx1:111', usd: 0.43 });
+ok((await q(P)).error === 'cap_pro', 'pro cap (NT$30) enforced');
+ok((await q({ ...P, pro: 'tx1:222' })).ok, 'new billing period resets pro budget');
 
 r = await worker.fetch(new Request('https://x/api/scan', { method: 'POST', body: '{}' }), { ...env, ANTHROPIC_API_KEY: '' });
 ok(r.status === 503 && (await r.json()).error === 'no_key', 'no key → 503 no_key');

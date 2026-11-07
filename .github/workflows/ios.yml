@@ -83,6 +83,7 @@ jobs:
               shot store/${L}_5_note 22 --ageok --demo --lang $L --note --pick 2
               shot store/${L}_6_journal 22 --ageok --demo --lang $L --tab journal
               shot store/${L}_7_whisky 22 --ageok --demo --lang $L --entry islay
+              shot store/${L}_8_paywall 22 --ageok --demo --lang $L --tab me --paywall
             done
             exit 0
           fi

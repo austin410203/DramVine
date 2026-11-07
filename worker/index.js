@@ -3,15 +3,20 @@
 //   POST /api/scan   酒標照片 → 結構化酒款資料（JSON）
 //   POST /api/ask    侍酒師問答（串流文字）
 //   POST /api/write  依使用者的選擇整理成品飲描述（JSON）
-//   GET  /api/quota  今日剩餘次數
+//   GET  /api/quota  本月剩餘額度（免費：次數；Pro：本期 AI 額度百分比）
+// 方案：免費每月 scan 15 / ask 30 / write 15；Pro 月訂閱 NT$120，每期 AI 成本上限 US$0.92（≈NT$30）。
+// Pro 由 App 在 x-sub 標頭附上 StoreKit 2 簽章交易（JWS），worker/appstore.js 驗 Apple 憑證鏈。
 import Anthropic from '@anthropic-ai/sdk';
 import { Quota, quota, ipHash } from './quota.js';
+import { verifyTransaction } from './appstore.js';
 import { SCAN_SCHEMA, scanSystem, askSystem, writeSystem, WRITE_SCHEMA, langName } from './prompts.js';
 export { Quota };
 
 const MODEL = 'claude-haiku-5-5';
 const PRICE_IN = 0.10 / 1e6, PRICE_OUT = 0.50 / 1e6;     // Haiku 5.5（prompt ≤100K tokens）
-const CAPS = { scan: 12, ask: 40, write: 20, ip: 120, usd: 5 };   // 每位使用者每天、每個 IP 每天、全站每天美元
+const CAPS = { scan: 15, ask: 30, write: 15, ip: 60, usd: 5 };   // 免費：每位使用者每月次數；每個 IP 每天次數；免費流量全站每天美元
+const PRO = { usd: 0.92, daily: 300 };   // Pro：每個計費週期 AI 成本上限（NT$30 ÷ 32.5）；每天最多呼叫次數（防濫用）
+const BUNDLE = 'com.austin410203.dramvine', PRO_PRODUCT = 'com.austin410203.dramvine.pro.monthly';
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 // Anthropic 錯誤的可讀摘要（狀態碼、類型、訊息），寫進 Cloudflare 日誌
@@ -40,9 +45,9 @@ export default {
       const gate = await take(req, env, op);
       if (!gate.ok) return json({ ok: false, error: 'quota', detail: gate.error }, 429);
       const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-      if (op === 'scan') return await scan(client, env, body);
-      if (op === 'write') return await write(client, env, body);
-      return await ask(client, env, body);
+      if (op === 'scan') return await scan(client, gate.charge, body);
+      if (op === 'write') return await write(client, gate.charge, body);
+      return await ask(client, gate.charge, body);
     } catch (e) {
       const info = errInfo(e);
       console.error('api_error', url.pathname, JSON.stringify(info));
@@ -51,21 +56,46 @@ export default {
   },
 };
 
+// Pro 訂閱：驗證 x-sub 標頭的 StoreKit 簽章交易，回傳這一期的計費鍵（同一個 isolate 內快取驗證結果）
+const proCache = new Map();
+async function proOf(req) {
+  const jws = req.headers.get('x-sub');
+  if (!jws || jws.length > 20000) return null;
+  const hit = proCache.get(jws);
+  if (hit && hit.exp > Date.now()) return hit;
+  const v = await verifyTransaction(jws);
+  const tx = v.tx;
+  if (v.error || tx.bundleId !== BUNDLE || tx.productId !== PRO_PRODUCT || tx.revocationDate || !(tx.expiresDate > Date.now())) {
+    if (v.error) console.warn('sub_invalid', v.error);
+    return null;
+  }
+  const r = { key: `${tx.originalTransactionId}:${tx.purchaseDate}`, exp: tx.expiresDate };
+  if (proCache.size > 500) proCache.clear();
+  proCache.set(jws, r);
+  return r;
+}
+
 async function quotaInfo(req, env) {
   if (!env.ANTHROPIC_API_KEY) return { ok: true, ai: false };
+  const pro = await proOf(req);
+  if (pro) {
+    const r = await quota(env)({ op: 'peek', pro: pro.key });
+    return { ok: true, ai: true, plan: 'pro', pct: Math.max(0, Math.round(100 - 100 * (r.usd || 0) / PRO.usd)), renews: pro.exp };
+  }
   const uid = (req.headers.get('x-uid') || '').slice(0, 40);
   const r = await quota(env)({ op: 'peek', uid });
-  return { ok: true, ai: true, left: { scan: Math.max(0, CAPS.scan - (r.scan || 0)), ask: Math.max(0, CAPS.ask - (r.ask || 0)) } };
+  return { ok: true, ai: true, plan: 'free', left: { scan: Math.max(0, CAPS.scan - (r.scan || 0)), ask: Math.max(0, CAPS.ask - (r.ask || 0)), write: Math.max(0, CAPS.write - (r.write || 0)) }, caps: { scan: CAPS.scan, ask: CAPS.ask, write: CAPS.write } };
 }
 
 async function take(req, env, op) {
+  const pro = await proOf(req);
   const uid = (req.headers.get('x-uid') || 'anon').slice(0, 40);
-  return quota(env)({ op: 'take', kind: op, uid, ip: await ipHash(req, 'dv:'), cap: CAPS[op], ipCap: CAPS.ip, usdCap: CAPS.usd });
+  const r = await quota(env)({ op: 'take', kind: op, uid, pro: pro?.key, ip: await ipHash(req, 'dv:'), cap: CAPS[op], ipCap: CAPS.ip, usdCap: CAPS.usd, proUsd: PRO.usd, proDaily: PRO.daily });
+  return { ...r, charge: u => quota(env)({ op: 'spend', usd: usd(u), pro: pro?.key }) };
 }
-const spend = (env, u) => quota(env)({ op: 'spend', usd: usd(u) });
 
 // ---- 酒標辨識 -------------------------------------------------------------
-async function scan(client, env, body) {
+async function scan(client, charge, body) {
   const img = String(body.image);
   const media = /^iVBOR/.test(img) ? 'image/png' : /^UklGR/.test(img) ? 'image/webp' : 'image/jpeg';
   const msg = await client.messages.create({
@@ -79,7 +109,7 @@ async function scan(client, env, body) {
       { type: 'text', text: `Read this label and fill the JSON. Write descriptive text in ${langName(body.lang)}.` },
     ] }],
   });
-  await spend(env, msg.usage);
+  await charge(msg.usage);
   if (msg.stop_reason === 'refusal') return json({ ok: false, error: 'refusal' }, 200);
   const text = msg.content.find(b => b.type === 'text')?.text;
   let data; try { data = JSON.parse(text); } catch { return json({ ok: false, error: 'bad_output' }, 502); }
@@ -87,7 +117,7 @@ async function scan(client, env, body) {
 }
 
 // ---- 品飲描述整理 ---------------------------------------------------------
-async function write(client, env, body) {
+async function write(client, charge, body) {
   const note = JSON.stringify(body.note || {}).slice(0, 6000);
   const msg = await client.messages.create({
     model: MODEL,
@@ -97,7 +127,7 @@ async function write(client, env, body) {
     system: writeSystem(body.lang),
     messages: [{ role: 'user', content: note }],
   });
-  await spend(env, msg.usage);
+  await charge(msg.usage);
   if (msg.stop_reason === 'refusal') return json({ ok: false, error: 'refusal' }, 200);
   let data; try { data = JSON.parse(msg.content.find(b => b.type === 'text')?.text); } catch { return json({ ok: false, error: 'bad_output' }, 502); }
   return json({ ok: true, data });
@@ -115,7 +145,7 @@ function askHistory(body) {
   return h.length && h.at(-1).role === 'user' ? h : null;
 }
 
-async function ask(client, env, body) {
+async function ask(client, charge, body) {
   const history = askHistory(body);
 
   const stream = client.messages.stream({
@@ -132,7 +162,7 @@ async function ask(client, env, body) {
       stream.on('text', t => ctrl.enqueue(enc.encode(t)));
       try {
         const final = await stream.finalMessage();
-        await spend(env, final.usage);
+        await charge(final.usage);
         if (final.stop_reason === 'refusal') ctrl.enqueue(enc.encode('\n\n[[refusal]]'));
       } catch (e) {
         const info = errInfo(e);

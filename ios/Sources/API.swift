@@ -4,6 +4,8 @@ import UIKit
 
 private struct Wrap<U: Decodable>: Decodable { let ok: Bool; let data: U?; let error: String?; let detail: String? }
 
+extension Notification.Name { static let dvPaywall = Notification.Name("dvPaywall") }
+
 enum API {
     static let base = URL(string: "https://dramvine.austin410203.workers.dev")!
     static let uid: String = {
@@ -35,6 +37,7 @@ enum API {
         r.setValue("application/json", forHTTPHeaderField: "content-type")
         r.setValue(uid, forHTTPHeaderField: "x-uid")
         r.setValue("DramVine-iOS/1.0", forHTTPHeaderField: "x-client")
+        if let s = ProStore.jws { r.setValue(s, forHTTPHeaderField: "x-sub") }   // Pro：伺服器驗 Apple 簽章
         if let b = body { r.httpMethod = "POST"; r.httpBody = try? JSONSerialization.data(withJSONObject: b) }
         return r
     }
@@ -91,7 +94,7 @@ enum API {
         s.replacingOccurrences(of: #"\n*\[\[(error[^\]]*|refusal)\]\]\s*$"#, with: "", options: .regularExpression)
     }
 
-    struct Quota: Decodable { struct Left: Decodable { let scan: Int; let ask: Int }; let ok: Bool; let ai: Bool?; let left: Left? }
+    struct Quota: Decodable { struct Left: Decodable { let scan: Int; let ask: Int; let write: Int? }; let ok: Bool; let ai: Bool?; let plan: String?; let pct: Int?; let left: Left? }
     static func quota() async -> Quota? {
         guard let (d, _) = try? await URLSession.shared.data(for: request("api/quota", nil)) else { return nil }
         return try? JSONDecoder().decode(Quota.self, from: d)
@@ -106,7 +109,15 @@ enum API {
 
     static func errorText(_ e: Error) -> String {
         let code = (e as? APIError)?.code ?? e.localizedDescription
-        if code.hasPrefix("quota") { return Lib.shared.ui("ai_quota") }
+        if code.hasPrefix("quota") {
+            if code.contains("cap_user") {   // 免費次數用完 → 開訂閱頁
+                DispatchQueue.main.async { NotificationCenter.default.post(name: .dvPaywall, object: nil) }
+                return Lib.shared.ui("ai_quota_upsell")
+            }
+            if code.contains("cap_pro_day") || code.contains("cap_ip") || code.contains("cap_global") { return Lib.shared.ui("ai_quota_day") }
+            if code.contains("cap_pro") { return Lib.shared.ui("ai_quota_pro") }
+            return Lib.shared.ui("ai_quota")
+        }
         return "\(Lib.shared.ui("ai_error"))（\(code)）"
     }
 }
