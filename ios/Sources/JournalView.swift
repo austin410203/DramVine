@@ -16,7 +16,7 @@ struct JournalView: View {
                     LargeTitle(kicker: "Tasting Journal", title: lib.ui("journal_title")) { EmptyView() }
                     if store.notes.isEmpty { empty } else { content }
                     WarnLine()
-                }.padding(.bottom, 20)
+                }.padding(.bottom, TABBAR_CLEARANCE)
             }
             .background(Theme.paper)
             .navigationDestination(for: Route.self) { r in
@@ -225,7 +225,7 @@ struct NoteDetailView: View {
                     }
                 }.padding(.horizontal, 20).padding(.top, 26)
                 Color.clear.frame(height: 1).id("end")
-            }.padding(.bottom, 30)
+            }.padding(.bottom, TABBAR_CLEARANCE + 10)
         }
         .onAppear { if SCROLL_END { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { proxy.scrollTo("end", anchor: .bottom) } } }
         }

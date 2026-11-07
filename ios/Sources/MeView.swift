@@ -56,7 +56,7 @@ struct MeView: View {
                     WarnLine()
                     Text("Dram & Vine · v\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0") · Empty Office").font(.system(size: 11)).foregroundStyle(Theme.ink3)
                 }.frame(maxWidth: .infinity)
-            }.padding(.bottom, 20)
+            }.padding(.bottom, TABBAR_CLEARANCE)
         }
         .background(Theme.paper)
         .task {

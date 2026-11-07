@@ -163,5 +163,8 @@ final class AppState: ObservableObject {
 
 enum Route: Hashable { case entry(String), note(String) }
 
+/// 長頁面最底下要留的空間：浮動分頁列（含凸出的「記錄」鈕）約 75pt，再加間距，讓最後一個按鈕不會被蓋住
+let TABBAR_CLEARANCE: CGFloat = 110
+
 /// CI 截圖用：--scrollend 讓長頁面開啟後捲到最底，檢查底部按鈕
 let SCROLL_END = ProcessInfo.processInfo.arguments.contains("--scrollend")

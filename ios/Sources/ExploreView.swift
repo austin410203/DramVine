@@ -17,7 +17,7 @@ struct ExploreView: View {
                     search.padding(.top, 14)
                     if query.trimmingCharacters(in: .whitespaces).isEmpty { sections } else { results }
                     WarnLine()
-                }.padding(.bottom, 20)
+                }.padding(.bottom, TABBAR_CLEARANCE)
             }
             .background(Theme.paper)
             .navigationDestination(for: Route.self) { r in
@@ -267,7 +267,7 @@ struct EntryView: View {
                     }
                 }.padding(.horizontal, 20).padding(.top, 26)
                 Color.clear.frame(height: 1).id("end")
-            }.padding(.bottom, 30)
+            }.padding(.bottom, TABBAR_CLEARANCE + 10)
         }
         .onAppear { if SCROLL_END { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { proxy.scrollTo("end", anchor: .bottom) } } }
         }
