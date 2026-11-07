@@ -26,3 +26,12 @@
 - 送出：`.ProseMirror` execCommand insertText → 點 `form button[aria-label=Send]`（背景分頁 data-testid 可能抓不到）
 - 取圖：等 `Copy image` 按鈕數量增加 → canvas 轉 webp dataURL → `<a download>` 存到 Downloads → 搬到 `_art/raw/<KEY>.webp` → `python tools/cut_sheets.py KEY`
 - navigator.clipboard.write 在 ChatGPT 分頁會卡死（CDP timeout），不要用
+
+## iOS 原生版（ios/，SwiftUI）
+- 和網頁版共用 `public/data`（content.json、i18n）與 `public/img`：`ios/prepare.sh` 複製到 `ios/Resources`（gitignored），XcodeGen `ios/project.yml` 產生專案
+- 檔案：App.swift（入口、分頁列、年齡確認、啟動參數）、Model.swift（內容、五語 Lib、AppState）、Store.swift（記錄 + 照片存 Documents，匯出格式同網頁）、API.swift（Worker 端點）、ExploreView / JournalView / RecordView / AskView / MeView、Components.swift
+- Bundle `com.austin410203.dramvine`，ASC app 6831868104（品飲手帳 Dram & Vine），API 金鑰 "Dram and Vine" F9L9F86S76（Admin），.p8 在 `keys/`（gitignored）
+- CI：`.github/workflows/ios.yml` mode=sim（模擬器截圖 artifact ios-sim）/ testflight；用 macos-15-intel（arm64 常排不到）；Xcode 雲端簽名
+- 規則：repo private 時跑 Actions 前先改 public，跑完改回 private
+- 啟動參數：--ageok --resetage --demo --lang xx --drink xx --tab journal|ask|me --entry <id> --record <drink> --note
+- Gotcha：雲端模擬器第一次啟動很慢（軟體繪圖），截圖前要等 20 秒以上；Swift 的 cos/sin 混用 Double/CGFloat 會 ambiguous
