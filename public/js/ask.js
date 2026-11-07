@@ -41,7 +41,9 @@ export async function renderAsk(el, r) {
   const comp = document.createElement('div');
   comp.className = 'composer';
   comp.innerHTML = `<textarea rows="1" placeholder="${esc(ui('ask_ph'))}"></textarea><button aria-label="${esc(ui('ask_send'))}" disabled>${ICON.send}</button>`;
-  el.appendChild(comp);
+  // 輸入框固定在畫面底部（掛在 #app，不跟著對話捲動）；離開這頁時由 app.js 移除
+  document.querySelectorAll('#app > .composer').forEach(n => n.remove());
+  document.getElementById('app').appendChild(comp);
   const box = $('.chat', el), ta = $('textarea', comp), send = $('button', comp);
   let busy = false;
 

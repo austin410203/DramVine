@@ -79,6 +79,7 @@ async function renderMain(h) {
   await (views[r.name] || viewExplore)(el, r);
   el.classList.add(r.name === 'e' || r.name === 'n' ? 'push' : 'enter');
   app.querySelector('.screen')?.remove();
+  if (r.name !== 'ask') app.querySelectorAll(':scope > .composer').forEach(n => n.remove());
   app.prepend(el);
   screen = el;
   if (scrollMem[r.h] && (r.name === 'explore' || r.name === 'journal')) el.scrollTop = scrollMem[r.h];
