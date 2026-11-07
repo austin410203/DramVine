@@ -1,7 +1,8 @@
 # 品飲手帳 iOS（原生 SwiftUI，ios/）：在雲端 Mac 建置（這台是 Windows，沒有 Xcode）
 #  - mode=sim：編成模擬器版（不簽名）→ 開起來截圖（圖鑑、條目、記錄表單、手帳、記錄頁、侍酒師、五語）→ artifact ios-sim
 #  - mode=testflight：封存、Xcode 雲端簽名、上傳 TestFlight
-# 封存直接用 Apple 代管的 Distribution 憑證（CODE_SIGN_IDENTITY=Apple Distribution）：雲端機器的 Development 憑證會撞到「已有憑證但沒有私鑰」。絕不撤銷憑證（全部 App 共用）。
+# 封存不簽名（CODE_SIGNING_ALLOWED=NO），匯出時才用 Apple 代管的 Distribution 憑證簽：雲端機器的 Development 憑證會撞到「已有憑證但沒有私鑰」，
+# 而自動簽名下又不能指定 Apple Distribution。絕不撤銷憑證（全部 App 共用）。
 # TestFlight 需要 repo secrets：APPLE_TEAM_ID、ASC_KEY_ID、ASC_ISSUER_ID、ASC_KEY_P8（App Store Connect API 金鑰，Admin 角色）
 # 規則：repo 是 private 時，跑之前先改成 public，跑完改回 private（不花 Actions 付費分鐘數）。
 name: iOS
@@ -128,7 +129,7 @@ jobs:
         run: |
           xcodebuild -project ios/DramVine.xcodeproj -scheme DramVine -configuration Release \
             -destination 'generic/platform=iOS' -archivePath build/App.xcarchive archive \
-            CURRENT_PROJECT_VERSION=${{ github.run_number }} DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY="Apple Distribution" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey.p8" \
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" > archive.log 2>&1 || true
           grep -E "error:|ARCHIVE " archive.log | head -60
