@@ -53,9 +53,9 @@ export async function writeNote(note) {
 }
 
 // 侍酒師：串流文字，onText(累積字串)
-export async function askStream(messages, context, onText) {
+export async function askStream(messages, context, onText, journal = '') {
   let r;
-  try { r = await fetch('/api/ask', { method: 'POST', headers: H, body: JSON.stringify({ messages, context, lang: getLang() }) }); }
+  try { r = await fetch('/api/ask', { method: 'POST', headers: H, body: JSON.stringify({ messages, context, journal, lang: getLang() }) }); }
   catch { throw new AIError('network'); }
   if (!r.ok) {
     const j = await r.json().catch(() => ({}));

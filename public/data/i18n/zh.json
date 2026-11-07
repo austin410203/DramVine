@@ -284,7 +284,17 @@
     "c_w_lemon": "檸檬黃",
     "c_w_gold": "金黃",
     "c_w_deepgold": "深金",
-    "c_w_amber": "琥珀"
+    "c_w_amber": "琥珀",
+    "ask_use_journal": "參考我的手帳",
+    "ask_journal_on": "侍酒師會參考你的 {n} 筆品飲記錄",
+    "ask_journal_empty": "手帳還沒有記錄，先記錄幾杯，侍酒師就能依你的口味推薦。",
+    "ask_suggest_journal": [
+      "根據我的手帳，推薦下一支酒",
+      "我的口味偏好是什麼？",
+      "我評分最高的酒有什麼共同點？",
+      "下次聚餐該帶哪一支？"
+    ],
+    "privacy_journal": "開啟「參考我的手帳」時，提問會附上手帳的文字摘要（不含照片），只用來回答，不會保存。"
   },
   "aromas": {
     "strawberry": "草莓",

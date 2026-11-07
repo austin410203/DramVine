@@ -284,7 +284,17 @@
     "c_w_lemon": "Amarillo limón",
     "c_w_gold": "Dorado",
     "c_w_deepgold": "Dorado intenso",
-    "c_w_amber": "Ámbar"
+    "c_w_amber": "Ámbar",
+    "ask_use_journal": "Usar mi cuaderno",
+    "ask_journal_on": "El sumiller usará tus {n} notas de cata",
+    "ask_journal_empty": "Tu cuaderno está vacío. Registra algunas copas y el sumiller podrá recomendarte según tu gusto.",
+    "ask_suggest_journal": [
+      "Recomiéndame la próxima botella según mi cuaderno",
+      "¿Cuáles son mis preferencias de sabor?",
+      "¿Qué tienen en común mis botellas mejor valoradas?",
+      "¿Qué botella llevo a la próxima cena?"
+    ],
+    "privacy_journal": "Con «Usar mi cuaderno» activado, se envía con tu pregunta un resumen en texto del cuaderno (sin fotos), solo para responder y sin guardarlo."
   },
   "aromas": {
     "strawberry": "Fresa",

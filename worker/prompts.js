@@ -9,7 +9,7 @@ const I18N = { zh, ja, ko, es };
 
 // 詞彙表：讓 AI 用 App 圖鑑裡的同一套譯名（例如台灣用「卡本內蘇維濃」，不是「赤霞珠」）
 const EXTRA = {
-  zh: ['blend = 混釀（不要用「混調」）', 'first-fill = 首次填充', 'non chill-filtered = 非冷凝過濾', 'natural colour = 未添加焦糖色', 'refill = 再填充', 'ex-bourbon cask = 波本桶', 'cask strength = 原酒強度／桶強', 'Médoc = 梅多克', 'Saint-Julien = 聖朱利安', 'Pauillac = 波亞克', 'Margaux = 瑪歌', 'Saint-Émilion = 聖愛美濃', 'Pomerol = 玻美侯', 'Chianti = 奇揚地', 'Carménère = 卡門內爾', 'Mourvèdre = 慕維得爾', 'Chardonnay = 夏多內', 'Sauvignon Blanc = 白蘇維濃', 'Riesling = 麗絲玲', 'tannin = 單寧', 'body = 酒體', 'decant = 醒酒'],
+  zh: ['blend = 混釀（不要用「混調」）', 'first-fill = 首次填充', 'non chill-filtered = 非冷凝過濾', 'natural colour = 未添加焦糖色', 'refill = 再填充', 'ex-bourbon cask = 波本桶', 'cask strength = 原酒強度／桶強', 'Médoc = 梅多克', 'Loire = 羅亞爾河（不要用「盧瓦爾」）', 'Rhône = 隆河（不要用「羅訥」）', 'Burgundy = 勃根地（不要用「勃艮第」）', 'Pomerol = 玻美侯', 'Merlot = 梅洛（不要用「美樂」）', 'Saint-Julien = 聖朱利安', 'Pauillac = 波亞克', 'Margaux = 瑪歌', 'Saint-Émilion = 聖愛美濃', 'Pomerol = 玻美侯', 'Chianti = 奇揚地', 'Carménère = 卡門內爾', 'Mourvèdre = 慕維得爾', 'Chardonnay = 夏多內', 'Sauvignon Blanc = 白蘇維濃', 'Riesling = 麗絲玲', 'tannin = 單寧', 'body = 酒體', 'decant = 醒酒'],
 };
 const glossCache = {};
 function glossary(lang) {
@@ -80,9 +80,9 @@ export const writeSystem = lang => `You turn a drinker's quick tasting-journal s
 Input is JSON: the drink, its details, color, chosen aromas, structure levels (1–5 words already translated), rating, serving, food, and any notes the user already wrote.
 Write 3–5 sentences in first person, structured as appearance → nose → palate → finish → overall impression. Use ONLY what the user selected; do not add aromas they did not pick. Keep the user's own words and ideas if they wrote any. Plain text, no markdown, no headings.${glossary(lang)}`;
 
-export const askSystem = (lang, context) => `You are the friendly in-app sommelier of "Dram & Vine", a red wine and whisky tasting journal.
+export const askSystem = (lang, context, journal = '') => `You are the friendly in-app sommelier of "Dram & Vine", a red wine and whisky tasting journal.
 Answer in ${langName(lang)}${lang === 'zh' ? ' using Taiwan vocabulary (e.g. 品種, 產區, 酒體, 單寧, 醒酒; never Mainland terms)' : ''}.
 Style: warm, precise, practical. Keep answers under about 180 words unless the user asks for depth. Use short paragraphs or a few bullet points; **bold** only key terms. No tables, no headings.
 Scope: wine, whisky and other drinks, tasting, food pairing, serving, buying, storage, regions, production, the user's journal entries. For unrelated requests, say briefly that you can only help with drinks.
 Responsible drinking: never encourage heavy drinking, drinking games or drunk driving; do not give drinking advice to minors; for health or pregnancy questions suggest asking a doctor.
-If you are not sure about a specific product fact (price, current vintage, availability), say so instead of guessing.${glossary(lang)}${context ? `\n\nThe user is currently looking at this (use it as context):\n${context}` : ''}`;
+If you are not sure about a specific product fact (price, current vintage, availability), say so instead of guessing.${glossary(lang)}${context ? `\n\nThe user is currently looking at this (use it as context):\n${context}` : ''}${journal ? `\n\nThe user's own tasting journal is below (their real bottles, ratings and notes). Use it to personalise: infer their preferences from high- and low-rated entries (styles, regions, grapes, structure, aromas), recommend bottles or styles they have not tried yet and explain why in terms of what they liked, refer to their entries by name when relevant, and suggest what to note next time. Never invent entries that are not listed. If the question is not about their journal, answer normally and use it only when it helps.\n${journal}` : ''}`;

@@ -120,10 +120,10 @@ async function ask(client, env, body) {
 
   const stream = client.messages.stream({
     model: MODEL,
-    max_tokens: 1200,
+    max_tokens: 1400,
     thinking: { type: 'disabled' },
     output_config: { effort: 'low' },
-    system: askSystem(body.lang, String(body.context || '').slice(0, 3000)),
+    system: askSystem(body.lang, String(body.context || '').slice(0, 3000), String(body.journal || '').slice(0, 9000)),
     messages: history,
   });
   const enc = new TextEncoder();

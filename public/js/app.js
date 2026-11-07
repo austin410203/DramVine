@@ -325,7 +325,7 @@ async function viewMe(el) {
       <button class="mi" data-export><span>${esc(ui('me_export'))}</span><span class="r">${ICON.chev}</span></button>
       <label class="mi"><span>${esc(ui('me_import'))}</span><span class="r">${ICON.chev}</span><input type="file" accept="application/json,.json" data-import></label>
     </div>
-    <p class="small-print"><b>${esc(ui('me_about'))}</b><br>${esc(ui('me_about_text'))}<br><br>${esc(ui('me_privacy'))}</p>
+    <p class="small-print"><b>${esc(ui('me_about'))}</b><br>${esc(ui('me_about_text'))}<br><br>${esc(ui('me_privacy'))}<br><br>${esc(ui('privacy_journal'))}</p>
     <div class="warnline">${esc(ui('warn'))}<br><br>Dram &amp; Vine · v0.1 · Empty Office</div>`;
   $('[data-lang]', el).onchange = async e => { LS.set('lang', e.target.value); await setLang(e.target.value); document.title = `${ui('appName')} · ${ui('tagline')}`; renderMain('#/me'); };
   quotaLeft().then(q => { const s = $('[data-quota]', el); if (!s) return; s.textContent = q.ok && q.ai ? `📷 ${q.left.scan} · 💬 ${q.left.ask}` : ui('ai_demo'); });

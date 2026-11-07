@@ -410,3 +410,13 @@ input[type=range].unset { --p: 0%; }
 .seg.three button { padding-left: 10px; padding-right: 10px; }
 .toolbar { flex-wrap: wrap; row-gap: 8px; }
 .toolbar .seg.f button { padding-left: 9px; padding-right: 9px; }
+
+/* 侍酒師：參考我的手帳 */
+.jtoggle { display: flex; align-items: center; gap: 12px; margin: 10px 20px 0; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); cursor: pointer; }
+.jtoggle input { display: none; }
+.jtoggle .sw { flex: none; width: 42px; height: 26px; border-radius: 13px; background: var(--paper-2); border: 1px solid var(--line); position: relative; transition: background .2s; }
+.jtoggle .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); transition: transform .2s; }
+.jtoggle input:checked + .sw { background: var(--accent); border-color: var(--accent); }
+.jtoggle input:checked + .sw::after { transform: translateX(16px); }
+.jtoggle b { display: block; font-size: 14px; }
+.jtoggle small { display: block; font-size: 12px; color: var(--ink-3); margin-top: 1px; }

@@ -284,7 +284,17 @@
     "c_w_lemon": "Lemon",
     "c_w_gold": "Gold",
     "c_w_deepgold": "Deep gold",
-    "c_w_amber": "Amber"
+    "c_w_amber": "Amber",
+    "ask_use_journal": "Use my journal",
+    "ask_journal_on": "The sommelier will use your {n} tasting notes",
+    "ask_journal_empty": "Your journal is empty. Log a few glasses and the sommelier can recommend by your taste.",
+    "ask_suggest_journal": [
+      "Recommend my next bottle based on my journal",
+      "What are my taste preferences?",
+      "What do my top-rated bottles have in common?",
+      "Which bottle should I bring to my next dinner?"
+    ],
+    "privacy_journal": "With “Use my journal” on, a text summary of your journal (no photos) is sent with your question, used only to answer and not stored."
   },
   "aromas": {
     "strawberry": "Strawberry",
