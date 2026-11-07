@@ -1,7 +1,7 @@
 // 品飲手帳 Dram & Vine — 主程式：外殼、路由、圖鑑、手帳、我的
 import { setLang, getLang, ui, aroma, country, entry, LANGS } from './i18n.js';
 import { allNotes, getNote, delNote, exportAll, importAll } from './db.js';
-import { esc, $, $$, ICON, pic, stars, toast, radar, fmtDate } from './ui.js';
+import { esc, $, $$, ICON, pic, stars, toast, radar, fmtDate, ico } from './ui.js';
 import { quotaLeft } from './api.js';
 import { openRecord } from './record.js';
 import { renderAsk } from './ask.js';
@@ -20,7 +20,7 @@ async function boot() {
   [S.content] = await Promise.all([fetch('data/content.json').then(r => r.json()), setLang(LS.get('lang', 'auto'))]);
   S.drink = LS.get('drink', 'wine');
   document.documentElement.dataset.drink = S.drink;
-  document.title = `${ui('appName')} · Dram & Vine`;
+  document.title = `${ui('appName')} · ${ui('tagline')}`;
   window.addEventListener('hashchange', route);
   if (LS.get('age') !== 'ok') return ageGate();
   route();
@@ -29,8 +29,8 @@ async function boot() {
 // ---------------- 年齡確認 ----------------
 function ageGate() {
   app.innerHTML = `<div class="gate"><div>
-    <img class="mark" src="img/icon-512.png" alt="" onerror="this.style.visibility='hidden'">
-    <h1>${esc(ui('appName'))}</h1><div class="en">Dram &amp; Vine</div>
+    <img class="mark" src="img/sommelier.webp" alt="" onerror="this.style.visibility='hidden'">
+    <h1>${esc(ui('appName'))}</h1><div class="en">Dram &amp; Vine</div><div class="tagline">${esc(ui('tagline'))}</div>
     <h2>${esc(ui('age_title'))}</h2><p>${esc(ui('age_sub'))}</p>
     <button class="btn primary" data-a="yes">${esc(ui('age_yes'))}</button>
     <button class="btn ghost" data-a="no">${esc(ui('age_no'))}</button>
@@ -181,9 +181,9 @@ function viewEntry(el, r) {
   if (!e) { el.innerHTML = '<p class="pad">Not found</p>'; return; }
   const tx = entry(id), d = e.drink;
   document.documentElement.dataset.drink = d;
-  const facts = [];
-  if (e.origin) facts.push([ui('origin'), country(e.origin)]);
-  if (e.temp) facts.push([ui('serve_temp'), e.temp]);
+  const facts = [], IC = S.content.icons;
+  if (e.origin) facts.push([ui('origin'), country(e.origin), IC.origin]);
+  if (e.temp) facts.push([ui('serve_temp'), e.temp, IC.temp]);
   el.innerHTML = `
     <div class="detail-hero">${pic(id, { drink: d, label: tx.sub || tx.name })}</div>
     <button class="navbtn l" data-back aria-label="${esc(ui('back'))}">${ICON.back}</button>
@@ -192,14 +192,14 @@ function viewEntry(el, r) {
       <h1>${esc(tx.name)}</h1>${tx.sub ? `<div class="sub">${esc(tx.sub)}</div>` : ''}
       <p class="tagline">${esc(tx.tagline || '')}</p>
     </div>
-    ${facts.length ? `<div class="facts">${facts.map(([k, v]) => `<div class="card fact"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`).join('')}</div>` : ''}
+    ${facts.length ? `<div class="facts">${facts.map(([k, v, ic]) => `<div class="card fact with-ico">${ico(ic)}<div><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div></div>`).join('')}</div>` : ''}
     <div class="prose"><p>${esc(tx.intro || '')}</p></div>
-    ${e.profile ? `<div class="card block"><h4>${esc(ui('profile'))}</h4>${bars(e.profile, d)}</div>` : ''}
-    ${e.aromas ? `<div class="card block"><h4>${esc(ui('typical_aromas'))}</h4><div class="chips">${e.aromas.map(a => `<span class="chip" style="--c:${aromaColor(a, d)}"><i class="dot"></i>${esc(aroma(a))}</span>`).join('')}</div></div>` : ''}
-    ${(tx.notes || []).map(n => `<h3 class="note-h">${esc(n.h)}</h3><p class="note-t">${esc(n.t)}</p>`).join('')}
-    ${tx.steps ? `<ol class="steps">${tx.steps.map(s => `<li><b>${esc(s.h)}</b><span>${esc(s.t)}</span></li>`).join('')}</ol>` : ''}
-    ${tx.pairing ? `<div class="card block"><h4>${esc(ui('pairing'))}</h4><div style="display:flex;gap:10px;align-items:flex-start">${ICON.food}<span>${esc(tx.pairing)}</span></div></div>` : ''}
-    ${tx.tip ? `<div class="tip">${ICON.bulb}${esc(tx.tip)}</div>` : ''}
+    ${e.profile ? `<div class="card block"><h4 class="h-ico">${ico(IC.profile)}${esc(ui('profile'))}</h4>${bars(e.profile, d)}</div>` : ''}
+    ${e.aromas ? `<div class="card block"><h4 class="h-ico">${ico(IC.aromas)}${esc(ui('typical_aromas'))}</h4><div class="chips">${e.aromas.map(a => `<span class="chip" style="--c:${aromaColor(a, d)}"><i class="dot"></i>${esc(aroma(a))}</span>`).join('')}</div></div>` : ''}
+    ${(tx.notes || []).map((n, i) => `<h3 class="note-h ${e.noteIcons?.[i] ? 'has-ico' : ''}">${ico(e.noteIcons?.[i])}${esc(n.h)}</h3><p class="note-t">${esc(n.t)}</p>`).join('')}
+    ${tx.steps ? `<ol class="steps ${e.stepIcons ? 'with-ico' : ''}">${tx.steps.map((s, i) => `<li>${ico(e.stepIcons?.[i], 'step-ico')}<b>${esc(s.h)}</b><span>${esc(s.t)}</span></li>`).join('')}</ol>` : ''}
+    ${tx.pairing ? `<div class="card block"><h4>${esc(ui('pairing'))}</h4><div style="display:flex;gap:12px;align-items:center">${ico(IC.pairing)}<span>${esc(tx.pairing)}</span></div></div>` : ''}
+    ${tx.tip ? `<div class="tip with-ico">${ico(IC.tip)}<span>${esc(tx.tip)}</span></div>` : ''}
     ${e.related?.length ? `<section class="section"><div class="section-h"><h3>${esc(ui('related'))}</h3></div><div class="rail">${e.related.filter(x => S.content.entries[x]).map(x => cardFor(x, S.content.entries[x].kind === 'region' || S.content.entries[x].kind === 'cask' ? 'wide' : S.content.entries[x].kind === 'basic' ? 'basic' : 'tile')).join('')}</div></section>` : ''}
     <div class="btns">
       ${e.kind !== 'basic' ? `<button class="btn primary" data-rec>${ICON.plus}${esc(ui('record_this'))}</button>` : ''}
@@ -326,7 +326,7 @@ async function viewMe(el) {
     </div>
     <p class="small-print"><b>${esc(ui('me_about'))}</b><br>${esc(ui('me_about_text'))}<br><br>${esc(ui('me_privacy'))}</p>
     <div class="warnline">${esc(ui('warn'))}<br><br>Dram &amp; Vine · v0.1 · Empty Office</div>`;
-  $('[data-lang]', el).onchange = async e => { LS.set('lang', e.target.value); await setLang(e.target.value); document.title = `${ui('appName')} · Dram & Vine`; renderMain('#/me'); };
+  $('[data-lang]', el).onchange = async e => { LS.set('lang', e.target.value); await setLang(e.target.value); document.title = `${ui('appName')} · ${ui('tagline')}`; renderMain('#/me'); };
   quotaLeft().then(q => { const s = $('[data-quota]', el); if (!s) return; s.textContent = q.ok && q.ai ? `📷 ${q.left.scan} · 💬 ${q.left.ask}` : ui('ai_demo'); });
   $('[data-export]', el).onclick = async () => {
     const data = await exportAll();

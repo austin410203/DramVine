@@ -2,7 +2,7 @@
 import { S, LS, seg, bindSeg, levelKey, aromaColor } from './app.js';
 import { ui, aroma, entry, country } from './i18n.js';
 import { getNote, putNote, newId, loadImage, resize, blobToBase64 } from './db.js';
-import { esc, $, $$, ICON, stars, toast, todayISO } from './ui.js';
+import { esc, $, $$, ICON, stars, toast, todayISO, ico } from './ui.js';
 import { scanLabel, writeNote, aiErrorText } from './api.js';
 
 const TEXT_FIELDS = {
@@ -69,7 +69,7 @@ export async function openRecord({ id, from, drink, onClose }) {
     paintRange($('[data-rating]', body));
   }
 
-  const card = (n, title, help, inner, extra = '') => `<div class="card fcard"><div class="fcard-h"><span class="n">${n}</span><h3>${esc(ui(title))}</h3>${extra}${help ? `<button class="help" data-help="${help}">${ICON.help}${esc(ui('help'))}</button>` : ''}</div><div class="helpbox hidden" data-helpbox="${help}">${help ? esc(ui(help)) : ''}</div>${inner}</div>`;
+  const card = (n, title, help, inner, extra = '') => `<div class="card fcard"><div class="fcard-h"><span class="n-ico">${ico(S.content.icons[(N.drink === 'whisky' && S.content.icons['w_' + title]) ? 'w_' + title : title])}<span class="n">${n}</span></span><h3>${esc(ui(title))}</h3>${extra}${help ? `<button class="help" data-help="${help}">${ICON.help}${esc(ui('help'))}</button>` : ''}</div><div class="helpbox hidden" data-helpbox="${help}">${help ? esc(ui(help)) : ''}</div>${inner}</div>`;
   const field = (k, l, cls = '', im = '') => `<label class="field ${cls} ${N.ai[k] ? 'ai' : ''}"><span>${esc(ui(l))}${N.ai[k] ? `<em>${esc(ui('ai_filled'))}</em>` : ''}</span><input data-f="${k}" value="${esc(N[k] || '')}" ${im ? `inputmode="${im}"` : ''} autocomplete="off"></label>`;
   const chip = (a, c) => `<button class="chip ${N.ai.aromas?.includes(a) ? 'ai' : ''}" style="--c:${c}" data-aroma="${a}" aria-pressed="${N.aromas.includes(a)}"><i class="dot"></i>${esc(aroma(a))}</button>`;
   // AI 選到但不在本類清單內的香氣，也要能顯示與取消
@@ -85,7 +85,7 @@ export async function openRecord({ id, from, drink, onClose }) {
       <div class="ticks">${[1, 2, 3, 4, 5].map(() => '<i></i>').join('')}</div></div>`;
   }
   function photoBlock() {
-    if (!photoURL) return `<label class="photo-drop"><input type="file" accept="image/*" data-photo><div class="in"><div class="cam">${ICON.camera}</div><b>${esc(ui('photo_add'))}</b><div class="hint">${esc(ui('ai_scan_hint'))}</div></div></label>`;
+    if (!photoURL) return `<label class="photo-drop"><input type="file" accept="image/*" data-photo><div class="in"><div class="cam">${ico(S.content.icons.photo, 'big')}</div><b>${esc(ui('photo_add'))}</b><div class="hint">${esc(ui('ai_scan_hint'))}</div></div></label>`;
     return `<div class="photo-prev ${busy ? 'scanning' : ''}"><img src="${photoURL}" alt=""><label class="change btn small ghost">${esc(ui('photo_change'))}<input type="file" accept="image/*" data-photo></label></div>
       <div class="scan-bar"><button class="btn gold" data-scan ${busy ? 'disabled' : ''}>${busy ? `<span class="spin"></span>${esc(ui('ai_scanning'))}` : `${ICON.spark}${esc(ui('ai_scan'))}`}</button></div>`;
   }

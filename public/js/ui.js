@@ -41,6 +41,9 @@ export function pic(id, { drink = 'wine', label = '', cls = '', src } = {}) {
   return `<div class="ph ${drink === 'whisky' ? 'whisky' : ''} ${cls}"><span class="glyph">${g}</span>${url === null ? '' : `<img class="loading" src="${esc(url)}" alt="" loading="lazy" onload="this.classList.remove('loading');this.previousElementSibling.style.display='none'" onerror="this.remove()">`}</div>`;
 }
 
+// 手繪說明小圖示：img/i/<name>.webp
+export const ico = (name, cls = '') => name ? `<img class="ico ${cls}" src="img/i/${esc(name)}.webp" alt="" aria-hidden="true" onerror="this.style.visibility='hidden'">` : '';
+
 export function toast(msg, ms = 2200) {
   const app = document.getElementById('app');
   app.querySelectorAll('.toast').forEach(n => n.remove());

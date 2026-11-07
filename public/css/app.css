@@ -381,3 +381,24 @@ input[type=range].unset { --p: 0%; }
 @keyframes rot { to { transform: rotate(360deg); } }
 .hidden { display: none !important; }
 .muted { color: var(--ink-3); }
+
+/* ---------- 手繪說明圖示 ---------- */
+.ico { width: 40px; height: 40px; flex: none; border-radius: 12px; object-fit: cover; background: #f3ebdd; box-shadow: 0 0 0 1px var(--line), 0 2px 6px -2px rgba(60,35,20,.25); }
+.ico.big { width: 64px; height: 64px; border-radius: 50%; }
+.fact.with-ico { display: flex; gap: 10px; align-items: center; }
+.h-ico { display: flex; align-items: center; gap: 10px; }
+.h-ico .ico { width: 30px; height: 30px; border-radius: 9px; }
+.note-h.has-ico::before { display: none; }
+.note-h .ico { width: 34px; height: 34px; border-radius: 10px; }
+.steps.with-ico li { padding-left: 72px; min-height: 72px; }
+.steps.with-ico li::before { left: 44px; top: 42px; width: 20px; height: 20px; font-size: 13px; background: var(--card); z-index: 1; }
+.steps .step-ico { position: absolute; left: 12px; top: 12px; width: 46px; height: 46px; }
+.tip.with-ico { padding-left: 14px; display: flex; gap: 12px; align-items: center; }
+.tip.with-ico .ico { width: 34px; height: 34px; }
+.n-ico { position: relative; flex: none; }
+.n-ico .ico { width: 36px; height: 36px; border-radius: 11px; display: block; }
+.n-ico .n { position: absolute; right: -6px; bottom: -6px; width: 18px; height: 18px; font-size: 11px; background: var(--card); }
+.photo-drop .cam { background: none; width: auto; height: auto; }
+.gate .tagline { margin-top: 10px; font: 600 15px/1.4 var(--serif-zh); color: #f1d9ae; letter-spacing: .12em; }
+.gate .mark { border-radius: 50%; width: 120px; height: 120px; object-fit: cover; box-shadow: 0 0 0 3px #b8935a, 0 16px 40px rgba(0,0,0,.45); }
+.stage-tag { margin: 18px 0 0; font: 700 18px/1.4 var(--serif-zh); color: #f1d9ae; letter-spacing: .08em; }

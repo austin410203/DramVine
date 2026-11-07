@@ -2,118 +2,1462 @@
   "version": 1,
   "aromaGroups": {
     "wine": [
-      { "id": "red_fruit", "color": "#c23b4a", "items": ["strawberry", "raspberry", "red_cherry", "cranberry", "red_plum"] },
-      { "id": "black_fruit", "color": "#4b1f3a", "items": ["blackberry", "blackcurrant", "black_cherry", "plum", "blueberry"] },
-      { "id": "dried_fruit", "color": "#8a4b2a", "items": ["fig", "prune", "raisin", "jam"] },
-      { "id": "floral", "color": "#8e6fb3", "items": ["violet", "rose", "lavender"] },
-      { "id": "herbal", "color": "#5f7d4a", "items": ["bell_pepper", "mint", "eucalyptus", "dried_herbs"] },
-      { "id": "spice", "color": "#a0522d", "items": ["black_pepper", "clove", "cinnamon", "licorice"] },
-      { "id": "oak", "color": "#b8864b", "items": ["vanilla", "cedar", "toast", "smoke", "coffee", "chocolate", "coconut"] },
-      { "id": "earth", "color": "#6b5644", "items": ["leather", "tobacco", "forest_floor", "mushroom", "truffle", "graphite"] }
+      {
+        "id": "red_fruit",
+        "color": "#c23b4a",
+        "items": [
+          "strawberry",
+          "raspberry",
+          "red_cherry",
+          "cranberry",
+          "red_plum"
+        ]
+      },
+      {
+        "id": "black_fruit",
+        "color": "#4b1f3a",
+        "items": [
+          "blackberry",
+          "blackcurrant",
+          "black_cherry",
+          "plum",
+          "blueberry"
+        ]
+      },
+      {
+        "id": "dried_fruit",
+        "color": "#8a4b2a",
+        "items": [
+          "fig",
+          "prune",
+          "raisin",
+          "jam"
+        ]
+      },
+      {
+        "id": "floral",
+        "color": "#8e6fb3",
+        "items": [
+          "violet",
+          "rose",
+          "lavender"
+        ]
+      },
+      {
+        "id": "herbal",
+        "color": "#5f7d4a",
+        "items": [
+          "bell_pepper",
+          "mint",
+          "eucalyptus",
+          "dried_herbs"
+        ]
+      },
+      {
+        "id": "spice",
+        "color": "#a0522d",
+        "items": [
+          "black_pepper",
+          "clove",
+          "cinnamon",
+          "licorice"
+        ]
+      },
+      {
+        "id": "oak",
+        "color": "#b8864b",
+        "items": [
+          "vanilla",
+          "cedar",
+          "toast",
+          "smoke",
+          "coffee",
+          "chocolate",
+          "coconut"
+        ]
+      },
+      {
+        "id": "earth",
+        "color": "#6b5644",
+        "items": [
+          "leather",
+          "tobacco",
+          "forest_floor",
+          "mushroom",
+          "truffle",
+          "graphite"
+        ]
+      }
     ],
     "whisky": [
-      { "id": "w_fruit", "color": "#d9892b", "items": ["apple", "pear", "citrus", "peach", "tropical", "raisin", "fig"] },
-      { "id": "w_floral", "color": "#9c7bb8", "items": ["heather", "blossom", "grass"] },
-      { "id": "w_cereal", "color": "#c9a45c", "items": ["malt", "biscuit", "bread"] },
-      { "id": "w_sweet", "color": "#c9822e", "items": ["honey", "vanilla", "caramel", "toffee", "chocolate"] },
-      { "id": "w_peat", "color": "#5b5550", "items": ["peat_smoke", "bonfire", "iodine", "ash"] },
-      { "id": "w_maritime", "color": "#4f7a8a", "items": ["sea_salt", "seaweed"] },
-      { "id": "w_sherry", "color": "#7a2e2e", "items": ["sherry", "walnut", "almond"] },
-      { "id": "w_spice", "color": "#a0522d", "items": ["cinnamon", "clove", "ginger", "nutmeg", "black_pepper"] },
-      { "id": "w_wood", "color": "#8b6a45", "items": ["oak", "cedar", "sandalwood", "leather", "tobacco"] }
+      {
+        "id": "w_fruit",
+        "color": "#d9892b",
+        "items": [
+          "apple",
+          "pear",
+          "citrus",
+          "peach",
+          "tropical",
+          "raisin",
+          "fig"
+        ]
+      },
+      {
+        "id": "w_floral",
+        "color": "#9c7bb8",
+        "items": [
+          "heather",
+          "blossom",
+          "grass"
+        ]
+      },
+      {
+        "id": "w_cereal",
+        "color": "#c9a45c",
+        "items": [
+          "malt",
+          "biscuit",
+          "bread"
+        ]
+      },
+      {
+        "id": "w_sweet",
+        "color": "#c9822e",
+        "items": [
+          "honey",
+          "vanilla",
+          "caramel",
+          "toffee",
+          "chocolate"
+        ]
+      },
+      {
+        "id": "w_peat",
+        "color": "#5b5550",
+        "items": [
+          "peat_smoke",
+          "bonfire",
+          "iodine",
+          "ash"
+        ]
+      },
+      {
+        "id": "w_maritime",
+        "color": "#4f7a8a",
+        "items": [
+          "sea_salt",
+          "seaweed"
+        ]
+      },
+      {
+        "id": "w_sherry",
+        "color": "#7a2e2e",
+        "items": [
+          "sherry",
+          "walnut",
+          "almond"
+        ]
+      },
+      {
+        "id": "w_spice",
+        "color": "#a0522d",
+        "items": [
+          "cinnamon",
+          "clove",
+          "ginger",
+          "nutmeg",
+          "black_pepper"
+        ]
+      },
+      {
+        "id": "w_wood",
+        "color": "#8b6a45",
+        "items": [
+          "oak",
+          "cedar",
+          "sandalwood",
+          "leather",
+          "tobacco"
+        ]
+      }
     ]
   },
   "structure": {
-    "wine": ["sweetness", "acidity", "tannin", "body", "alcohol", "finish"],
-    "whisky": ["sweetness", "fruit", "smoke", "spice", "body", "finish"]
+    "wine": [
+      "sweetness",
+      "acidity",
+      "tannin",
+      "body",
+      "alcohol",
+      "finish"
+    ],
+    "whisky": [
+      "sweetness",
+      "fruit",
+      "smoke",
+      "spice",
+      "body",
+      "finish"
+    ]
   },
   "colors": {
     "wine": [
-      { "id": "purple", "hex": "#4a1236" },
-      { "id": "ruby", "hex": "#8e1b2b" },
-      { "id": "garnet", "hex": "#7a2a24" },
-      { "id": "tawny", "hex": "#9a5a2e" },
-      { "id": "brown", "hex": "#6a3d22" }
+      {
+        "id": "purple",
+        "hex": "#4a1236"
+      },
+      {
+        "id": "ruby",
+        "hex": "#8e1b2b"
+      },
+      {
+        "id": "garnet",
+        "hex": "#7a2a24"
+      },
+      {
+        "id": "tawny",
+        "hex": "#9a5a2e"
+      },
+      {
+        "id": "brown",
+        "hex": "#6a3d22"
+      }
     ],
     "whisky": [
-      { "id": "straw", "hex": "#e9cf7a" },
-      { "id": "gold", "hex": "#d9a640" },
-      { "id": "amber", "hex": "#c47a22" },
-      { "id": "copper", "hex": "#a8521c" },
-      { "id": "mahogany", "hex": "#6e2c14" }
+      {
+        "id": "straw",
+        "hex": "#e9cf7a"
+      },
+      {
+        "id": "gold",
+        "hex": "#d9a640"
+      },
+      {
+        "id": "amber",
+        "hex": "#c47a22"
+      },
+      {
+        "id": "copper",
+        "hex": "#a8521c"
+      },
+      {
+        "id": "mahogany",
+        "hex": "#6e2c14"
+      }
     ]
   },
   "sections": {
     "wine": [
-      { "id": "basics", "items": ["how-to-taste", "read-label", "serving", "food-pairing", "aging"] },
-      { "id": "grapes", "items": ["cabernet-sauvignon", "merlot", "pinot-noir", "syrah", "grenache", "tempranillo", "sangiovese", "nebbiolo", "malbec", "zinfandel", "cabernet-franc", "gamay"] },
-      { "id": "regions", "items": ["bordeaux", "burgundy", "rhone", "rioja", "tuscany", "piedmont", "napa", "barossa", "mendoza", "chile"] }
+      {
+        "id": "basics",
+        "items": [
+          "how-to-taste",
+          "read-label",
+          "serving",
+          "food-pairing",
+          "aging"
+        ]
+      },
+      {
+        "id": "grapes",
+        "items": [
+          "cabernet-sauvignon",
+          "merlot",
+          "pinot-noir",
+          "syrah",
+          "grenache",
+          "tempranillo",
+          "sangiovese",
+          "nebbiolo",
+          "malbec",
+          "zinfandel",
+          "cabernet-franc",
+          "gamay"
+        ]
+      },
+      {
+        "id": "regions",
+        "items": [
+          "bordeaux",
+          "burgundy",
+          "rhone",
+          "rioja",
+          "tuscany",
+          "piedmont",
+          "napa",
+          "barossa",
+          "mendoza",
+          "chile"
+        ]
+      }
     ],
     "whisky": [
-      { "id": "w_basics", "items": ["how-whisky-is-made", "how-to-nose", "label-terms", "peat", "ways-to-drink"] },
-      { "id": "types", "items": ["single-malt-scotch", "blended-scotch", "bourbon", "rye", "irish", "japanese", "taiwanese", "canadian"] },
-      { "id": "scotch_regions", "items": ["speyside", "highlands", "islay", "lowlands", "campbeltown", "islands"] },
-      { "id": "casks", "items": ["ex-bourbon", "sherry-cask", "port-cask", "wine-cask", "mizunara", "new-charred-oak"] }
+      {
+        "id": "w_basics",
+        "items": [
+          "how-whisky-is-made",
+          "how-to-nose",
+          "label-terms",
+          "peat",
+          "ways-to-drink"
+        ]
+      },
+      {
+        "id": "types",
+        "items": [
+          "single-malt-scotch",
+          "blended-scotch",
+          "bourbon",
+          "rye",
+          "irish",
+          "japanese",
+          "taiwanese",
+          "canadian"
+        ]
+      },
+      {
+        "id": "scotch_regions",
+        "items": [
+          "speyside",
+          "highlands",
+          "islay",
+          "lowlands",
+          "campbeltown",
+          "islands"
+        ]
+      },
+      {
+        "id": "casks",
+        "items": [
+          "ex-bourbon",
+          "sherry-cask",
+          "port-cask",
+          "wine-cask",
+          "mizunara",
+          "new-charred-oak"
+        ]
+      }
     ]
   },
   "entries": {
-    "how-to-taste": { "kind": "basic", "drink": "wine" },
-    "read-label": { "kind": "basic", "drink": "wine" },
-    "serving": { "kind": "basic", "drink": "wine" },
-    "food-pairing": { "kind": "basic", "drink": "wine" },
-    "aging": { "kind": "basic", "drink": "wine" },
-
-    "cabernet-sauvignon": { "kind": "grape", "drink": "wine", "origin": "FR", "profile": { "sweetness": 1, "acidity": 3, "tannin": 5, "body": 5, "alcohol": 4 }, "aromas": ["blackcurrant", "black_cherry", "cedar", "bell_pepper", "mint", "vanilla", "tobacco"], "related": ["bordeaux", "napa", "chile", "merlot", "cabernet-franc"], "temp": "16–18°C" },
-    "merlot": { "kind": "grape", "drink": "wine", "origin": "FR", "profile": { "sweetness": 1, "acidity": 3, "tannin": 3, "body": 4, "alcohol": 4 }, "aromas": ["plum", "black_cherry", "red_plum", "chocolate", "vanilla", "fig"], "related": ["bordeaux", "cabernet-sauvignon", "cabernet-franc"], "temp": "15–17°C" },
-    "pinot-noir": { "kind": "grape", "drink": "wine", "origin": "FR", "profile": { "sweetness": 1, "acidity": 4, "tannin": 2, "body": 2, "alcohol": 3 }, "aromas": ["red_cherry", "raspberry", "strawberry", "rose", "mushroom", "forest_floor"], "related": ["burgundy", "gamay"], "temp": "13–16°C" },
-    "syrah": { "kind": "grape", "drink": "wine", "origin": "FR", "profile": { "sweetness": 1, "acidity": 3, "tannin": 4, "body": 5, "alcohol": 4 }, "aromas": ["blackberry", "blueberry", "black_pepper", "violet", "smoke", "leather"], "related": ["rhone", "barossa", "grenache"], "temp": "16–18°C" },
-    "grenache": { "kind": "grape", "drink": "wine", "origin": "ES", "profile": { "sweetness": 1, "acidity": 2, "tannin": 2, "body": 4, "alcohol": 5 }, "aromas": ["strawberry", "raspberry", "jam", "cinnamon", "dried_herbs", "licorice"], "related": ["rhone", "rioja", "syrah", "barossa"], "temp": "15–17°C" },
-    "tempranillo": { "kind": "grape", "drink": "wine", "origin": "ES", "profile": { "sweetness": 1, "acidity": 3, "tannin": 4, "body": 4, "alcohol": 4 }, "aromas": ["red_cherry", "fig", "leather", "tobacco", "vanilla", "coconut"], "related": ["rioja", "grenache"], "temp": "16–18°C" },
-    "sangiovese": { "kind": "grape", "drink": "wine", "origin": "IT", "profile": { "sweetness": 1, "acidity": 5, "tannin": 4, "body": 3, "alcohol": 3 }, "aromas": ["red_cherry", "red_plum", "dried_herbs", "tobacco", "leather", "forest_floor"], "related": ["tuscany", "nebbiolo"], "temp": "15–17°C" },
-    "nebbiolo": { "kind": "grape", "drink": "wine", "origin": "IT", "profile": { "sweetness": 1, "acidity": 5, "tannin": 5, "body": 4, "alcohol": 4 }, "aromas": ["rose", "red_cherry", "licorice", "truffle", "tobacco", "leather"], "related": ["piedmont", "sangiovese"], "temp": "16–18°C" },
-    "malbec": { "kind": "grape", "drink": "wine", "origin": "FR", "profile": { "sweetness": 1, "acidity": 3, "tannin": 4, "body": 5, "alcohol": 4 }, "aromas": ["plum", "blackberry", "violet", "chocolate", "tobacco", "vanilla"], "related": ["mendoza", "cabernet-sauvignon"], "temp": "16–18°C" },
-    "zinfandel": { "kind": "grape", "drink": "wine", "origin": "US", "profile": { "sweetness": 2, "acidity": 3, "tannin": 3, "body": 5, "alcohol": 5 }, "aromas": ["jam", "blackberry", "raisin", "cinnamon", "black_pepper", "smoke"], "related": ["napa", "grenache"], "temp": "15–17°C" },
-    "cabernet-franc": { "kind": "grape", "drink": "wine", "origin": "FR", "profile": { "sweetness": 1, "acidity": 4, "tannin": 3, "body": 3, "alcohol": 3 }, "aromas": ["raspberry", "red_cherry", "bell_pepper", "violet", "graphite", "dried_herbs"], "related": ["bordeaux", "cabernet-sauvignon", "merlot"], "temp": "14–16°C" },
-    "gamay": { "kind": "grape", "drink": "wine", "origin": "FR", "profile": { "sweetness": 1, "acidity": 4, "tannin": 1, "body": 2, "alcohol": 2 }, "aromas": ["raspberry", "red_cherry", "cranberry", "violet", "strawberry"], "related": ["burgundy", "pinot-noir"], "temp": "12–14°C" },
-
-    "bordeaux": { "kind": "region", "drink": "wine", "origin": "FR", "related": ["cabernet-sauvignon", "merlot", "cabernet-franc"] },
-    "burgundy": { "kind": "region", "drink": "wine", "origin": "FR", "related": ["pinot-noir", "gamay"] },
-    "rhone": { "kind": "region", "drink": "wine", "origin": "FR", "related": ["syrah", "grenache"] },
-    "rioja": { "kind": "region", "drink": "wine", "origin": "ES", "related": ["tempranillo", "grenache"] },
-    "tuscany": { "kind": "region", "drink": "wine", "origin": "IT", "related": ["sangiovese", "cabernet-sauvignon"] },
-    "piedmont": { "kind": "region", "drink": "wine", "origin": "IT", "related": ["nebbiolo"] },
-    "napa": { "kind": "region", "drink": "wine", "origin": "US", "related": ["cabernet-sauvignon", "zinfandel", "merlot"] },
-    "barossa": { "kind": "region", "drink": "wine", "origin": "AU", "related": ["syrah", "grenache"] },
-    "mendoza": { "kind": "region", "drink": "wine", "origin": "AR", "related": ["malbec"] },
-    "chile": { "kind": "region", "drink": "wine", "origin": "CL", "related": ["cabernet-sauvignon", "merlot"] },
-
-    "how-whisky-is-made": { "kind": "basic", "drink": "whisky" },
-    "how-to-nose": { "kind": "basic", "drink": "whisky" },
-    "label-terms": { "kind": "basic", "drink": "whisky" },
-    "peat": { "kind": "basic", "drink": "whisky", "related": ["islay", "islands"] },
-    "ways-to-drink": { "kind": "basic", "drink": "whisky" },
-
-    "single-malt-scotch": { "kind": "type", "drink": "whisky", "origin": "GB", "profile": { "sweetness": 3, "fruit": 4, "smoke": 2, "spice": 3, "body": 3 }, "aromas": ["malt", "honey", "apple", "heather", "oak", "vanilla"], "related": ["speyside", "islay", "highlands", "ex-bourbon", "sherry-cask"] },
-    "blended-scotch": { "kind": "type", "drink": "whisky", "origin": "GB", "profile": { "sweetness": 3, "fruit": 3, "smoke": 2, "spice": 2, "body": 2 }, "aromas": ["honey", "vanilla", "malt", "pear", "biscuit", "peat_smoke"], "related": ["single-malt-scotch", "ways-to-drink"] },
-    "bourbon": { "kind": "type", "drink": "whisky", "origin": "US", "profile": { "sweetness": 5, "fruit": 3, "smoke": 1, "spice": 3, "body": 4 }, "aromas": ["vanilla", "caramel", "toffee", "cinnamon", "oak", "peach"], "related": ["new-charred-oak", "rye"] },
-    "rye": { "kind": "type", "drink": "whisky", "origin": "US", "profile": { "sweetness": 2, "fruit": 3, "smoke": 1, "spice": 5, "body": 3 }, "aromas": ["black_pepper", "clove", "ginger", "bread", "citrus", "oak"], "related": ["bourbon", "canadian"] },
-    "irish": { "kind": "type", "drink": "whisky", "origin": "IE", "profile": { "sweetness": 3, "fruit": 4, "smoke": 1, "spice": 2, "body": 2 }, "aromas": ["apple", "pear", "honey", "vanilla", "biscuit", "grass"], "related": ["ex-bourbon", "sherry-cask"] },
-    "japanese": { "kind": "type", "drink": "whisky", "origin": "JP", "profile": { "sweetness": 3, "fruit": 4, "smoke": 2, "spice": 2, "body": 3 }, "aromas": ["sandalwood", "honey", "citrus", "peach", "blossom", "oak"], "related": ["mizunara", "ways-to-drink"] },
-    "taiwanese": { "kind": "type", "drink": "whisky", "origin": "TW", "profile": { "sweetness": 4, "fruit": 5, "smoke": 1, "spice": 3, "body": 4 }, "aromas": ["tropical", "peach", "vanilla", "toffee", "raisin", "cinnamon"], "related": ["wine-cask", "sherry-cask", "ex-bourbon"] },
-    "canadian": { "kind": "type", "drink": "whisky", "origin": "CA", "profile": { "sweetness": 4, "fruit": 3, "smoke": 1, "spice": 3, "body": 2 }, "aromas": ["caramel", "vanilla", "toffee", "black_pepper", "bread", "oak"], "related": ["rye", "ways-to-drink"] },
-
-    "speyside": { "kind": "region", "drink": "whisky", "origin": "GB", "profile": { "sweetness": 4, "fruit": 5, "smoke": 1, "spice": 2, "body": 3 }, "aromas": ["apple", "pear", "honey", "blossom", "raisin", "sherry"], "related": ["sherry-cask", "single-malt-scotch"] },
-    "highlands": { "kind": "region", "drink": "whisky", "origin": "GB", "profile": { "sweetness": 3, "fruit": 4, "smoke": 2, "spice": 3, "body": 4 }, "aromas": ["heather", "honey", "citrus", "malt", "oak", "ginger"], "related": ["single-malt-scotch"] },
-    "islay": { "kind": "region", "drink": "whisky", "origin": "GB", "profile": { "sweetness": 2, "fruit": 2, "smoke": 5, "spice": 3, "body": 4 }, "aromas": ["peat_smoke", "iodine", "sea_salt", "seaweed", "ash", "vanilla"], "related": ["peat", "islands"] },
-    "lowlands": { "kind": "region", "drink": "whisky", "origin": "GB", "profile": { "sweetness": 3, "fruit": 4, "smoke": 1, "spice": 1, "body": 1 }, "aromas": ["grass", "citrus", "blossom", "malt", "biscuit"], "related": ["single-malt-scotch"] },
-    "campbeltown": { "kind": "region", "drink": "whisky", "origin": "GB", "profile": { "sweetness": 3, "fruit": 3, "smoke": 3, "spice": 3, "body": 4 }, "aromas": ["sea_salt", "toffee", "peat_smoke", "pear", "oak"], "related": ["islay", "single-malt-scotch"] },
-    "islands": { "kind": "region", "drink": "whisky", "origin": "GB", "profile": { "sweetness": 3, "fruit": 3, "smoke": 3, "spice": 3, "body": 3 }, "aromas": ["sea_salt", "heather", "honey", "peat_smoke", "black_pepper"], "related": ["islay", "peat"] },
-
-    "ex-bourbon": { "kind": "cask", "drink": "whisky", "aromas": ["vanilla", "honey", "caramel", "apple", "peach", "coconut"], "related": ["bourbon", "new-charred-oak"] },
-    "sherry-cask": { "kind": "cask", "drink": "whisky", "aromas": ["sherry", "raisin", "fig", "walnut", "chocolate", "cinnamon"], "related": ["speyside", "port-cask"] },
-    "port-cask": { "kind": "cask", "drink": "whisky", "aromas": ["raisin", "plum", "chocolate", "cinnamon", "jam"], "related": ["sherry-cask", "wine-cask"] },
-    "wine-cask": { "kind": "cask", "drink": "whisky", "aromas": ["red_cherry", "blackberry", "chocolate", "clove", "oak"], "related": ["taiwanese", "port-cask"] },
-    "mizunara": { "kind": "cask", "drink": "whisky", "aromas": ["sandalwood", "coconut", "honey", "citrus", "clove"], "related": ["japanese"] },
-    "new-charred-oak": { "kind": "cask", "drink": "whisky", "aromas": ["vanilla", "caramel", "toast", "smoke", "coconut", "cinnamon"], "related": ["bourbon", "rye", "ex-bourbon"] }
+    "how-to-taste": {
+      "kind": "basic",
+      "drink": "wine",
+      "stepIcons": [
+        "eye",
+        "swirl",
+        "nose",
+        "sip",
+        "hourglass"
+      ]
+    },
+    "read-label": {
+      "kind": "basic",
+      "drink": "wine",
+      "stepIcons": [
+        "chateau",
+        "laurel",
+        "calendar",
+        "grapes",
+        "hydrometer"
+      ]
+    },
+    "serving": {
+      "kind": "basic",
+      "drink": "wine",
+      "stepIcons": [
+        "thermometer",
+        "tulip_glass",
+        "decanter",
+        "cork_bottle"
+      ]
+    },
+    "food-pairing": {
+      "kind": "basic",
+      "drink": "wine",
+      "stepIcons": [
+        "balance",
+        "steak",
+        "lemon",
+        "chili",
+        "map_pin"
+      ]
+    },
+    "aging": {
+      "kind": "basic",
+      "drink": "wine",
+      "stepIcons": [
+        "laurel",
+        "cellar",
+        "clock"
+      ]
+    },
+    "cabernet-sauvignon": {
+      "kind": "grape",
+      "drink": "wine",
+      "origin": "FR",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 3,
+        "tannin": 5,
+        "body": 5,
+        "alcohol": 4
+      },
+      "aromas": [
+        "blackcurrant",
+        "black_cherry",
+        "cedar",
+        "bell_pepper",
+        "mint",
+        "vanilla",
+        "tobacco"
+      ],
+      "related": [
+        "bordeaux",
+        "napa",
+        "chile",
+        "merlot",
+        "cabernet-franc"
+      ],
+      "temp": "16–18°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "merlot": {
+      "kind": "grape",
+      "drink": "wine",
+      "origin": "FR",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 3,
+        "tannin": 3,
+        "body": 4,
+        "alcohol": 4
+      },
+      "aromas": [
+        "plum",
+        "black_cherry",
+        "red_plum",
+        "chocolate",
+        "vanilla",
+        "fig"
+      ],
+      "related": [
+        "bordeaux",
+        "cabernet-sauvignon",
+        "cabernet-franc"
+      ],
+      "temp": "15–17°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "pinot-noir": {
+      "kind": "grape",
+      "drink": "wine",
+      "origin": "FR",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 4,
+        "tannin": 2,
+        "body": 2,
+        "alcohol": 3
+      },
+      "aromas": [
+        "red_cherry",
+        "raspberry",
+        "strawberry",
+        "rose",
+        "mushroom",
+        "forest_floor"
+      ],
+      "related": [
+        "burgundy",
+        "gamay"
+      ],
+      "temp": "13–16°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "syrah": {
+      "kind": "grape",
+      "drink": "wine",
+      "origin": "FR",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 3,
+        "tannin": 4,
+        "body": 5,
+        "alcohol": 4
+      },
+      "aromas": [
+        "blackberry",
+        "blueberry",
+        "black_pepper",
+        "violet",
+        "smoke",
+        "leather"
+      ],
+      "related": [
+        "rhone",
+        "barossa",
+        "grenache"
+      ],
+      "temp": "16–18°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "grenache": {
+      "kind": "grape",
+      "drink": "wine",
+      "origin": "ES",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 2,
+        "tannin": 2,
+        "body": 4,
+        "alcohol": 5
+      },
+      "aromas": [
+        "strawberry",
+        "raspberry",
+        "jam",
+        "cinnamon",
+        "dried_herbs",
+        "licorice"
+      ],
+      "related": [
+        "rhone",
+        "rioja",
+        "syrah",
+        "barossa"
+      ],
+      "temp": "15–17°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "tempranillo": {
+      "kind": "grape",
+      "drink": "wine",
+      "origin": "ES",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 3,
+        "tannin": 4,
+        "body": 4,
+        "alcohol": 4
+      },
+      "aromas": [
+        "red_cherry",
+        "fig",
+        "leather",
+        "tobacco",
+        "vanilla",
+        "coconut"
+      ],
+      "related": [
+        "rioja",
+        "grenache"
+      ],
+      "temp": "16–18°C",
+      "noteIcons": [
+        "nose",
+        "laurel"
+      ]
+    },
+    "sangiovese": {
+      "kind": "grape",
+      "drink": "wine",
+      "origin": "IT",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 5,
+        "tannin": 4,
+        "body": 3,
+        "alcohol": 3
+      },
+      "aromas": [
+        "red_cherry",
+        "red_plum",
+        "dried_herbs",
+        "tobacco",
+        "leather",
+        "forest_floor"
+      ],
+      "related": [
+        "tuscany",
+        "nebbiolo"
+      ],
+      "temp": "15–17°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "nebbiolo": {
+      "kind": "grape",
+      "drink": "wine",
+      "origin": "IT",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 5,
+        "tannin": 5,
+        "body": 4,
+        "alcohol": 4
+      },
+      "aromas": [
+        "rose",
+        "red_cherry",
+        "licorice",
+        "truffle",
+        "tobacco",
+        "leather"
+      ],
+      "related": [
+        "piedmont",
+        "sangiovese"
+      ],
+      "temp": "16–18°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "malbec": {
+      "kind": "grape",
+      "drink": "wine",
+      "origin": "FR",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 3,
+        "tannin": 4,
+        "body": 5,
+        "alcohol": 4
+      },
+      "aromas": [
+        "plum",
+        "blackberry",
+        "violet",
+        "chocolate",
+        "tobacco",
+        "vanilla"
+      ],
+      "related": [
+        "mendoza",
+        "cabernet-sauvignon"
+      ],
+      "temp": "16–18°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "zinfandel": {
+      "kind": "grape",
+      "drink": "wine",
+      "origin": "US",
+      "profile": {
+        "sweetness": 2,
+        "acidity": 3,
+        "tannin": 3,
+        "body": 5,
+        "alcohol": 5
+      },
+      "aromas": [
+        "jam",
+        "blackberry",
+        "raisin",
+        "cinnamon",
+        "black_pepper",
+        "smoke"
+      ],
+      "related": [
+        "napa",
+        "grenache"
+      ],
+      "temp": "15–17°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "cabernet-franc": {
+      "kind": "grape",
+      "drink": "wine",
+      "origin": "FR",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 4,
+        "tannin": 3,
+        "body": 3,
+        "alcohol": 3
+      },
+      "aromas": [
+        "raspberry",
+        "red_cherry",
+        "bell_pepper",
+        "violet",
+        "graphite",
+        "dried_herbs"
+      ],
+      "related": [
+        "bordeaux",
+        "cabernet-sauvignon",
+        "merlot"
+      ],
+      "temp": "14–16°C",
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "gamay": {
+      "kind": "grape",
+      "drink": "wine",
+      "origin": "FR",
+      "profile": {
+        "sweetness": 1,
+        "acidity": 4,
+        "tannin": 1,
+        "body": 2,
+        "alcohol": 2
+      },
+      "aromas": [
+        "raspberry",
+        "red_cherry",
+        "cranberry",
+        "violet",
+        "strawberry"
+      ],
+      "related": [
+        "burgundy",
+        "pinot-noir"
+      ],
+      "temp": "12–14°C",
+      "noteIcons": [
+        "nose",
+        "laurel"
+      ]
+    },
+    "bordeaux": {
+      "kind": "region",
+      "drink": "wine",
+      "origin": "FR",
+      "related": [
+        "cabernet-sauvignon",
+        "merlot",
+        "cabernet-franc"
+      ],
+      "noteIcons": [
+        "map_pin",
+        "laurel"
+      ]
+    },
+    "burgundy": {
+      "kind": "region",
+      "drink": "wine",
+      "origin": "FR",
+      "related": [
+        "pinot-noir",
+        "gamay"
+      ],
+      "noteIcons": [
+        "laurel",
+        "chateau"
+      ]
+    },
+    "rhone": {
+      "kind": "region",
+      "drink": "wine",
+      "origin": "FR",
+      "related": [
+        "syrah",
+        "grenache"
+      ],
+      "noteIcons": [
+        "map_pin",
+        "tulip_glass"
+      ]
+    },
+    "rioja": {
+      "kind": "region",
+      "drink": "wine",
+      "origin": "ES",
+      "related": [
+        "tempranillo",
+        "grenache"
+      ],
+      "noteIcons": [
+        "laurel",
+        "tulip_glass"
+      ]
+    },
+    "tuscany": {
+      "kind": "region",
+      "drink": "wine",
+      "origin": "IT",
+      "related": [
+        "sangiovese",
+        "cabernet-sauvignon"
+      ],
+      "noteIcons": [
+        "map_pin",
+        "laurel"
+      ]
+    },
+    "piedmont": {
+      "kind": "region",
+      "drink": "wine",
+      "origin": "IT",
+      "related": [
+        "nebbiolo"
+      ],
+      "noteIcons": [
+        "map_pin",
+        "tulip_glass"
+      ]
+    },
+    "napa": {
+      "kind": "region",
+      "drink": "wine",
+      "origin": "US",
+      "related": [
+        "cabernet-sauvignon",
+        "zinfandel",
+        "merlot"
+      ],
+      "noteIcons": [
+        "tulip_glass",
+        "map_pin"
+      ]
+    },
+    "barossa": {
+      "kind": "region",
+      "drink": "wine",
+      "origin": "AU",
+      "related": [
+        "syrah",
+        "grenache"
+      ],
+      "noteIcons": [
+        "tulip_glass",
+        "map_pin"
+      ]
+    },
+    "mendoza": {
+      "kind": "region",
+      "drink": "wine",
+      "origin": "AR",
+      "related": [
+        "malbec"
+      ],
+      "noteIcons": [
+        "map_pin",
+        "sun"
+      ]
+    },
+    "chile": {
+      "kind": "region",
+      "drink": "wine",
+      "origin": "CL",
+      "related": [
+        "cabernet-sauvignon",
+        "merlot"
+      ],
+      "noteIcons": [
+        "map_pin",
+        "grapes"
+      ]
+    },
+    "how-whisky-is-made": {
+      "kind": "basic",
+      "drink": "whisky",
+      "stepIcons": [
+        "barley",
+        "mash_tun",
+        "yeast",
+        "pot_still",
+        "oak_cask"
+      ]
+    },
+    "how-to-nose": {
+      "kind": "basic",
+      "drink": "whisky",
+      "stepIcons": [
+        "glencairn",
+        "nose",
+        "sip",
+        "dropper",
+        "hourglass"
+      ]
+    },
+    "label-terms": {
+      "kind": "basic",
+      "drink": "whisky",
+      "stepIcons": [
+        "pot_still",
+        "calendar",
+        "hydrometer",
+        "single_cask",
+        "filter"
+      ]
+    },
+    "peat": {
+      "kind": "basic",
+      "drink": "whisky",
+      "related": [
+        "islay",
+        "islands"
+      ],
+      "stepIcons": [
+        "smoke",
+        "lighthouse",
+        "compass"
+      ]
+    },
+    "ways-to-drink": {
+      "kind": "basic",
+      "drink": "whisky",
+      "stepIcons": [
+        "glencairn",
+        "dropper",
+        "ice_ball",
+        "highball"
+      ]
+    },
+    "single-malt-scotch": {
+      "kind": "type",
+      "drink": "whisky",
+      "origin": "GB",
+      "profile": {
+        "sweetness": 3,
+        "fruit": 4,
+        "smoke": 2,
+        "spice": 3,
+        "body": 3
+      },
+      "aromas": [
+        "malt",
+        "honey",
+        "apple",
+        "heather",
+        "oak",
+        "vanilla"
+      ],
+      "related": [
+        "speyside",
+        "islay",
+        "highlands",
+        "ex-bourbon",
+        "sherry-cask"
+      ],
+      "noteIcons": [
+        "nose",
+        "calendar"
+      ]
+    },
+    "blended-scotch": {
+      "kind": "type",
+      "drink": "whisky",
+      "origin": "GB",
+      "profile": {
+        "sweetness": 3,
+        "fruit": 3,
+        "smoke": 2,
+        "spice": 2,
+        "body": 2
+      },
+      "aromas": [
+        "honey",
+        "vanilla",
+        "malt",
+        "pear",
+        "biscuit",
+        "peat_smoke"
+      ],
+      "related": [
+        "single-malt-scotch",
+        "ways-to-drink"
+      ],
+      "noteIcons": [
+        "nose",
+        "laurel"
+      ]
+    },
+    "bourbon": {
+      "kind": "type",
+      "drink": "whisky",
+      "origin": "US",
+      "profile": {
+        "sweetness": 5,
+        "fruit": 3,
+        "smoke": 1,
+        "spice": 3,
+        "body": 4
+      },
+      "aromas": [
+        "vanilla",
+        "caramel",
+        "toffee",
+        "cinnamon",
+        "oak",
+        "peach"
+      ],
+      "related": [
+        "new-charred-oak",
+        "rye"
+      ],
+      "noteIcons": [
+        "nose",
+        "wine_label"
+      ]
+    },
+    "rye": {
+      "kind": "type",
+      "drink": "whisky",
+      "origin": "US",
+      "profile": {
+        "sweetness": 2,
+        "fruit": 3,
+        "smoke": 1,
+        "spice": 5,
+        "body": 3
+      },
+      "aromas": [
+        "black_pepper",
+        "clove",
+        "ginger",
+        "bread",
+        "citrus",
+        "oak"
+      ],
+      "related": [
+        "bourbon",
+        "canadian"
+      ],
+      "noteIcons": [
+        "nose",
+        "map_pin"
+      ]
+    },
+    "irish": {
+      "kind": "type",
+      "drink": "whisky",
+      "origin": "IE",
+      "profile": {
+        "sweetness": 3,
+        "fruit": 4,
+        "smoke": 1,
+        "spice": 2,
+        "body": 2
+      },
+      "aromas": [
+        "apple",
+        "pear",
+        "honey",
+        "vanilla",
+        "biscuit",
+        "grass"
+      ],
+      "related": [
+        "ex-bourbon",
+        "sherry-cask"
+      ],
+      "noteIcons": [
+        "nose",
+        "whisky_bottle"
+      ]
+    },
+    "japanese": {
+      "kind": "type",
+      "drink": "whisky",
+      "origin": "JP",
+      "profile": {
+        "sweetness": 3,
+        "fruit": 4,
+        "smoke": 2,
+        "spice": 2,
+        "body": 3
+      },
+      "aromas": [
+        "sandalwood",
+        "honey",
+        "citrus",
+        "peach",
+        "blossom",
+        "oak"
+      ],
+      "related": [
+        "mizunara",
+        "ways-to-drink"
+      ],
+      "noteIcons": [
+        "nose",
+        "highball"
+      ]
+    },
+    "taiwanese": {
+      "kind": "type",
+      "drink": "whisky",
+      "origin": "TW",
+      "profile": {
+        "sweetness": 4,
+        "fruit": 5,
+        "smoke": 1,
+        "spice": 3,
+        "body": 4
+      },
+      "aromas": [
+        "tropical",
+        "peach",
+        "vanilla",
+        "toffee",
+        "raisin",
+        "cinnamon"
+      ],
+      "related": [
+        "wine-cask",
+        "sherry-cask",
+        "ex-bourbon"
+      ],
+      "noteIcons": [
+        "nose",
+        "oak_cask"
+      ]
+    },
+    "canadian": {
+      "kind": "type",
+      "drink": "whisky",
+      "origin": "CA",
+      "profile": {
+        "sweetness": 4,
+        "fruit": 3,
+        "smoke": 1,
+        "spice": 3,
+        "body": 2
+      },
+      "aromas": [
+        "caramel",
+        "vanilla",
+        "toffee",
+        "black_pepper",
+        "bread",
+        "oak"
+      ],
+      "related": [
+        "rye",
+        "ways-to-drink"
+      ],
+      "noteIcons": [
+        "nose",
+        "wine_label"
+      ]
+    },
+    "speyside": {
+      "kind": "region",
+      "drink": "whisky",
+      "origin": "GB",
+      "profile": {
+        "sweetness": 4,
+        "fruit": 5,
+        "smoke": 1,
+        "spice": 2,
+        "body": 3
+      },
+      "aromas": [
+        "apple",
+        "pear",
+        "honey",
+        "blossom",
+        "raisin",
+        "sherry"
+      ],
+      "related": [
+        "sherry-cask",
+        "single-malt-scotch"
+      ],
+      "noteIcons": [
+        "nose",
+        "pot_still"
+      ]
+    },
+    "highlands": {
+      "kind": "region",
+      "drink": "whisky",
+      "origin": "GB",
+      "profile": {
+        "sweetness": 3,
+        "fruit": 4,
+        "smoke": 2,
+        "spice": 3,
+        "body": 4
+      },
+      "aromas": [
+        "heather",
+        "honey",
+        "citrus",
+        "malt",
+        "oak",
+        "ginger"
+      ],
+      "related": [
+        "single-malt-scotch"
+      ],
+      "noteIcons": [
+        "nose",
+        "pot_still"
+      ]
+    },
+    "islay": {
+      "kind": "region",
+      "drink": "whisky",
+      "origin": "GB",
+      "profile": {
+        "sweetness": 2,
+        "fruit": 2,
+        "smoke": 5,
+        "spice": 3,
+        "body": 4
+      },
+      "aromas": [
+        "peat_smoke",
+        "iodine",
+        "sea_salt",
+        "seaweed",
+        "ash",
+        "vanilla"
+      ],
+      "related": [
+        "peat",
+        "islands"
+      ],
+      "noteIcons": [
+        "nose",
+        "pot_still"
+      ]
+    },
+    "lowlands": {
+      "kind": "region",
+      "drink": "whisky",
+      "origin": "GB",
+      "profile": {
+        "sweetness": 3,
+        "fruit": 4,
+        "smoke": 1,
+        "spice": 1,
+        "body": 1
+      },
+      "aromas": [
+        "grass",
+        "citrus",
+        "blossom",
+        "malt",
+        "biscuit"
+      ],
+      "related": [
+        "single-malt-scotch"
+      ],
+      "noteIcons": [
+        "nose",
+        "pot_still"
+      ]
+    },
+    "campbeltown": {
+      "kind": "region",
+      "drink": "whisky",
+      "origin": "GB",
+      "profile": {
+        "sweetness": 3,
+        "fruit": 3,
+        "smoke": 3,
+        "spice": 3,
+        "body": 4
+      },
+      "aromas": [
+        "sea_salt",
+        "toffee",
+        "peat_smoke",
+        "pear",
+        "oak"
+      ],
+      "related": [
+        "islay",
+        "single-malt-scotch"
+      ],
+      "noteIcons": [
+        "nose",
+        "pot_still"
+      ]
+    },
+    "islands": {
+      "kind": "region",
+      "drink": "whisky",
+      "origin": "GB",
+      "profile": {
+        "sweetness": 3,
+        "fruit": 3,
+        "smoke": 3,
+        "spice": 3,
+        "body": 3
+      },
+      "aromas": [
+        "sea_salt",
+        "heather",
+        "honey",
+        "peat_smoke",
+        "black_pepper"
+      ],
+      "related": [
+        "islay",
+        "peat"
+      ],
+      "noteIcons": [
+        "nose",
+        "pot_still"
+      ]
+    },
+    "ex-bourbon": {
+      "kind": "cask",
+      "drink": "whisky",
+      "aromas": [
+        "vanilla",
+        "honey",
+        "caramel",
+        "apple",
+        "peach",
+        "coconut"
+      ],
+      "related": [
+        "bourbon",
+        "new-charred-oak"
+      ],
+      "noteIcons": [
+        "nose",
+        "oak_cask"
+      ]
+    },
+    "sherry-cask": {
+      "kind": "cask",
+      "drink": "whisky",
+      "aromas": [
+        "sherry",
+        "raisin",
+        "fig",
+        "walnut",
+        "chocolate",
+        "cinnamon"
+      ],
+      "related": [
+        "speyside",
+        "port-cask"
+      ],
+      "noteIcons": [
+        "nose",
+        "oak_cask"
+      ]
+    },
+    "port-cask": {
+      "kind": "cask",
+      "drink": "whisky",
+      "aromas": [
+        "raisin",
+        "plum",
+        "chocolate",
+        "cinnamon",
+        "jam"
+      ],
+      "related": [
+        "sherry-cask",
+        "wine-cask"
+      ],
+      "noteIcons": [
+        "nose"
+      ]
+    },
+    "wine-cask": {
+      "kind": "cask",
+      "drink": "whisky",
+      "aromas": [
+        "red_cherry",
+        "blackberry",
+        "chocolate",
+        "clove",
+        "oak"
+      ],
+      "related": [
+        "taiwanese",
+        "port-cask"
+      ],
+      "noteIcons": [
+        "nose"
+      ]
+    },
+    "mizunara": {
+      "kind": "cask",
+      "drink": "whisky",
+      "aromas": [
+        "sandalwood",
+        "coconut",
+        "honey",
+        "citrus",
+        "clove"
+      ],
+      "related": [
+        "japanese"
+      ],
+      "noteIcons": [
+        "nose"
+      ]
+    },
+    "new-charred-oak": {
+      "kind": "cask",
+      "drink": "whisky",
+      "aromas": [
+        "vanilla",
+        "caramel",
+        "toast",
+        "smoke",
+        "coconut",
+        "cinnamon"
+      ],
+      "related": [
+        "bourbon",
+        "rye",
+        "ex-bourbon"
+      ],
+      "noteIcons": [
+        "nose"
+      ]
+    }
+  },
+  "icons": {
+    "origin": "compass",
+    "temp": "thermometer",
+    "pairing": "fork_knife",
+    "tip": "lightbulb",
+    "profile": "balance",
+    "aromas": "nose",
+    "step_basic": "wine_label",
+    "step_look": "eye",
+    "step_aroma": "nose",
+    "step_structure": "balance",
+    "step_verdict": "laurel",
+    "step_context": "map_pin",
+    "step_notes": "quill",
+    "photo": "camera",
+    "w_step_basic": "whisky_bottle",
+    "w_step_look": "glencairn",
+    "w_step_aroma": "nose",
+    "w_step_structure": "balance"
   }
 }

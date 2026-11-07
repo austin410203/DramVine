@@ -107,3 +107,45 @@ if __name__ == "__main__":
     out["ICON"] = ICON
     json.dump(out, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(out))
+
+# ---- 說明用手繪小圖示（4x4 網格 × 3 張）----
+ICON_SHEETS = {
+  "I1": ["eye", "swirl", "nose", "sip", "hourglass", "wine_label", "magnifier", "calendar",
+         "grapes", "hydrometer", "thermometer", "tulip_glass", "decanter", "cork_bottle", "steak", "fork_knife"],
+  "I2": ["balance", "lemon", "chili", "cake", "map_pin", "cellar", "quill", "compass",
+         "sun", "vine_leaf", "wine_barrel", "chateau", "clock", "laurel", "lightbulb", "camera"],
+  "I3": ["barley", "mash_tun", "yeast", "pot_still", "oak_cask", "glencairn", "dropper", "ice_ball",
+         "highball", "peat", "smoke", "lighthouse", "whisky_bottle", "single_cask", "filter", "map_scroll"],
+}
+ICON_DESC = {
+  "eye": "an open eye looking at a glass of red wine held against light", "swirl": "a wine glass with red wine swirling inside, motion lines",
+  "nose": "a nose sniffing above a wine glass rim, aroma wisps", "sip": "lips taking a small sip from a wine glass",
+  "hourglass": "a small brass hourglass", "wine_label": "a wine bottle with a blank ornate label (no writing)",
+  "magnifier": "a brass magnifying glass", "calendar": "a small paper desk calendar with a grape leaf, blank (no numbers)",
+  "grapes": "a single dark grape cluster with a leaf", "hydrometer": "a glass alcohol hydrometer floating in a tall cylinder",
+  "thermometer": "a vintage glass thermometer", "tulip_glass": "an empty elegant tulip-shaped wine glass",
+  "decanter": "a crystal decanter half filled with red wine", "cork_bottle": "a wine bottle lying on its side with a cork",
+  "steak": "a grilled steak with rosemary", "fork_knife": "a crossed silver fork and knife",
+  "balance": "a small brass balance scale", "lemon": "a lemon with a slice", "chili": "two red chili peppers",
+  "cake": "a slice of chocolate cake", "map_pin": "a map pin over a tiny vineyard hill", "cellar": "a wooden wine rack with bottles",
+  "quill": "a fountain pen on an open notebook (blank pages)", "compass": "an antique brass compass", "sun": "a warm watercolor sun",
+  "vine_leaf": "a single grape vine leaf", "wine_barrel": "a small oak wine barrel on its side", "chateau": "a small stone château",
+  "clock": "a brass pocket watch", "laurel": "a golden laurel wreath", "lightbulb": "a glowing vintage light bulb",
+  "camera": "a vintage camera", "barley": "a sheaf of golden barley", "mash_tun": "a wooden mash tun with steam",
+  "yeast": "a wooden fermentation washback with bubbles", "pot_still": "a copper pot still", "oak_cask": "an upright oak whisky cask",
+  "glencairn": "a tulip-shaped whisky nosing glass with amber whisky", "dropper": "a glass pipette dripping a drop of water",
+  "ice_ball": "a clear ice ball in a tumbler of whisky", "highball": "a tall highball glass with bubbles and ice",
+  "peat": "stacked bricks of peat", "smoke": "a curl of blue peat smoke", "lighthouse": "a white lighthouse on a rocky islet",
+  "whisky_bottle": "a whisky bottle with a blank cream label (no writing)", "single_cask": "a single oak cask with one amber drop above it",
+  "filter": "a copper funnel filter with droplets", "map_scroll": "a rolled antique map",
+}
+
+def icon_prompt(key):
+    ids = ICON_SHEETS[key]
+    cells = "; ".join(f"row {i // 4 + 1} col {i % 4 + 1}: {ICON_DESC[x]}" for i, x in enumerate(ids))
+    return ("Please draw ONE square image (1024x1024) that is a precise 4x4 grid of 16 small icons of exactly equal size, "
+            "tiled edge to edge with no gutters, borders or grid lines. Every cell has the SAME plain warm cream paper background "
+            "(#f3ebdd) and one single object centered with generous empty margin around it, so it reads clearly at 48px. "
+            "Hand-painted watercolor and gouache with fine sepia ink outline, like a vintage wine-atlas book plate: muted burgundy, "
+            "ochre, olive, copper and antique gold. No text, no letters, no numbers, no labels, no logos. Cells, left to right, top to bottom: "
+            + cells + ".")
