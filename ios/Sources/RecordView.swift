@@ -66,6 +66,7 @@ struct RecordView: View {
 
     var body: some View {
         NavigationStack {
+            ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 14) {
                     Seg(items: DRINKS.map { ($0, lib.ui($0)) }, value: Binding(get: { n.drink }, set: { v in
@@ -85,8 +86,11 @@ struct RecordView: View {
                     card(6, "step_context", nil) { context }
                     card(7, "step_notes", nil) { notesField }
                     Text(lib.ui("photo_tip")).font(.system(size: 12)).foregroundStyle(Theme.ink3).padding(.top, 4)
+                    Color.clear.frame(height: 1).id("end")
                 }
                 .padding(.horizontal, 20).padding(.vertical, 14).padding(.bottom, 80)
+            }
+            .onAppear { if SCROLL_END { DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { proxy.scrollTo("end", anchor: .bottom) } } }
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Theme.paper)

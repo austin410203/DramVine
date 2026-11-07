@@ -162,3 +162,6 @@ final class AppState: ObservableObject {
 }
 
 enum Route: Hashable { case entry(String), note(String) }
+
+/// CI 截圖用：--scrollend 讓長頁面開啟後捲到最底，檢查底部按鈕
+let SCROLL_END = ProcessInfo.processInfo.arguments.contains("--scrollend")

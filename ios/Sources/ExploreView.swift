@@ -158,6 +158,7 @@ struct EntryView: View {
     var body: some View {
         let e = lib.content.entries[id]!, t = lib.entry(id), d = e.drink, accent = Theme.accent(d)
         let ic = lib.content.icons
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 ZStack(alignment: .bottom) {
@@ -265,7 +266,10 @@ struct EntryView: View {
                             .foregroundStyle(Theme.ink).card(14)
                     }
                 }.padding(.horizontal, 20).padding(.top, 26)
+                Color.clear.frame(height: 1).id("end")
             }.padding(.bottom, 30)
+        }
+        .onAppear { if SCROLL_END { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { proxy.scrollTo("end", anchor: .bottom) } } }
         }
         .background(Theme.paper)
         .ignoresSafeArea(edges: .top)

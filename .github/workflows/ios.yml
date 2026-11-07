@@ -73,9 +73,12 @@ jobs:
           shot 03_explore_white 22 --ageok --lang zh --drink white
           shot 04_entry 22 --ageok --lang zh --entry how-to-taste
           shot 05_entry_whisky 22 --ageok --lang zh --entry islay
+          shot 05b_entry_end 22 --ageok --lang zh --entry cabernet-sauvignon --scrollend
           shot 06_record 22 --ageok --lang zh --record wine
+          shot 06b_record_end 22 --ageok --lang zh --record whisky --scrollend
           shot 07_journal 22 --ageok --demo --lang zh --tab journal
           shot 08_note 22 --ageok --lang zh --note
+          shot 08b_note_end 22 --ageok --lang zh --note --scrollend
           shot 09_ask 22 --ageok --lang zh --tab ask
           shot 10_me 22 --ageok --lang zh --tab me
           shot 11_explore_en 22 --ageok --lang en --drink whisky

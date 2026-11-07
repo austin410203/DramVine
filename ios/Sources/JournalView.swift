@@ -160,7 +160,8 @@ struct NoteDetailView: View {
             (lib.ui("f_serve"), w && n.serve != nil ? lib.ui("serve_\(n.serve!)") : ""),
         ].filter { !$0.1.isEmpty }
         let ctx: [(String, String)] = [("mappin.and.ellipse", n.place), ("person.2", n.with), ("fork.knife", n.food)].filter { !$0.1.isEmpty }
-        return ScrollView {
+        return ScrollViewReader { proxy in
+        ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 ZStack(alignment: .bottom) {
                     Pic(image: store.photo(n.id), drink: d, label: n.name)
@@ -223,7 +224,10 @@ struct NoteDetailView: View {
                         Label(lib.ui("delete"), systemImage: "trash").font(.system(size: 15, weight: .bold)).frame(maxWidth: .infinity).padding(.vertical, 14).foregroundStyle(Color(hex: "#b0413e")).card(14)
                     }
                 }.padding(.horizontal, 20).padding(.top, 26)
+                Color.clear.frame(height: 1).id("end")
             }.padding(.bottom, 30)
+        }
+        .onAppear { if SCROLL_END { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { proxy.scrollTo("end", anchor: .bottom) } } }
         }
         .background(Theme.paper)
         .ignoresSafeArea(edges: .top)

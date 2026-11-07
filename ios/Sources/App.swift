@@ -99,9 +99,12 @@ struct TabBar: View {
             item(.me, "person", "tab_me")
         }
         .padding(.vertical, 8)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(Theme.line, lineWidth: 1))
-        .shadow(color: .black.opacity(0.15), radius: 14, y: 8)
+        // 底板與框線都畫在按鈕「後面」：凸出的「記錄」按鈕不會被框線切過
+        .background {
+            RoundedRectangle(cornerRadius: 26, style: .continuous).fill(.ultraThinMaterial)
+                .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(Theme.line, lineWidth: 1))
+                .shadow(color: .black.opacity(0.15), radius: 14, y: 8)
+        }
         .padding(.horizontal, 12)
         .padding(.bottom, 4)
     }
