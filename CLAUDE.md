@@ -1,0 +1,28 @@
+# 品飲手帳 Dram & Vine
+
+紅酒＋威士忌圖鑑與品飲記錄 App。目前是網頁預覽版（功能定稿用），之後做原生 iOS（SwiftUI）。
+
+## 結構
+- `public/` 靜態網頁（無建置步驟，ES modules）
+  - `js/app.js` 外殼、路由（hash）、圖鑑、條目頁、手帳、記錄詳情、我的
+  - `js/record.js` 新增／編輯記錄（拍照 → AI 辨識 → 外觀／香氣／口感拉桿／總評／情境／筆記），未儲存草稿存 localStorage
+  - `js/ask.js` AI 侍酒師（串流）
+  - `js/api.js` 呼叫 Worker；伺服器沒金鑰（`no_key`）時改用示範資料
+  - `js/db.js` IndexedDB（記錄＋照片 Blob），匯出／匯入 .json
+  - `data/content.json` 語言無關資料（條目、風味輪廓、香氣 id、顏色、口感維度）；`data/i18n/{zh,en,ja,ko,es}.json` 介面＋條目文字
+- `worker/` Cloudflare Worker：`/api/scan`（酒標→JSON，結構化輸出）、`/api/ask`（串流）、`/api/write`（整理品飲描述）、`/api/quota`
+  - 模型 `claude-haiku-5-5`，thinking disabled、effort low；金鑰只在 secret `ANTHROPIC_API_KEY`
+  - `quota.js` Durable Object 每日上限（每人 scan 12 / ask 40 / write 20、每 IP 120、全站 US$5）
+- `tools/art_prompts.py` ChatGPT 生圖提示詞（網格圖），`tools/cut_sheets.py` 切成 `public/img/e/<id>.webp`
+
+## 開發
+- 預覽：Gaming/.claude/launch.json 的 `dramvine`（wrangler dev :5921）。Node 不在 PATH：`C:\Users\Administrator\tools\node-v22.23.4-win-x64`
+- 本機測 AI：在 DramVine/.dev.vars 寫 `ANTHROPIC_API_KEY=...`（已 gitignore），重開 dev server
+- 新增介面字串：先加到 zh.json，再補 en/ja/ko/es（缺字會退回英文）
+- 五語規則：依 `navigator.languages` 自動切換，其他語言→英文
+
+## 生圖流程（ChatGPT，老闆的 Chrome）
+- 每個分頁一個對話，後續網格用「Next image, same style…」接在同對話，風格一致
+- 送出：`.ProseMirror` execCommand insertText → 點 `form button[aria-label=Send]`（背景分頁 data-testid 可能抓不到）
+- 取圖：等 `Copy image` 按鈕數量增加 → canvas 轉 webp dataURL → `<a download>` 存到 Downloads → 搬到 `_art/raw/<KEY>.webp` → `python tools/cut_sheets.py KEY`
+- navigator.clipboard.write 在 ChatGPT 分頁會卡死（CDP timeout），不要用

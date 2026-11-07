@@ -1,0 +1,1354 @@
+{
+  "ui": {
+    "appName": "Dram & Vine",
+    "appSub": "Tasting Journal",
+    "tab_explore": "Explore",
+    "tab_journal": "Journal",
+    "tab_add": "Log",
+    "tab_ask": "Sommelier",
+    "tab_me": "Me",
+    "wine": "Wine",
+    "whisky": "Whisky",
+    "search": "Search grapes, regions, casks…",
+    "sec_basics": "Basics",
+    "sec_grapes": "Grape Varieties",
+    "sec_regions": "Classic Regions",
+    "sec_w_basics": "Basics",
+    "sec_types": "Whisky Styles",
+    "sec_scotch_regions": "Scotch Regions",
+    "sec_casks": "Casks",
+    "kind_basic": "Basics",
+    "kind_grape": "Grape",
+    "kind_region": "Region",
+    "kind_type": "Style",
+    "kind_cask": "Cask",
+    "profile": "Flavor Profile",
+    "typical_aromas": "Typical Aromas",
+    "pairing": "Pairing",
+    "serve_temp": "Serving Temp",
+    "origin": "Origin",
+    "related": "Related Reading",
+    "ask_about": "Ask the sommelier about this",
+    "record_this": "Log a glass of this",
+    "hero_wine_title": "Read a wine through its grape",
+    "hero_wine_sub": "12 grapes · 10 regions · 5 basics lessons",
+    "hero_whisky_title": "Malt, Oak & Time",
+    "hero_whisky_sub": "8 styles · 6 regions · 6 cask types",
+    "journal_title": "My Tasting Journal",
+    "journal_empty_title": "No entries yet",
+    "journal_empty_sub": "Snap the label and remember this glass in 30 seconds.",
+    "journal_empty_cta": "Log your first glass",
+    "filter_all": "All",
+    "sort_recent": "Recent",
+    "sort_rating": "Rating",
+    "stat_count": "Tasted",
+    "stat_avg": "Avg. rating",
+    "stat_top": "Most often",
+    "cups": "glasses",
+    "new_record": "New Tasting Entry",
+    "edit_record": "Edit Entry",
+    "photo_add": "Take or choose a label photo",
+    "photo_change": "Change photo",
+    "ai_scan": "Scan label with AI",
+    "ai_scanning": "Reading the label…",
+    "ai_scan_done": "Filled in automatically. Adjust to your own taste.",
+    "ai_scan_hint": "Shoot the front label clearly and AI will fill in name, region, grape and typical flavors.",
+    "ai_filled": "AI prefilled",
+    "step_basic": "Basics",
+    "step_look": "Appearance",
+    "step_aroma": "Aromas & Flavors",
+    "step_structure": "Structure",
+    "step_verdict": "Verdict",
+    "step_context": "Occasion",
+    "step_notes": "My Notes",
+    "f_name": "Name",
+    "f_producer": "Winery / Distillery",
+    "f_vintage": "Vintage",
+    "f_age": "Age (years)",
+    "f_country": "Country",
+    "f_region": "Region",
+    "f_grape": "Grape",
+    "f_style": "Style",
+    "f_cask": "Cask",
+    "f_abv": "ABV %",
+    "f_price": "Price",
+    "f_date": "Date",
+    "f_place": "Place",
+    "f_with": "With whom",
+    "f_food": "Food pairing",
+    "f_serve": "How you drank it",
+    "f_notes_ph": "Write anything worth remembering: first impressions, how it changed after decanting, what you talked about…",
+    "f_rating": "My rating",
+    "f_again": "Buy again?",
+    "again_yes": "Yes",
+    "again_maybe": "Depends on price",
+    "again_no": "No",
+    "serve_neat": "Neat",
+    "serve_water": "With water",
+    "serve_rocks": "On the rocks",
+    "serve_highball": "Highball",
+    "aroma_selected": "{n} selected",
+    "save": "Save",
+    "saved": "Saved",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "delete_confirm": "Delete this entry? This can't be undone.",
+    "edit": "Edit",
+    "back": "Back",
+    "ai_write": "Have AI write my tasting note",
+    "ai_writing": "Writing…",
+    "required_name": "Please enter at least a name",
+    "help": "How do I tell?",
+    "help_look_wine": "Tilt the glass against a white background and look at the rim. Young reds are purple-ruby; with age they shift to garnet, tawny and brown.",
+    "help_look_whisky": "Hold it up to the light. Most of the color comes from the cask: bourbon casks give pale gold, sherry casks copper and deep mahogany. Note that some whiskies are colored with caramel.",
+    "help_aroma_wine": "Sniff once without swirling, then swirl gently and sniff again. Start with broad families: red fruit or black fruit? Any oak, spice or earth? Add the flavors you taste once it's in your mouth.",
+    "help_aroma_whisky": "Don't put your nose too close, or the alcohol will sting. Start broad: fruit, sweet, cereal, smoke, wood? A drop or two of water often opens things up. Add the flavors you taste once you sip.",
+    "help_structure_wine": "Sweetness shows on the tip of the tongue; acidity makes your cheeks water; tannin is the drying, grippy feel on gums and tongue; body is like the difference between skim and whole milk; finish is how long the flavor lingers after swallowing.",
+    "help_structure_whisky": "Sweetness and fruit show on the first sip; smoke and peat are campfire, medicinal, sea-air notes; spice is a peppery, cinnamon-like prickle; body is thin versus oily; finish is how long it lingers after swallowing.",
+    "help_verdict": "Your score doesn't need to match the experts. Just note whether you like it. Looking back later will show your taste preferences.",
+    "s_sweetness": "Sweetness",
+    "s_acidity": "Acidity",
+    "s_tannin": "Tannin",
+    "s_body": "Body",
+    "s_alcohol": "Alcohol",
+    "s_finish": "Finish",
+    "s_fruit": "Fruit",
+    "s_smoke": "Smoke / Peat",
+    "s_spice": "Spice",
+    "lv_sweetness_wine": [
+      "Dry",
+      "Off-dry",
+      "Medium",
+      "Sweet",
+      "Very sweet"
+    ],
+    "lv_sweetness_whisky": [
+      "Dry-leaning",
+      "Lightly sweet",
+      "Medium",
+      "Sweet",
+      "Very sweet"
+    ],
+    "lv_acidity": [
+      "Low",
+      "Medium(-)",
+      "Medium",
+      "Medium(+)",
+      "High"
+    ],
+    "lv_tannin": [
+      "Silky",
+      "Light",
+      "Medium",
+      "Pronounced",
+      "Grippy"
+    ],
+    "lv_body": [
+      "Light",
+      "Medium(-)",
+      "Medium",
+      "Full",
+      "Heavy"
+    ],
+    "lv_alcohol": [
+      "Low",
+      "Medium(-)",
+      "Medium",
+      "Medium(+)",
+      "High"
+    ],
+    "lv_finish": [
+      "Short",
+      "Medium(-)",
+      "Medium",
+      "Medium(+)",
+      "Long"
+    ],
+    "lv_fruit": [
+      "Barely any",
+      "Subtle",
+      "Medium",
+      "Pronounced",
+      "Bursting"
+    ],
+    "lv_smoke": [
+      "None",
+      "A whisper",
+      "Medium",
+      "Pronounced",
+      "Heavily peated"
+    ],
+    "lv_spice": [
+      "Gentle",
+      "Light",
+      "Medium",
+      "Pronounced",
+      "Fiery"
+    ],
+    "c_purple": "Purple-ruby",
+    "c_ruby": "Ruby",
+    "c_garnet": "Garnet",
+    "c_tawny": "Tawny",
+    "c_brown": "Brown",
+    "c_straw": "Pale gold",
+    "c_gold": "Gold",
+    "c_amber": "Amber",
+    "c_copper": "Copper",
+    "c_mahogany": "Mahogany",
+    "g_red_fruit": "Red fruit",
+    "g_black_fruit": "Black fruit",
+    "g_dried_fruit": "Dried fruit & jam",
+    "g_floral": "Floral",
+    "g_herbal": "Herbal",
+    "g_spice": "Spice",
+    "g_oak": "Oak",
+    "g_earth": "Age & earth",
+    "g_w_fruit": "Fruit",
+    "g_w_floral": "Floral & herbal",
+    "g_w_cereal": "Cereal & malt",
+    "g_w_sweet": "Sweet",
+    "g_w_peat": "Smoke & peat",
+    "g_w_maritime": "Maritime",
+    "g_w_sherry": "Sherry & nuts",
+    "g_w_spice": "Spice",
+    "g_w_wood": "Wood",
+    "ask_title": "AI Sommelier",
+    "ask_sub": "Ask anything about wine or whisky",
+    "ask_ph": "e.g. Which red goes with steak?",
+    "ask_send": "Send",
+    "ask_suggest": [
+      "Where should I start with whisky?",
+      "What's the difference between Pinot Noir and Cabernet?",
+      "How long should red wine be decanted?",
+      "Where does peat flavor come from?",
+      "How long does opened red wine keep?",
+      "Why does Taiwanese whisky mature so fast?"
+    ],
+    "ask_context": "Discussing: {name}",
+    "ask_clear": "New chat",
+    "ask_disclaimer": "AI answers are for reference only. Drink responsibly.",
+    "ai_error": "AI can't respond right now. Please try again later.",
+    "ai_quota": "You've used today's AI quota. Come back tomorrow.",
+    "ai_nokey": "AI isn't enabled yet (the server has no key configured). Showing demo data.",
+    "ai_demo": "Demo data",
+    "me_title": "Me",
+    "me_lang": "Language",
+    "me_lang_auto": "Follow system",
+    "me_export": "Export all entries (.json)",
+    "me_import": "Import entries",
+    "me_imported": "{n} imported",
+    "me_ai_left": "AI uses left today",
+    "me_pro": "Dram & Vine Pro",
+    "me_pro_desc": "Unlimited AI scans and questions, permanently ad-free, PDF tasting cards.",
+    "me_pro_soon": "Coming soon",
+    "me_about": "About",
+    "me_about_text": "Dram & Vine is a tasting journal app by Empty Office. Content is compiled from the WSET tasting framework and official regional sources.",
+    "me_privacy": "All entries and photos stay on your device. A photo or question is sent to the server only when you use an AI feature, and it isn't stored.",
+    "age_title": "Are you 18 or older?",
+    "age_sub": "This app is about alcohol and is only for people of legal drinking age.",
+    "age_yes": "Yes, I'm 18 or older",
+    "age_no": "Not yet",
+    "age_blocked": "Come back when you're older. We'll be here.",
+    "warn": "Drink responsibly · Never drink and drive",
+    "ad_label": "Sponsored",
+    "ad_house": "Go Pro, ad-free forever",
+    "today": "Today",
+    "unknown": "Not set",
+    "rating_none": "Not rated",
+    "photo_tip": "Photos stay on your phone only",
+    "scan_kind_other": "This doesn't look like wine or whisky. Filled in what could be identified.",
+    "view_entry": "View",
+    "nose": "Nose",
+    "palate": "Palate",
+    "draft_restored": "Unsaved draft restored"
+  },
+  "aromas": {
+    "strawberry": "Strawberry",
+    "raspberry": "Raspberry",
+    "red_cherry": "Red cherry",
+    "cranberry": "Cranberry",
+    "red_plum": "Red plum",
+    "blackberry": "Blackberry",
+    "blackcurrant": "Blackcurrant",
+    "black_cherry": "Black cherry",
+    "plum": "Plum",
+    "blueberry": "Blueberry",
+    "fig": "Fig",
+    "prune": "Prune",
+    "raisin": "Raisin",
+    "jam": "Jam",
+    "violet": "Violet",
+    "rose": "Rose",
+    "lavender": "Lavender",
+    "bell_pepper": "Green bell pepper",
+    "mint": "Mint",
+    "eucalyptus": "Eucalyptus",
+    "dried_herbs": "Dried herbs",
+    "black_pepper": "Black pepper",
+    "clove": "Clove",
+    "cinnamon": "Cinnamon",
+    "licorice": "Licorice",
+    "vanilla": "Vanilla",
+    "cedar": "Cedar",
+    "toast": "Toast",
+    "smoke": "Smoke",
+    "coffee": "Coffee",
+    "chocolate": "Chocolate",
+    "coconut": "Coconut",
+    "leather": "Leather",
+    "tobacco": "Tobacco",
+    "forest_floor": "Forest floor",
+    "mushroom": "Mushroom",
+    "truffle": "Truffle",
+    "graphite": "Graphite",
+    "apple": "Green apple",
+    "pear": "Pear",
+    "citrus": "Citrus",
+    "peach": "Peach",
+    "tropical": "Tropical fruit",
+    "heather": "Heather",
+    "blossom": "White blossom",
+    "grass": "Fresh grass",
+    "malt": "Malt",
+    "biscuit": "Biscuit",
+    "bread": "Bread",
+    "honey": "Honey",
+    "caramel": "Caramel",
+    "toffee": "Toffee",
+    "peat_smoke": "Peat smoke",
+    "bonfire": "Bonfire",
+    "iodine": "Iodine",
+    "ash": "Ash",
+    "sea_salt": "Sea salt",
+    "seaweed": "Seaweed",
+    "sherry": "Sherry",
+    "walnut": "Walnut",
+    "almond": "Almond",
+    "ginger": "Ginger",
+    "nutmeg": "Nutmeg",
+    "oak": "Oak",
+    "sandalwood": "Sandalwood"
+  },
+  "countries": {
+    "FR": "France",
+    "ES": "Spain",
+    "IT": "Italy",
+    "US": "USA",
+    "AU": "Australia",
+    "AR": "Argentina",
+    "CL": "Chile",
+    "GB": "Scotland / UK",
+    "IE": "Ireland",
+    "JP": "Japan",
+    "TW": "Taiwan",
+    "CA": "Canada"
+  },
+  "entries": {
+    "how-to-taste": {
+      "name": "The 5 S's of Tasting",
+      "sub": "See · Swirl · Sniff · Sip · Savor",
+      "tagline": "See, swirl, sniff, sip, savor: the basics of professional tasting in 5 minutes.",
+      "intro": "Professional tasting isn't mysterious. It's simply observing in order. Follow these five steps and every glass will tell you more, and be easier to record.",
+      "steps": [
+        {
+          "h": "See",
+          "t": "Tilt the glass against a white background and look at the color and the rim. Purple-ruby means young; garnet and tawny mean age."
+        },
+        {
+          "h": "Swirl",
+          "t": "Hold the stem and swirl gently. Contact with air helps aroma molecules release."
+        },
+        {
+          "h": "Sniff",
+          "t": "Take two or three short sniffs. Find the big families first (fruit, floral, spice, oak, earth), then the details."
+        },
+        {
+          "h": "Sip",
+          "t": "Take a small sip and let it sit in your mouth for a few seconds, rolling over the tongue. Notice sweetness, acidity, tannin and body."
+        },
+        {
+          "h": "Savor",
+          "t": "After swallowing, count how many seconds the flavor lingers. A longer, more layered finish usually signals higher quality."
+        }
+      ],
+      "tip": "Score first, then read other people's reviews, so you aren't influenced."
+    },
+    "read-label": {
+      "name": "Reading a Wine Label",
+      "sub": "Reading a Wine Label",
+      "tagline": "Old World labels name the place, New World labels name the grape: the five key things on a label.",
+      "intro": "A label is a wine's ID card. Old World countries like France and Italy mostly name the region, so you need to know which grapes grow there. New World countries like the USA and Australia often state the grape outright.",
+      "steps": [
+        {
+          "h": "Producer / brand",
+          "t": "Usually the biggest text, often starting with Château, Domaine, Bodega or Tenuta."
+        },
+        {
+          "h": "Region & classification",
+          "t": "For example AOC/AOP (France), DOCG (Italy), DOCa (Spain). The more specific the appellation, the stricter the rules."
+        },
+        {
+          "h": "Vintage",
+          "t": "The year the grapes were harvested. Good vintages tend to be more concentrated and age better."
+        },
+        {
+          "h": "Grape",
+          "t": "New World labels often state it, such as Cabernet Sauvignon or Shiraz."
+        },
+        {
+          "h": "Alcohol",
+          "t": "Reds are mostly 12.5-15%. Higher usually means a warmer region, riper grapes and a fuller body."
+        }
+      ],
+      "tip": "Words like Grand Cru, Riserva and Gran Reserva signal a higher classification or longer aging."
+    },
+    "serving": {
+      "name": "Serving Temperature & Decanting",
+      "sub": "Serving, Glassware & Decanting",
+      "tagline": "Two degrees can change the taste a lot.",
+      "intro": "\"Room temperature\" for red wine means the room of an old European house, around 16-18°C. In a Taiwanese summer, red wine is often too warm, tasting boozy with scattered aromas.",
+      "steps": [
+        {
+          "h": "Temperature",
+          "t": "Light reds (Pinot Noir, Gamay) 12-15°C; full-bodied reds (Cabernet, Syrah) 16-18°C. If too warm, chill in the fridge for 15-20 minutes."
+        },
+        {
+          "h": "Glass",
+          "t": "Use a big-bowled tulip glass and pour below the widest point (about a third), leaving room to swirl and sniff."
+        },
+        {
+          "h": "Decanting",
+          "t": "Young, tannic wines soften after 30-60 minutes; old wines are decanted only to remove sediment, briefly, so the aromas don't fade."
+        },
+        {
+          "h": "Storing an open bottle",
+          "t": "Re-cork and refrigerate. It keeps about 2-4 days. Take it out early to warm up before drinking."
+        }
+      ],
+      "tip": "No decanter? Swirl it a lot in a big glass for a similar effect."
+    },
+    "food-pairing": {
+      "name": "Food & Wine Pairing Basics",
+      "sub": "Food & Wine Pairing",
+      "tagline": "Heavy with heavy, light with light, tannin with fat, acid with acid.",
+      "intro": "The goal is for food and wine to lift each other. A few simple principles cover most occasions.",
+      "steps": [
+        {
+          "h": "Match weight",
+          "t": "Braised beef with a full-bodied red; roast chicken or salmon with a light Pinot Noir."
+        },
+        {
+          "h": "Tannin with fat and protein",
+          "t": "The fat in steak softens tannin. That's why Cabernet goes with steak."
+        },
+        {
+          "h": "Acid with acid",
+          "t": "Tomato dishes with high-acid Sangiovese, so the wine isn't overpowered and flat."
+        },
+        {
+          "h": "Watch out for spicy and sweet",
+          "t": "Heat amplifies the sting of alcohol and tannin; dessert needs a wine sweeter than itself."
+        },
+        {
+          "h": "What grows together goes together",
+          "t": "Food and wine from the same place usually match naturally, like Italian food with Italian wine."
+        }
+      ],
+      "tip": "For Taiwanese dishes like braised pork rice or three-cup chicken, try fruity, soft-tannin reds like Grenache or Zinfandel."
+    },
+    "aging": {
+      "name": "Aging & Cellaring",
+      "sub": "Aging & Cellaring",
+      "tagline": "Not every wine is meant to age. Most are best within 3 years.",
+      "intro": "Only wines with concentrated acidity, tannin and fruit improve with time. With age, fresh fruit turns into dried fruit, leather, tobacco, mushroom and other complex aromas.",
+      "steps": [
+        {
+          "h": "Wines worth aging",
+          "t": "Top Bordeaux, Barolo (Nebbiolo), Burgundy Grand Cru, Rioja Gran Reserva and the like."
+        },
+        {
+          "h": "Storage conditions",
+          "t": "Constant 12-15°C, dark, no vibration, 60-70% humidity, bottles lying down to keep the cork moist."
+        },
+        {
+          "h": "When to drink",
+          "t": "Most supermarket-priced reds are made to drink now. Best finished within 1-3 years of purchase."
+        }
+      ],
+      "tip": "Taiwan is hot and humid. Without a wine fridge, keep bottles at the bottom of the coolest, darkest cabinet."
+    },
+    "cabernet-sauvignon": {
+      "name": "Cabernet Sauvignon",
+      "sub": "Bordeaux, France",
+      "tagline": "The king of red grapes: blackcurrant, cedar and firm tannin.",
+      "intro": "One of the most widely planted red grapes in the world, born in Bordeaux as a natural cross of Cabernet Franc and Sauvignon Blanc. Thick skin, strong tannin and good acidity give it a solid structure, making it one of the best varieties for aging.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Blackcurrant and black cherry when young, often with green bell pepper and mint; after oak, vanilla, cedar and tobacco."
+        },
+        {
+          "h": "Key regions",
+          "t": "Bordeaux's Left Bank (Médoc, Pauillac), Napa Valley, Chile's Maipo, Australia's Coonawarra."
+        }
+      ],
+      "pairing": "Charcoal-grilled steak, lamb chops, hard cheese, braised beef.",
+      "tip": "Bordeaux often blends it with Merlot and Cabernet Franc for a rounder palate."
+    },
+    "merlot": {
+      "name": "Merlot",
+      "sub": "Bordeaux, France",
+      "tagline": "Soft, juicy plum and chocolate. The friendliest starter.",
+      "intro": "Co-star of Bordeaux with Cabernet Sauvignon, it shines on the Right Bank in Pomerol and Saint-Émilion. Softer tannins than Cabernet and plump fruit make it easy to drink young.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Plum, black cherry and red plum, with sweet chocolate, vanilla and fig."
+        },
+        {
+          "h": "Key regions",
+          "t": "Bordeaux's Right Bank, Tuscany, Washington State, Chile."
+        }
+      ],
+      "pairing": "Roast pork, burgers, mushroom dishes, tomato meat sauce pasta.",
+      "tip": "Pétrus, one of the world's priciest wines, is mostly Merlot."
+    },
+    "pinot-noir": {
+      "name": "Pinot Noir",
+      "sub": "Burgundy, France",
+      "tagline": "Elegant, light and shape-shifting: the hardest grape to grow and the most seductive.",
+      "intro": "Born in Burgundy, thin-skinned, heat-shy and disease-prone, it does best only in cool regions. Pale in color, low in tannin and high in acidity, it's prized for delicate aromas and texture.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Red cherry, raspberry, strawberry and rose; with age, mushroom and forest floor, the classic \"Burgundian\" earthiness."
+        },
+        {
+          "h": "Key regions",
+          "t": "Burgundy, Oregon, New Zealand's Central Otago, Germany (Spätburgunder)."
+        }
+      ],
+      "pairing": "Roast duck, salmon, mushroom dishes. Peking duck and Taiwanese fried chicken work too.",
+      "tip": "Pinot Noir is also a key grape in Champagne."
+    },
+    "syrah": {
+      "name": "Syrah (Shiraz)",
+      "sub": "Northern Rhône, France",
+      "tagline": "Blackberry, black pepper and smoke: one grape, two personalities.",
+      "intro": "Called Syrah in France's Rhône, the style is cooler, with pepper and violet; called Shiraz in Australia, it's ripe and rich, with more jam and chocolate.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Blackberry, blueberry, black pepper and violet; with age, smoke, leather and meaty notes."
+        },
+        {
+          "h": "Key regions",
+          "t": "Northern Rhône (Hermitage, Côte-Rôtie), Australia's Barossa Valley, Washington State."
+        }
+      ],
+      "pairing": "Grilled meats, BBQ ribs, pepper steak, lamb skewers.",
+      "tip": "In Côte-Rôtie, a little white Viognier is co-fermented to make the aromas more perfumed."
+    },
+    "grenache": {
+      "name": "Grenache (Garnacha)",
+      "sub": "Spain & Southern France",
+      "tagline": "Sunny strawberry jam and cinnamon, with warm alcohol.",
+      "intro": "Native to Spain, it tolerates heat and drought and builds high sugar in warm regions, so alcohol is often high. Soft tannin and sweet fruit; often blended with Syrah and Mourvèdre (GSM).",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Strawberry, raspberry and jam, with cinnamon, licorice and dried herbs (garrigue in southern France)."
+        },
+        {
+          "h": "Key regions",
+          "t": "Southern Rhône (Châteauneuf-du-Pape), Spain's Priorat, Australia's McLaren Vale."
+        }
+      ],
+      "pairing": "Spiced roasts, stews, three-cup chicken, braised dishes.",
+      "tip": "Châteauneuf-du-Pape allows up to 13 grape varieties, but Grenache usually leads."
+    },
+    "tempranillo": {
+      "name": "Tempranillo",
+      "sub": "Rioja, Spain",
+      "tagline": "Spain's pride: red cherry, leather and the coconut of American oak.",
+      "intro": "Spain's most important red grape; its name comes from temprano (early), because it ripens early. In Rioja it's often aged long in American oak, developing the classic vanilla, coconut and leather style.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Red cherry, fig, tobacco and leather; after American oak, vanilla and coconut."
+        },
+        {
+          "h": "Aging classes",
+          "t": "Crianza → Reserva → Gran Reserva, with progressively longer aging and more mature, complex flavors."
+        }
+      ],
+      "pairing": "Jamón, roast suckling pig, Iberico pork, tomato-braised meats.",
+      "tip": "In Portugal it's called Tinta Roriz, one of the grapes in Port."
+    },
+    "sangiovese": {
+      "name": "Sangiovese",
+      "sub": "Tuscany, Italy",
+      "tagline": "The soul of Tuscany: high acidity, red cherry and dried herbs.",
+      "intro": "Italy's most planted red grape, its name means \"blood of Jupiter.\" High acidity and medium(+) tannin make it the star of Chianti and Brunello di Montalcino, and a natural partner for tomato dishes.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Red cherry, red plum, dried herbs and tobacco; with age, leather and earth."
+        },
+        {
+          "h": "Key regions",
+          "t": "Tuscany's Chianti Classico, Montalcino and Montepulciano."
+        }
+      ],
+      "pairing": "Tomato meat sauce pasta, pizza, bistecca alla fiorentina, Parmesan.",
+      "tip": "A black rooster on the neck label means Chianti Classico."
+    },
+    "nebbiolo": {
+      "name": "Nebbiolo",
+      "sub": "Piedmont, Italy",
+      "tagline": "\"Tar and roses\": pale in color, yet one of the most powerful reds.",
+      "intro": "Piedmont's national treasure, made into Barolo and Barbaresco. Pale like Pinot Noir, but with very high acidity and tannin. Tough when young, it blooms into stunning aromas after ten years or more.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Rose, red cherry, licorice, truffle and tobacco; the classic description is \"tar and roses.\""
+        },
+        {
+          "h": "Key regions",
+          "t": "Piedmont's Barolo, Barbaresco and Langhe."
+        }
+      ],
+      "pairing": "White truffle dishes, braised beef, mushroom risotto, aged cheese.",
+      "tip": "The name comes from nebbia (fog), as the harvest often takes place in autumn mist."
+    },
+    "malbec": {
+      "name": "Malbec",
+      "sub": "Mendoza, Argentina",
+      "tagline": "Deep purple from Argentina's high altitudes: plum, violet and cocoa.",
+      "intro": "Native to Cahors in southwest France, it found its true stage in Mendoza, Argentina. High-altitude sun makes it dark and full of fruit, with relatively round tannins.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Plum, blackberry, violet, cocoa and tobacco; after oak, vanilla."
+        },
+        {
+          "h": "Key regions",
+          "t": "Argentina's Mendoza (Uco Valley, Luján de Cuyo), France's Cahors."
+        }
+      ],
+      "pairing": "Argentine asado, burgers, grilled sausages.",
+      "tip": "April 17 is World Malbec Day."
+    },
+    "zinfandel": {
+      "name": "Zinfandel (Primitivo)",
+      "sub": "California, USA",
+      "tagline": "California's exuberant jam, with pepper and smoke.",
+      "intro": "A star in California, genetically identical to Italy's Primitivo and Croatia's Tribidrag. Grapes ripen unevenly, so wines often show fresh fruit and raisined concentration together, with high alcohol.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Jam, blackberry, raisin, cinnamon, black pepper and smoke."
+        },
+        {
+          "h": "Key regions",
+          "t": "California's Sonoma, Lodi and Paso Robles; Italy's Puglia (Primitivo)."
+        }
+      ],
+      "pairing": "BBQ, honey-glazed roasts, pizza, Korean barbecue.",
+      "tip": "Pink \"White Zinfandel\" is an off-dry rosé made from the same grape."
+    },
+    "cabernet-franc": {
+      "name": "Cabernet Franc",
+      "sub": "Loire Valley, France",
+      "tagline": "Cabernet Sauvignon's parent: raspberry, violet and pencil lead.",
+      "intro": "Lighter and more aromatic than Cabernet Sauvignon, it's bottled on its own in the Loire (Chinon) and gives aroma to Bordeaux blends; Saint-Émilion's Cheval Blanc uses a lot of it.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Raspberry, red cherry, green bell pepper, violet, pencil lead and dried herbs."
+        },
+        {
+          "h": "Key regions",
+          "t": "France's Loire Valley, Bordeaux's Right Bank, New York State, Argentina."
+        }
+      ],
+      "pairing": "Roast chicken, pork, Mediterranean vegetables, goat cheese.",
+      "tip": "Serve slightly chilled (14-16°C) for fresher aromas."
+    },
+    "gamay": {
+      "name": "Gamay",
+      "sub": "Beaujolais, France",
+      "tagline": "Beaujolais's lively fruit: the best red for summer.",
+      "intro": "The signature grape of Beaujolais, south of Burgundy. Often made by carbonic maceration, giving banana and bubblegum-like fruit. Very low tannin and fresh acidity; fine to serve chilled.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Raspberry, red cherry, cranberry and violet, fresh and juicy."
+        },
+        {
+          "h": "Classification",
+          "t": "Beaujolais Nouveau is released on the third Thursday of November; the ten Cru villages (like Morgon and Fleurie) have more structure."
+        }
+      ],
+      "pairing": "Charcuterie, roast chicken, hot pot, Japanese yakitori.",
+      "tip": "Chilled to 12-14°C, it's one of the easiest reds to enjoy in a Taiwanese summer."
+    },
+    "bordeaux": {
+      "name": "Bordeaux",
+      "sub": "Bordeaux, France",
+      "tagline": "The world capital of red blends, with distinct Left and Right Bank styles.",
+      "intro": "On France's southwest Atlantic coast, with a maritime climate. The Gironde estuary splits the region: the Left Bank's gravel soils favor Cabernet Sauvignon and powerful structure; the Right Bank's clay favors Merlot, soft and round.",
+      "notes": [
+        {
+          "h": "Key sub-regions",
+          "t": "Left Bank: Médoc, Pauillac, Margaux, Pessac-Léognan; Right Bank: Saint-Émilion, Pomerol."
+        },
+        {
+          "h": "1855 Classification",
+          "t": "Under Napoleon III, Left Bank châteaux were ranked First to Fifth Growth; the First Growths remain among the world's priciest wines."
+        }
+      ],
+      "pairing": "Roast lamb, steak, duck breast.",
+      "tip": "Château on a label means the estate; there isn't always a castle."
+    },
+    "burgundy": {
+      "name": "Burgundy",
+      "sub": "Bourgogne, France",
+      "tagline": "Pinot Noir's holy land: one plot, one flavor.",
+      "intro": "In eastern France with a continental climate. Reds are almost all Pinot Noir, and \"terroir\" is paramount: vineyards on either side of a road can differ greatly in price and flavor.",
+      "notes": [
+        {
+          "h": "Classification",
+          "t": "Regional Bourgogne → village → Premier Cru → Grand Cru, with about 33 Grand Crus."
+        },
+        {
+          "h": "Famous villages",
+          "t": "Gevrey-Chambertin, Vosne-Romanée, Chambolle-Musigny, Pommard, Volnay."
+        }
+      ],
+      "pairing": "Boeuf bourguignon, roast duck, coq au vin, mushroom dishes.",
+      "tip": "Romanée-Conti, one of the world's priciest reds, comes from the village of Vosne-Romanée."
+    },
+    "rhone": {
+      "name": "Rhône Valley",
+      "sub": "Vallée du Rhône, France",
+      "tagline": "Syrah in the north, blends in the south: warm and spicy.",
+      "intro": "Stretches north to south along the Rhône. The Northern Rhône is steep and narrow, mostly single-variety Syrah; the Southern Rhône has a Mediterranean climate, led by Grenache blended with Syrah and Mourvèdre.",
+      "notes": [
+        {
+          "h": "Key appellations",
+          "t": "North: Côte-Rôtie, Hermitage, Cornas; South: Châteauneuf-du-Pape, Gigondas."
+        },
+        {
+          "h": "Everyday bottles",
+          "t": "Côtes du Rhône is an affordable, reliable entry point."
+        }
+      ],
+      "pairing": "Braised lamb, ratatouille, spiced roast chicken.",
+      "tip": "The fierce Mistral wind in the south keeps vineyards dry and healthy."
+    },
+    "rioja": {
+      "name": "Rioja",
+      "sub": "Rioja, Spain",
+      "tagline": "Spain's classic red region, famed for long cask aging.",
+      "intro": "In the Ebro Valley of northern Spain, mostly Tempranillo blended with Grenache. Traditional bodegas often age wines long in American oak and release them only when \"ready.\"",
+      "notes": [
+        {
+          "h": "Aging classes",
+          "t": "Crianza: at least 2 years (1 in cask); Reserva: at least 3 years; Gran Reserva: at least 5 years (2 in cask)."
+        },
+        {
+          "h": "Style",
+          "t": "Traditional: leather, vanilla, coconut; modern: fresher fruit and more French oak."
+        }
+      ],
+      "pairing": "Jamón, roast lamb, chorizo, tapas.",
+      "tip": "Gran Reserva is released after years of aging, ready to enjoy straight away."
+    },
+    "tuscany": {
+      "name": "Tuscany",
+      "sub": "Toscana, Italy",
+      "tagline": "Cypress trees, rolling hills and Sangiovese, plus rebellious \"Super Tuscans.\"",
+      "intro": "Central Italy's best-known region, built on Sangiovese. In the 1970s some estates broke the rules, using Cabernet Sauvignon, Merlot and other international grapes to make world-class \"Super Tuscans.\"",
+      "notes": [
+        {
+          "h": "Key appellations",
+          "t": "Chianti Classico, Brunello di Montalcino, Vino Nobile di Montepulciano, Bolgheri."
+        },
+        {
+          "h": "Super Tuscans",
+          "t": "Sassicaia, Tignanello, Ornellaia and others, which could at first only be labeled as basic table wine."
+        }
+      ],
+      "pairing": "Tomato dishes, wood-fired pizza, steak, pecorino.",
+      "tip": "Brunello di Montalcino must age at least 5 years before release."
+    },
+    "piedmont": {
+      "name": "Piedmont",
+      "sub": "Piemonte, Italy",
+      "tagline": "At the foot of the Alps: home of Barolo and white truffles.",
+      "intro": "In northwest Italy, the name means \"foot of the mountain.\" Autumn is foggy, and Nebbiolo here makes Barolo, the \"king of wines.\" It also makes everyday Barbera and Dolcetto.",
+      "notes": [
+        {
+          "h": "Key appellations",
+          "t": "Barolo, Barbaresco, Barbera d'Asti, Langhe."
+        },
+        {
+          "h": "Everyday bottles",
+          "t": "Barbera has high acidity, low tannin and plenty of fruit: a great, affordable food wine."
+        }
+      ],
+      "pairing": "White truffle, beef risotto, hand-cut egg pasta (Tajarin).",
+      "tip": "Alba holds a white truffle festival each autumn, the best time to taste Barolo."
+    },
+    "napa": {
+      "name": "Napa Valley",
+      "sub": "Napa Valley, USA",
+      "tagline": "Top Cabernet under California sun: rich and ripe.",
+      "intro": "North of San Francisco, with plenty of sun and big day-night swings. In the 1976 \"Judgment of Paris\" blind tasting, Napa reds beat top Bordeaux châteaux, and the region has ranked among the world's best ever since.",
+      "notes": [
+        {
+          "h": "Style",
+          "t": "Ripe black fruit, vanilla, chocolate, full body and fine tannin."
+        },
+        {
+          "h": "Key sub-regions",
+          "t": "Oakville, Rutherford, Stags Leap District, Howell Mountain."
+        }
+      ],
+      "pairing": "Ribeye steak, grilled ribs, burgers.",
+      "tip": "Neighboring Sonoma is known for Pinot Noir and Zinfandel."
+    },
+    "barossa": {
+      "name": "Barossa Valley",
+      "sub": "Barossa Valley, Australia",
+      "tagline": "A Shiraz stronghold with century-old vines.",
+      "intro": "North of Adelaide in South Australia, settled by German immigrants in the 19th century. Spared by phylloxera, it keeps many vines over 100 years old, making rich, dense Shiraz.",
+      "notes": [
+        {
+          "h": "Style",
+          "t": "Blackberry, plum, chocolate and licorice, heavy body and high alcohol."
+        },
+        {
+          "h": "Neighbors",
+          "t": "Eden Valley (cooler), McLaren Vale (Grenache, Shiraz)."
+        }
+      ],
+      "pairing": "Aussie BBQ, braised beef cheeks, pepper steak.",
+      "tip": "Old Vine on a label means low yields and more concentrated flavor."
+    },
+    "mendoza": {
+      "name": "Mendoza",
+      "sub": "Mendoza, Argentina",
+      "tagline": "High-altitude vineyards under the Andes: home of Malbec.",
+      "intro": "Argentina's most important region, with vineyards mostly at 800-1,500 meters. Dry, sunny and with big day-night swings, it gives Malbec deep color and rich fruit while keeping fresh acidity.",
+      "notes": [
+        {
+          "h": "Key sub-regions",
+          "t": "Luján de Cuyo, Uco Valley (higher, more elegant)."
+        },
+        {
+          "h": "Irrigation",
+          "t": "Rainfall is very low, so vineyards rely on Andean snowmelt."
+        }
+      ],
+      "pairing": "Asado, Argentine chimichurri.",
+      "tip": "Wines from high-altitude areas are usually darker with more concentrated aromas."
+    },
+    "chile": {
+      "name": "Central Valley",
+      "sub": "Central Valley, Chile",
+      "tagline": "Great-value Cabernet and Carménère.",
+      "intro": "Chile sits between the Andes and the Pacific, and that isolation kept phylloxera out. Maipo is known for Cabernet Sauvignon; it's also a second home for Carménère, which nearly vanished in France.",
+      "notes": [
+        {
+          "h": "Key sub-regions",
+          "t": "Maipo, Colchagua, Rapel, Aconcagua."
+        },
+        {
+          "h": "Carménère",
+          "t": "Long mistaken for Merlot and only identified in 1994, it brings red pepper, blackberry and coffee notes."
+        }
+      ],
+      "pairing": "Grilled meats, spicy dishes, burritos.",
+      "tip": "In Taiwanese supermarkets, Chilean reds are often the best value at their price."
+    },
+    "how-whisky-is-made": {
+      "name": "How Whisky Is Made",
+      "sub": "From Barley to Bottle",
+      "tagline": "Malting, mashing, fermenting, distilling, maturing: five steps.",
+      "intro": "Whisky is a grain \"beer\" that's distilled and matured in oak. Every step shapes the final flavor, and maturation contributes the most aroma and color.",
+      "steps": [
+        {
+          "h": "Malting",
+          "t": "Barley is soaked and germinated, producing enzymes that turn starch into sugar, then dried. Drying over peat adds smoke."
+        },
+        {
+          "h": "Mashing",
+          "t": "Ground malt is mixed with hot water to extract sugars, giving a sweet wort."
+        },
+        {
+          "h": "Fermentation",
+          "t": "Yeast is added; after 2-4 days it becomes a roughly 8% \"wash\" with lots of fruity aromas."
+        },
+        {
+          "h": "Distillation",
+          "t": "Single malt is usually distilled twice in copper pot stills (Irish often three times); the still's shape affects the body."
+        },
+        {
+          "h": "Maturation",
+          "t": "Aged in oak for at least 3 years. About 2% evaporates each year, known as the \"angel's share.\""
+        }
+      ],
+      "tip": "Whisky stops maturing once bottled; it's the same however long it sits."
+    },
+    "how-to-nose": {
+      "name": "How to Taste Whisky",
+      "sub": "How to Nose & Taste",
+      "tagline": "Glass, distance, a drop of water: open up the aromas of a high-proof spirit.",
+      "intro": "Whisky is high in alcohol, so nosing differs from wine. Put your nose too close and the alcohol stings, and you smell nothing.",
+      "steps": [
+        {
+          "h": "Use the right glass",
+          "t": "A tulip-shaped tasting glass (like the Glencairn) concentrates aromas and suits tasting better than a tumbler."
+        },
+        {
+          "h": "Nose with your mouth open",
+          "t": "Hold the glass near your chin and sniff slowly with your mouth slightly open to cut the alcohol sting."
+        },
+        {
+          "h": "Small sips, let it sit",
+          "t": "The first sip lets your tongue adjust to the alcohol; real tasting starts with the second."
+        },
+        {
+          "h": "Add a drop of water",
+          "t": "A few drops from a pipette open aromas hidden by alcohol, especially in cask strength."
+        },
+        {
+          "h": "Notice the finish",
+          "t": "After swallowing, note how long wood, spice and smoke linger in your throat and how they change."
+        }
+      ],
+      "tip": "Eat something first, and between pours drink water and have unsalted crackers to cleanse the palate."
+    },
+    "label-terms": {
+      "name": "Reading a Whisky Label",
+      "sub": "Label Terms",
+      "tagline": "Single Malt, Cask Strength, NAS... explained at once.",
+      "intro": "Whisky label wording is regulated. Understand these terms and you'll know what's in the bottle and why prices differ.",
+      "steps": [
+        {
+          "h": "Single Malt",
+          "t": "From one distillery, 100% malted barley, pot-distilled. Note that it doesn't mean \"single cask.\""
+        },
+        {
+          "h": "Age Statement",
+          "t": "Shows the age of the youngest whisky in the bottle. NAS (No Age Statement) means none is given."
+        },
+        {
+          "h": "Cask Strength",
+          "t": "Not diluted after leaving the cask, often 50-65% ABV, with the most intense flavor."
+        },
+        {
+          "h": "Single Cask",
+          "t": "The whole bottling comes from one cask. Every cask tastes different, and quantities are limited."
+        },
+        {
+          "h": "Non Chill-Filtered / Natural Colour",
+          "t": "No chill-filtration and no added caramel color, keeping more oils and original flavor."
+        }
+      ],
+      "tip": "Blended Malt is a mix of malt whiskies from several distilleries, with no grain whisky."
+    },
+    "peat": {
+      "name": "Peat & Smoke",
+      "sub": "Peat & Smoke",
+      "tagline": "Campfire, sea breeze, antiseptic: lovers adore it, others dread it.",
+      "intro": "Peat is fuel formed from marsh plants decomposing over thousands of years. When barley is dried over peat, phenols in the smoke cling to the malt and become whisky's smoky flavor.",
+      "steps": [
+        {
+          "h": "PPM (phenol level)",
+          "t": "The concentration of phenols in the malt. Under 10 is lightly smoky, 30-50 is typical Islay, and some experimental bottlings exceed 100."
+        },
+        {
+          "h": "Terroir differences",
+          "t": "Islay peat contains seaweed and sea salt, giving medicinal, iodine notes; mainland peat is mostly heather, with sweeter, campfire-like smoke."
+        },
+        {
+          "h": "Where to start",
+          "t": "Begin with lightly peated bottles, such as Highland or Island whiskies, then work up to Islay."
+        }
+      ],
+      "tip": "Phenol levels fall with maturation, so young peated whiskies are usually smokier than old ones."
+    },
+    "ways-to-drink": {
+      "name": "Ways to Drink Whisky",
+      "sub": "Neat, Water, Rocks & Highball",
+      "tagline": "No wrong way, only what suits the moment.",
+      "intro": "Neat shows a whisky as it is, but water, ice or a Highball can each reveal a different side.",
+      "steps": [
+        {
+          "h": "Neat",
+          "t": "Room temperature, nothing added, sipped slowly from a tasting glass for the most detail."
+        },
+        {
+          "h": "With water",
+          "t": "Add a few drops to a teaspoon of water to soften the alcohol and open the aromas."
+        },
+        {
+          "h": "On the rocks",
+          "t": "Use a large cube or ice ball, which melts slowly and dilutes less. Cold tightens aromas and smooths the palate."
+        },
+        {
+          "h": "Highball",
+          "t": "1 part whisky to 3-4 parts soda water, filled with ice and stirred gently. Refreshing, and great with food."
+        }
+      ],
+      "tip": "Highball pairs well with fried food, grilled meats and Taiwanese stir-fry."
+    },
+    "single-malt-scotch": {
+      "name": "Single Malt Scotch",
+      "sub": "Scotland",
+      "tagline": "One distillery, pure malt, pot stills: the best showcase of distillery character.",
+      "intro": "Made in Scotland at a single distillery from 100% malted barley in pot stills and matured in oak for at least 3 years. With over 140 distilleries, styles range from light and floral to heavily peated.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Malt, honey, green apple, heather, oak and vanilla, varying widely by region and cask."
+        },
+        {
+          "h": "Common ages",
+          "t": "12, 15 and 18 years are the most common; many bottlings carry no age statement (NAS)."
+        }
+      ],
+      "pairing": "Dark chocolate, smoked salmon, nuts, hard cheese.",
+      "tip": "To get to know single malts, start with a 12-year-old Speyside or Highland."
+    },
+    "blended-scotch": {
+      "name": "Blended Scotch",
+      "sub": "Scotland",
+      "tagline": "The art of blending malt and grain whisky, about 90% of global sales.",
+      "intro": "Malt whiskies from several distilleries are blended with column-distilled grain whisky, and a Master Blender makes the flavor consistent. Smooth and affordable, it's also a great cocktail base.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Honey, vanilla, malt, pear and biscuit, some with light smoke."
+        },
+        {
+          "h": "Tiers",
+          "t": "From everyday bottles to 18- and 21-year-old and older blends; quality varies widely."
+        }
+      ],
+      "pairing": "Highball with fried chicken or yakiniku; neat with nuts.",
+      "tip": "Blended doesn't mean inferior; many older blends are extremely refined."
+    },
+    "bourbon": {
+      "name": "Bourbon",
+      "sub": "USA",
+      "tagline": "Corn and new charred oak: vanilla, caramel, cinnamon.",
+      "intro": "America's signature spirit. By law: at least 51% corn, aged in new charred oak barrels, made in the USA. Most comes from Kentucky, where the hot climate speeds up maturation.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Vanilla, caramel, toffee, cinnamon and peach, sweet and round on the palate."
+        },
+        {
+          "h": "Common labels",
+          "t": "Straight Bourbon is aged at least 2 years; Bottled-in-Bond is at least 4 years and 50% ABV."
+        }
+      ],
+      "pairing": "BBQ, smoked ribs, pecan pie, vanilla ice cream.",
+      "tip": "Once-used bourbon barrels can't hold bourbon again, so they became the most common casks for Scotch and Japanese whisky."
+    },
+    "rye": {
+      "name": "Rye Whiskey",
+      "sub": "USA",
+      "tagline": "Spicier and drier than bourbon, with black-pepper character.",
+      "intro": "American rye whiskey must be at least 51% rye. Rye brings peppery, clove and ginger spice, and a drier palate than bourbon; it's the traditional base for the classic Manhattan and Sazerac.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Black pepper, clove, ginger, bread, citrus peel and oak."
+        },
+        {
+          "h": "Origins",
+          "t": "Pennsylvania and Maryland are the historic regions; Kentucky and Indiana have also produced a lot in recent years."
+        }
+      ],
+      "pairing": "Smoked meats, pickles, spicy dishes.",
+      "tip": "Try an Old Fashioned: rye, sugar cube, bitters and orange peel."
+    },
+    "irish": {
+      "name": "Irish Whiskey",
+      "sub": "Ireland",
+      "tagline": "Triple-distilled smoothness, with soft apple and honey.",
+      "intro": "Ireland may be whisky's birthplace. Most bottlings are triple distilled, light and smooth with little peat. The distinctive Single Pot Still style mixes malted and unmalted barley for an oily, spicy character.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Green apple, pear, honey, vanilla, biscuit and fresh grass."
+        },
+        {
+          "h": "Styles",
+          "t": "Four types: Single Malt, Single Pot Still, Single Grain and Blended."
+        }
+      ],
+      "pairing": "Irish stew, scones, cheesecake; also the star of Irish coffee.",
+      "tip": "Ireland spells it Whiskey (with an e); Scotland spells it Whisky."
+    },
+    "japanese": {
+      "name": "Japanese Whisky",
+      "sub": "Japan",
+      "tagline": "Delicate, balanced and blend-focused, with the sandalwood of Mizunara.",
+      "intro": "Started in the 1920s with Scotland as the teacher, and now wins top international awards. Japanese distilleries typically make several styles of whisky in-house to blend into a balanced, refined whole. Since 2024, industry standards require \"Japanese whisky\" to be fermented, distilled and matured in Japan.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Sandalwood, honey, citrus, peach and white blossom, with a delicate structure."
+        },
+        {
+          "h": "Drinking culture",
+          "t": "Highball and mizuwari (with water and ice) are hugely popular in Japan, often served with meals."
+        }
+      ],
+      "pairing": "Sushi, tempura, yakitori, wagashi.",
+      "tip": "Check the label: some budget \"Japanese whiskies\" use imported whisky."
+    },
+    "taiwanese": {
+      "name": "Taiwanese Whisky",
+      "sub": "Taiwan",
+      "tagline": "Fast subtropical maturation: tropical fruit and bold cask character.",
+      "intro": "Taiwan's hot, humid climate makes spirit and wood interact very quickly, with an angel's share of over 10% a year, giving rich flavor in just a few years. Taiwanese whiskies win major awards, and distilleries use many cask types such as wine and sherry casks.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Tropical fruit (mango, pineapple), peach, vanilla, toffee, dried fruit and cinnamon."
+        },
+        {
+          "h": "Common styles",
+          "t": "Wine casks (STR recharred), sherry casks, single bourbon casks and cask strength."
+        }
+      ],
+      "pairing": "Mango desserts, mullet roe, charcoal-grilled dishes, brown sugar cake.",
+      "tip": "With such fast maturation, Taiwanese whisky mostly carries no age statement; judge by cask type and how it actually tastes."
+    },
+    "canadian": {
+      "name": "Canadian Whisky",
+      "sub": "Canada",
+      "tagline": "Light, smooth blends, often called Rye.",
+      "intro": "Most Canadian whisky is blended: a corn-based base whisky combined with flavoring whiskies such as rye, aged at least 3 years by law. Light and sweet, it's a good choice for cocktails and everyday drinking.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Caramel, vanilla, toffee, black pepper and bread."
+        },
+        {
+          "h": "Naming",
+          "t": "By tradition Canadian whisky is often called \"Rye,\" though it isn't necessarily rye-dominant."
+        }
+      ],
+      "pairing": "Maple pancakes, smoked bacon, BBQ.",
+      "tip": "On the rocks or with ginger ale are both common Canadian ways to drink it."
+    },
+    "speyside": {
+      "name": "Speyside",
+      "sub": "Scotland",
+      "tagline": "Scotland's densest distillery cluster: fruit, honey and sherry.",
+      "intro": "Spread along the River Spey, with nearly half of Scotland's distilleries. Pure water and a style of elegant fruit and florals, also known for rich sherry-cask bottlings.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Green apple, pear, honey and white blossom; sherry-cask versions bring raisin, dried fruit and nuts."
+        },
+        {
+          "h": "Famous distilleries",
+          "t": "Glenfiddich, The Macallan, The Glenlivet, Aberlour, Glenfarclas."
+        }
+      ],
+      "pairing": "Fruit tarts, almond biscuits, chocolate.",
+      "tip": "Speyside is a great way into single malts."
+    },
+    "highlands": {
+      "name": "Highlands",
+      "sub": "Scotland",
+      "tagline": "The largest and most varied region: from floral to lightly smoky.",
+      "intro": "Scotland's biggest region, covering northern mountains and coast. The North is honeyed and waxy, the East malty and fruity, and the West may carry sea air and light peat.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Heather, honey, citrus, malt and oak, occasionally light smoke and ginger."
+        },
+        {
+          "h": "Famous distilleries",
+          "t": "Glenmorangie, Dalmore, Clynelish, Oban, Aberfeldy."
+        }
+      ],
+      "pairing": "Roast salmon, honeyed nuts, crème caramel.",
+      "tip": "The area is so large that the Highlands' \"regional style\" is the hardest to sum up."
+    },
+    "islay": {
+      "name": "Islay",
+      "sub": "Scotland",
+      "tagline": "Home of the peat monsters: smoke, iodine, sea salt.",
+      "intro": "A small island off Scotland's southwest, covered in peat and sea air. Most distilleries make heavily peated whisky with strong smoke, medicinal and maritime notes, the most recognizable whisky region.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Peat smoke, iodine, sea salt, seaweed and ash, often with vanilla sweetness beneath."
+        },
+        {
+          "h": "Famous distilleries",
+          "t": "Laphroaig, Ardbeg, Lagavulin, Bowmore, Bruichladdich, Bunnahabhain."
+        }
+      ],
+      "pairing": "Oysters, smoked seafood, blue cheese, dark chocolate.",
+      "tip": "Not every Islay distillery is smoky; Bunnahabhain and Bruichladdich both make unpeated bottlings."
+    },
+    "lowlands": {
+      "name": "Lowlands",
+      "sub": "Scotland",
+      "tagline": "Light, gentle grass and florals, good for beginners and as an aperitif.",
+      "intro": "In southern Scotland, traditionally triple distilled, giving a light, delicate style. The number of distilleries once dropped sharply, but many new ones have opened lately, and styles are broadening.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Grass, citrus, white blossom, malt and biscuit, with a gentle palate."
+        },
+        {
+          "h": "Famous distilleries",
+          "t": "Auchentoshan, Glenkinchie, Bladnoch."
+        }
+      ],
+      "pairing": "Salads, steamed fish, white meat dishes.",
+      "tip": "In hot weather, make it into a Highball for a refreshing drink."
+    },
+    "campbeltown": {
+      "name": "Campbeltown",
+      "sub": "Scotland",
+      "tagline": "Once the whisky capital, now a few distilleries with salty-sweet flavor.",
+      "intro": "In the 19th century it had over 30 distilleries and was called the \"whisky capital of the world\"; only a handful remain. The style is distinctive, combining sea salt, an oily palate, toffee and light peat.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Sea salt, toffee, light peat, pear and an oily, machine-oil-like texture."
+        },
+        {
+          "h": "Famous distilleries",
+          "t": "Springbank, Glen Scotia, Glengyle (Kilkerran)."
+        }
+      ],
+      "pairing": "Grilled seafood, salted caramel desserts.",
+      "tip": "Springbank is one of the few distilleries that does everything from floor malting to bottling itself."
+    },
+    "islands": {
+      "name": "Islands",
+      "sub": "Scotland",
+      "tagline": "Sea air, heather and gentle smoke.",
+      "intro": "The Scottish islands other than Islay, such as Skye, Orkney and Mull. Officially part of the Highlands, but most share maritime character and gentle smoke, so they're often treated as a region of their own.",
+      "notes": [
+        {
+          "h": "Flavor profile",
+          "t": "Sea salt, heather, honey, light peat and black pepper."
+        },
+        {
+          "h": "Famous distilleries",
+          "t": "Talisker (Skye), Highland Park (Orkney), Tobermory (Mull)."
+        }
+      ],
+      "pairing": "Oysters, grilled fish, smoked cheese.",
+      "tip": "If you want to start with gentle peat, the Islands are a great stepping stone."
+    },
+    "ex-bourbon": {
+      "name": "Ex-Bourbon Barrel",
+      "sub": "Maturation cask",
+      "tagline": "The most common maturation cask: vanilla, honey, coconut.",
+      "intro": "US law requires new barrels for bourbon, so used barrels are exported in volume to Scotland, Ireland, Japan and Taiwan. About 90% of Scotch matures in American white oak ex-bourbon barrels.",
+      "notes": [
+        {
+          "h": "Flavors it brings",
+          "t": "Vanilla, honey, caramel, coconut, green apple and peach, with a pale gold color."
+        },
+        {
+          "h": "Size",
+          "t": "A standard barrel holds about 200 liters; rebuilt into a larger Hogshead, about 250 liters."
+        }
+      ],
+      "pairing": "",
+      "tip": "The first time a cask holds whisky is called First Fill, with the strongest flavor; later Refills are gentler."
+    },
+    "sherry-cask": {
+      "name": "Sherry Cask",
+      "sub": "Maturation cask",
+      "tagline": "Dried fruit, nuts and a deep copper color, rich and sweet.",
+      "intro": "European oak casks that held Spanish sherry. Oloroso brings dried fruit, walnut and spice; PX (Pedro Ximénez) is sweeter, with raisin, fig and molasses. Sherry casks are expensive and key to top bottlings.",
+      "notes": [
+        {
+          "h": "Flavors it brings",
+          "t": "Sherry, raisin, fig, walnut, chocolate and cinnamon, with a copper color."
+        },
+        {
+          "h": "Common use",
+          "t": "Full maturation in sherry casks, or bourbon-cask maturation followed by a sherry-cask finish."
+        }
+      ],
+      "pairing": "",
+      "tip": "Most sherry casks today are \"seasoned\" with sherry specifically for the whisky industry."
+    },
+    "port-cask": {
+      "name": "Port Cask",
+      "sub": "Maturation cask",
+      "tagline": "Red fruit and sweetness from Portugal's fortified wine.",
+      "intro": "Casks that held Portuguese Port, mostly used for late finishing. They bring sweet red and black fruit and a chocolatey note, sometimes giving the whisky a slight pink sheen.",
+      "notes": [
+        {
+          "h": "Flavors it brings",
+          "t": "Raisin, plum, jam, chocolate and cinnamon."
+        }
+      ],
+      "pairing": "",
+      "tip": "Ruby Port casks give brighter fruit, while Tawny Port casks bring more nuts and caramel."
+    },
+    "wine-cask": {
+      "name": "Wine Cask",
+      "sub": "Maturation cask",
+      "tagline": "Berries, cocoa and clove from red wine casks.",
+      "intro": "Oak casks that held red or white wine, perhaps from Bordeaux, Burgundy or elsewhere. Taiwan's famed STR cask is a red wine cask that is shaved, toasted and re-charred for reuse.",
+      "notes": [
+        {
+          "h": "Flavors it brings",
+          "t": "Red cherry, blackberry, chocolate, clove and oak, with a fuller body."
+        }
+      ],
+      "pairing": "",
+      "tip": "STR casks combine red wine fruit with the vanilla sweetness of charred oak, one of the signature styles of Taiwanese whisky."
+    },
+    "mizunara": {
+      "name": "Mizunara Oak",
+      "sub": "Maturation cask",
+      "tagline": "Japanese oak: sandalwood and the scent of Eastern incense.",
+      "intro": "Native Japanese Mizunara oak, first used during World War II when imported casks ran short. The wood is porous, leaky and expensive, but after long maturation it gives a unique sandalwood and agarwood-like aroma.",
+      "notes": [
+        {
+          "h": "Flavors it brings",
+          "t": "Sandalwood, coconut, honey, citrus and clove, with an incense-like, temple feel."
+        }
+      ],
+      "pairing": "",
+      "tip": "Mizunara's character usually only shows after 15-20 years or more of maturation."
+    },
+    "new-charred-oak": {
+      "name": "New Charred Oak",
+      "sub": "Maturation cask",
+      "tagline": "Bourbon's essential requirement: rich vanilla and caramel.",
+      "intro": "New American white oak barrels charred with fire inside, graded from #1 to #4 (alligator). The char layer filters off-flavors, while caramelized wood releases lots of vanilla and sweetness.",
+      "notes": [
+        {
+          "h": "Flavors it brings",
+          "t": "Vanilla, caramel, toast, smoke, coconut and cinnamon, with color that deepens quickly."
+        }
+      ],
+      "pairing": "",
+      "tip": "The inside of a #4 char barrel cracks into an alligator-skin pattern, hence the nickname Alligator Char."
+    }
+  }
+}

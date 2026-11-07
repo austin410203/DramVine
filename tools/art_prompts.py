@@ -1,0 +1,109 @@
+# 生圖提示詞（ChatGPT）。每張是一個網格圖，之後用 cut_sheets.py 切成條目圖。
+STYLE = ("Hand-painted watercolor and gouache illustration in the style of a vintage wine-atlas book plate: fine sepia ink linework, "
+         "soft layered washes, warm cream paper tone, muted rich palette of burgundy, plum, ochre, olive green and antique gold, gentle light. "
+         "Elegant, detailed, calm, premium. Absolutely no text, no letters, no numbers, no labels, no logos, no brand names, no watermark, no frame.")
+
+def grid(cols, rows, items, wide=False):
+    n = cols * rows
+    shape = "landscape 3:2" if wide else "square"
+    cells = "; ".join(f"cell {i+1} ({'row %d, column %d' % (i // cols + 1, i % cols + 1)}): {d}" for i, d in enumerate(items))
+    return (f"Please draw ONE landscape image (3:2, 1536x1024) that is a precise {cols}x{rows} grid of {n} separate {shape} vignettes "
+            f"of exactly equal size, tiled edge to edge with no gutters, no borders and no outer margin — each vignette fully fills its cell "
+            f"with its own painted background, subject centered with breathing room. {STYLE} Contents, left to right, top to bottom: {cells}.")
+
+SHEETS = {
+  "G1": (3, 2, False, ["cabernet-sauvignon", "merlot", "pinot-noir", "syrah", "grenache", "tempranillo"], [
+    "a botanical study of a Cabernet Sauvignon grape cluster: small, thick-skinned blue-black berries, deeply lobed leaf, a few blackcurrants and a cedar twig",
+    "a Merlot grape cluster: loose, plump dark-blue berries, rounded leaf, with ripe plums beside it",
+    "a delicate Pinot Noir cluster: small tight pine-cone shaped bunch of thin-skinned purple berries, with red cherries and a wild mushroom",
+    "a Syrah cluster: elongated bunch of dark berries, with blackberries, a sprig of violets and black peppercorns",
+    "a Grenache cluster: large sun-ripened red-purple berries, with strawberries and a sprig of wild thyme",
+    "a Tempranillo cluster: compact thick-skinned berries, with a strip of aged leather and a dried fig",
+  ]),
+  "G2": (3, 2, False, ["sangiovese", "nebbiolo", "malbec", "zinfandel", "cabernet-franc", "gamay"], [
+    "a Sangiovese cluster: purple-red berries, with sour cherries and dried herbs",
+    "a Nebbiolo cluster: pale garnet-tinged berries with a dusty bloom, with a single rose and a black truffle",
+    "a Malbec cluster: inky deep-purple berries, with violets and a piece of dark chocolate",
+    "a Zinfandel cluster with unevenly ripened berries, some shrivelled like raisins, with a jar of blackberry jam",
+    "a Cabernet Franc cluster: medium berries, with raspberries and a sprig of green pepper leaves",
+    "a Gamay cluster: juicy violet berries, with raspberries and a small sprig of violets, light and cheerful",
+  ]),
+  "R1": (2, 2, True, ["bordeaux", "burgundy", "rhone", "rioja"], [
+    "Bordeaux: an elegant stone château among rows of vines beside a wide river estuary",
+    "Burgundy: gentle limestone slopes of small walled vineyards (clos) with a village church spire",
+    "Rhône Valley: steep terraced vineyards above a winding river, sunlit stone walls",
+    "Rioja: a hilltop Spanish village above vineyards with the Sierra de Cantabria mountains behind, oak barrels in front",
+  ]),
+  "R2": (2, 2, True, ["tuscany", "piedmont", "napa", "barossa"], [
+    "Tuscany: rolling hills, cypress-lined road, a farmhouse and vineyards in golden light",
+    "Piedmont: autumn vineyards on rounded hills wrapped in morning fog, snowy Alps far away",
+    "Napa Valley: a wide sunny valley of neat vineyards with oak trees and low golden hills",
+    "Barossa Valley: gnarled century-old bush vines in red soil under a big blue sky, eucalyptus trees",
+  ]),
+  "R3": (2, 2, True, ["mendoza", "chile", "hero-wine", "empty"], [
+    "Mendoza: high-altitude vineyards with the snowy Andes mountains rising behind",
+    "Chile Central Valley: vineyards between the Andes and coastal hills, a poplar-lined lane",
+    "a still life on a wooden table: an elegant decanter of red wine, two glasses, grape clusters, a corkscrew and an open tasting notebook",
+    "an open leather tasting notebook with a fountain pen, a glass of red wine and a dram of whisky beside it, a single grape leaf",
+  ]),
+  "T1": (2, 2, True, ["single-malt-scotch", "blended-scotch", "bourbon", "rye"], [
+    "single malt: gleaming copper pot stills in a stone distillery, a sheaf of barley in front",
+    "blended whisky: a master blender's bench with several small sample glasses of different amber shades and a measuring cylinder",
+    "bourbon: a tall wooden Kentucky rickhouse warehouse full of barrels, ears of corn in the foreground",
+    "rye whiskey: golden rye grain stalks and a tumbler of whiskey with an orange twist",
+  ]),
+  "T2": (2, 2, True, ["irish", "japanese", "taiwanese", "canadian"], [
+    "Irish whiskey: green rolling Irish hills with stone walls and a small whitewashed distillery",
+    "Japanese whisky: a highball glass and a tasting glass on a wooden counter, a snow-capped volcano silhouette and maple leaves through a window",
+    "subtropical whisky: lush green misty mountains of an island, a glass of amber whisky beside ripe mango and pineapple",
+    "Canadian whisky: snowy pine forest and a lake, red maple leaves and a glass of whisky on a log",
+  ]),
+  "W1": (2, 2, True, ["speyside", "highlands", "islay", "lowlands"], [
+    "Speyside: a clear river winding through a wooded glen with a distillery's pagoda-roofed kiln",
+    "Scottish Highlands: purple heather moorland and rugged mountains under dramatic sky",
+    "Islay: a rugged rocky coastline with a whitewashed distillery by the sea, peat banks and seaweed",
+    "Scottish Lowlands: soft green rolling farmland with barley fields and a gentle river",
+  ]),
+  "W2": (2, 2, True, ["campbeltown", "islands", "hero-whisky", "sommelier"], [
+    "Campbeltown: a small Scottish harbour town with fishing boats and stone houses",
+    "Scottish islands: dramatic sea cliffs of the Isle of Skye with mist and sheep",
+    "a still life on a dark wooden table: a tulip-shaped whisky nosing glass of amber whisky, a crystal decanter, an oak barrel stave and barley",
+    "an emblem-like still life: a corkscrew, a silver tastevin cup, a wine glass and a whisky glass crossed, on deep burgundy background",
+  ]),
+  "C1": (2, 2, True, ["ex-bourbon", "sherry-cask", "port-cask", "wine-cask"], [
+    "a pale American white oak barrel with vanilla pods and honeycomb",
+    "a large dark European oak sherry butt with raisins, figs and walnuts",
+    "an oak cask stained ruby red, with plums and a small glass of port",
+    "a red-wine barrel with wine-stained staves, blackberries and cherries",
+  ]),
+  "C2": (2, 2, True, ["mizunara", "new-charred-oak", "how-whisky-is-made", "peat"], [
+    "a Japanese mizunara oak cask with oak leaves and a wisp of sandalwood incense",
+    "the inside of a new oak barrel being charred with flames, cracked alligator-skin char",
+    "whisky making sequence in one scene: barley, a mash tun, copper pot stills and oak casks",
+    "bricks of peat drying in a Scottish bog and a peat fire with blue smoke",
+  ]),
+  "B1": (2, 2, True, ["how-to-taste", "read-label", "serving", "food-pairing"], [
+    "a hand swirling red wine in a tulip glass held by the stem, wine legs visible",
+    "a wine bottle with a completely blank decorative cream label (no writing) next to a magnifying glass",
+    "a crystal decanter pouring red wine into a glass, a wine thermometer beside it",
+    "a grilled steak with rosemary on a board next to a glass of red wine",
+  ]),
+  "B2": (2, 2, True, ["aging", "how-to-nose", "label-terms", "ways-to-drink"], [
+    "a candle-lit stone wine cellar with bottles lying in racks",
+    "a tulip whisky nosing glass with a small glass pipette adding a drop of water",
+    "a whisky bottle with a blank cream label (no writing), a magnifying glass and a small sample vial",
+    "four whisky glasses in a row: neat, with water, on a large ice ball, and a tall highball with bubbles",
+  ]),
+}
+
+ICON = ("Please draw ONE square app icon (1024x1024) for a premium wine & whisky tasting journal app. "
+        "Design: a single elegant wine glass whose bowl holds deep burgundy wine, and inside the glass the reflection of a tiny golden barley ear, "
+        "centered on a rich deep-burgundy background with a subtle radial glow, thin antique-gold line accents. Flat but refined, minimal, iOS app icon style, "
+        "full-bleed square (no rounded corners, no border, no shadow outside), no text, no letters.")
+
+if __name__ == "__main__":
+    import json, sys
+    out = {k: grid(c, r, d, w) for k, (c, r, w, ids, d) in SHEETS.items()}
+    out["ICON"] = ICON
+    json.dump(out, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(len(out))

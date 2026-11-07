@@ -1,0 +1,1354 @@
+{
+  "ui": {
+    "appName": "Cuaderno de Cata",
+    "appSub": "Dram & Vine",
+    "tab_explore": "Guía",
+    "tab_journal": "Cuaderno",
+    "tab_add": "Registrar",
+    "tab_ask": "Sumiller",
+    "tab_me": "Yo",
+    "wine": "Vino tinto",
+    "whisky": "Whisky",
+    "search": "Buscar uva, región, barrica…",
+    "sec_basics": "Lo básico",
+    "sec_grapes": "Uvas",
+    "sec_regions": "Regiones clásicas",
+    "sec_w_basics": "Lo básico",
+    "sec_types": "Tipos de whisky",
+    "sec_scotch_regions": "Regiones de Escocia",
+    "sec_casks": "Barricas",
+    "kind_basic": "Básico",
+    "kind_grape": "Uva",
+    "kind_region": "Región",
+    "kind_type": "Tipo",
+    "kind_cask": "Barrica",
+    "profile": "Perfil de sabor",
+    "typical_aromas": "Aromas típicos",
+    "pairing": "Maridaje",
+    "serve_temp": "Temperatura de servicio",
+    "origin": "Origen",
+    "related": "Para seguir leyendo",
+    "ask_about": "Preguntar al sumiller sobre este tema",
+    "record_this": "Registrar una copa de este",
+    "hero_wine_title": "De una uva, entiende toda una copa",
+    "hero_wine_sub": "12 uvas · 10 regiones · 5 lecciones básicas",
+    "hero_whisky_title": "Malta, barrica y tiempo",
+    "hero_whisky_sub": "8 tipos · 6 regiones · 6 barricas",
+    "journal_title": "Mi cuaderno de cata",
+    "journal_empty_title": "Aún no hay registros",
+    "journal_empty_sub": "Fotografía la etiqueta y recuerda el sabor de esta copa en 30 segundos.",
+    "journal_empty_cta": "Registrar la primera copa",
+    "filter_all": "Todo",
+    "sort_recent": "Recientes",
+    "sort_rating": "Nota",
+    "stat_count": "Catadas",
+    "stat_avg": "Nota media",
+    "stat_top": "Más frecuente",
+    "cups": "copas",
+    "new_record": "Nuevo registro de cata",
+    "edit_record": "Editar registro",
+    "photo_add": "Haz una foto o elige la etiqueta",
+    "photo_change": "Cambiar foto",
+    "ai_scan": "Reconocer etiqueta con IA",
+    "ai_scanning": "Reconociendo etiqueta…",
+    "ai_scan_done": "Rellenado automáticamente; ajusta según tu sensación",
+    "ai_scan_hint": "Fotografía la etiqueta frontal con nitidez y la IA rellenará nombre, región, uva y sabores típicos.",
+    "ai_filled": "Relleno IA",
+    "step_basic": "Datos básicos",
+    "step_look": "Vista",
+    "step_aroma": "Aromas y sabores",
+    "step_structure": "Estructura en boca",
+    "step_verdict": "Valoración",
+    "step_context": "Contexto",
+    "step_notes": "Mis notas",
+    "f_name": "Nombre",
+    "f_producer": "Bodega / Destilería",
+    "f_vintage": "Añada",
+    "f_age": "Edad (años)",
+    "f_country": "País",
+    "f_region": "Región",
+    "f_grape": "Uva",
+    "f_style": "Tipo",
+    "f_cask": "Barrica",
+    "f_abv": "Graduación %",
+    "f_price": "Precio",
+    "f_date": "Fecha",
+    "f_place": "Lugar",
+    "f_with": "Con quién",
+    "f_food": "Comida",
+    "f_serve": "Cómo lo bebiste",
+    "f_notes_ph": "Anota lo que quieras recordar: la primera impresión, cómo cambió al airearse, de qué hablaste y con quién…",
+    "f_rating": "Mi nota",
+    "f_again": "¿Lo volverías a comprar?",
+    "again_yes": "Sí",
+    "again_maybe": "Según el precio",
+    "again_no": "No",
+    "serve_neat": "Solo",
+    "serve_water": "Con agua",
+    "serve_rocks": "Con hielo",
+    "serve_highball": "Highball",
+    "aroma_selected": "{n} seleccionados",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "delete_confirm": "¿Seguro que quieres eliminar este registro? No se puede deshacer.",
+    "edit": "Editar",
+    "back": "Volver",
+    "ai_write": "Redactar mi nota de cata con IA",
+    "ai_writing": "Redactando…",
+    "required_name": "Escribe al menos el nombre",
+    "help": "¿Cómo se juzga?",
+    "help_look_wine": "Inclina la copa frente a un fondo blanco y mira el color del borde: el tinto joven es púrpura; con los años pasa a granate, teja y marrón.",
+    "help_look_whisky": "Mira el color a contraluz. Viene sobre todo de la barrica: la de bourbon da oro pálido; la de jerez, cobre rojizo y caoba. Ojo: algunos llevan colorante de caramelo.",
+    "help_aroma_wine": "Huele primero sin agitar y luego de nuevo tras girar suavemente la copa. Piensa por familias: ¿frutas rojas o negras? ¿Madera, especias, tierra? Tras el primer sorbo, añade los sabores que notes en boca.",
+    "help_aroma_whisky": "No acerques demasiado la nariz, para evitar el picor del alcohol. Empieza por familias: ¿fruta, dulce, cereal, ahumado, madera? Una o dos gotas de agua suelen abrir los aromas. Tras probar, añade los sabores de boca.",
+    "help_structure_wine": "El dulzor, en la punta de la lengua; la acidez, si se te hace la boca agua en las mejillas; los taninos, esa sequedad astringente en encías y lengua; el cuerpo, como la diferencia entre leche desnatada y entera; el final, cuánto duran los sabores tras tragar.",
+    "help_structure_whisky": "Dulzor y fruta, en el primer sorbo; ahumado y turba, a hoguera, medicina o mar; especias, como pimienta o canela; cuerpo, ligero o untuoso; final, cuánto dura tras tragar.",
+    "help_verdict": "No tiene que coincidir con los expertos: apunta si te gusta a ti. Al repasarlo, descubrirás tus preferencias.",
+    "s_sweetness": "Dulzor",
+    "s_acidity": "Acidez",
+    "s_tannin": "Taninos",
+    "s_body": "Cuerpo",
+    "s_alcohol": "Alcohol",
+    "s_finish": "Final",
+    "s_fruit": "Fruta",
+    "s_smoke": "Ahumado / turba",
+    "s_spice": "Especias",
+    "lv_sweetness_wine": [
+      "Seco",
+      "Abocado",
+      "Semidulce",
+      "Dulce",
+      "Muy dulce"
+    ],
+    "lv_sweetness_whisky": [
+      "Seco",
+      "Ligero",
+      "Medio",
+      "Dulce",
+      "Muy dulce"
+    ],
+    "lv_acidity": [
+      "Baja",
+      "Media-baja",
+      "Media",
+      "Media-alta",
+      "Alta"
+    ],
+    "lv_tannin": [
+      "Suaves",
+      "Ligeros",
+      "Medios",
+      "Marcados",
+      "Muy astringentes"
+    ],
+    "lv_body": [
+      "Ligero",
+      "Algo ligero",
+      "Medio",
+      "Pleno",
+      "Potente"
+    ],
+    "lv_alcohol": [
+      "Bajo",
+      "Algo bajo",
+      "Medio",
+      "Algo alto",
+      "Alto"
+    ],
+    "lv_finish": [
+      "Corto",
+      "Algo corto",
+      "Medio",
+      "Algo largo",
+      "Largo"
+    ],
+    "lv_fruit": [
+      "Casi nada",
+      "Sutil",
+      "Media",
+      "Marcada",
+      "Desbordante"
+    ],
+    "lv_smoke": [
+      "Nada",
+      "Un toque",
+      "Medio",
+      "Marcado",
+      "Turba intensa"
+    ],
+    "lv_spice": [
+      "Suave",
+      "Ligera",
+      "Media",
+      "Marcada",
+      "Picante"
+    ],
+    "c_purple": "Púrpura",
+    "c_ruby": "Rubí",
+    "c_garnet": "Granate",
+    "c_tawny": "Teja",
+    "c_brown": "Marrón",
+    "c_straw": "Oro pálido",
+    "c_gold": "Dorado",
+    "c_amber": "Ámbar",
+    "c_copper": "Cobre",
+    "c_mahogany": "Caoba",
+    "g_red_fruit": "Frutas rojas",
+    "g_black_fruit": "Frutas negras",
+    "g_dried_fruit": "Fruta seca y mermelada",
+    "g_floral": "Floral",
+    "g_herbal": "Herbáceo",
+    "g_spice": "Especias",
+    "g_oak": "Barrica de roble",
+    "g_earth": "Crianza y tierra",
+    "g_w_fruit": "Fruta",
+    "g_w_floral": "Flores y hierbas",
+    "g_w_cereal": "Cereal y malta",
+    "g_w_sweet": "Dulces",
+    "g_w_peat": "Ahumado y turba",
+    "g_w_maritime": "Marino",
+    "g_w_sherry": "Jerez y frutos secos",
+    "g_w_spice": "Especias",
+    "g_w_wood": "Madera",
+    "ask_title": "Sumiller IA",
+    "ask_sub": "Pregunta lo que quieras sobre vino y whisky",
+    "ask_ph": "Ej.: ¿qué vino va con un chuletón?",
+    "ask_send": "Enviar",
+    "ask_suggest": [
+      "¿Por dónde empiezo con el whisky?",
+      "¿En qué se diferencian Pinot Noir y Cabernet?",
+      "¿Cuánto hay que decantar un tinto?",
+      "¿De dónde viene el sabor a turba?",
+      "¿Cuántos días dura un vino abierto?",
+      "¿Por qué el whisky taiwanés madura tan rápido?"
+    ],
+    "ask_context": "Hablando de: {name}",
+    "ask_clear": "Nueva charla",
+    "ask_disclaimer": "Las respuestas de la IA son orientativas. Bebe con moderación.",
+    "ai_error": "La IA no puede responder ahora. Inténtalo más tarde.",
+    "ai_quota": "Se agotaron los usos de IA de hoy. Vuelve mañana.",
+    "ai_nokey": "La IA aún no está activa (el servidor no tiene clave). Se muestran datos de ejemplo.",
+    "ai_demo": "Datos de ejemplo",
+    "me_title": "Yo",
+    "me_lang": "Idioma",
+    "me_lang_auto": "Según el sistema",
+    "me_export": "Exportar todos los registros (.json)",
+    "me_import": "Importar registros",
+    "me_imported": "{n} importados",
+    "me_ai_left": "Usos de IA restantes hoy",
+    "me_pro": "Cuaderno de Cata Pro",
+    "me_pro_desc": "IA ilimitada para reconocer y preguntar, sin anuncios para siempre y fichas de cata en PDF.",
+    "me_pro_soon": "Próximamente",
+    "me_about": "Acerca de",
+    "me_about_text": "Cuaderno de Cata es una app de registro de catas de Empty Office. Su contenido se basa en el esquema de cata WSET y en datos oficiales de cada región.",
+    "me_privacy": "Todos los registros y fotos se guardan solo en tu dispositivo. Solo al usar las funciones de IA se envía la foto o la pregunta al servidor para procesarla, sin almacenarla.",
+    "age_title": "¿Tienes 18 años o más?",
+    "age_sub": "Esta app trata de bebidas alcohólicas y es solo para quienes han alcanzado la edad legal para beber.",
+    "age_yes": "Sí, tengo 18 años o más",
+    "age_no": "Todavía no",
+    "age_blocked": "Vuelve cuando seas mayor; aquí te esperamos.",
+    "warn": "Bebe con moderación · Si bebes, no conduzcas",
+    "ad_label": "Patrocinado",
+    "ad_house": "Pásate a Pro y sin anuncios para siempre",
+    "today": "Hoy",
+    "unknown": "Sin indicar",
+    "rating_none": "Sin nota",
+    "photo_tip": "La foto solo se guarda en tu móvil",
+    "scan_kind_other": "No parece vino tinto ni whisky; se rellenó lo que se pudo reconocer.",
+    "view_entry": "Ver",
+    "nose": "Nariz",
+    "palate": "Boca",
+    "draft_restored": "Se recuperó el borrador sin guardar"
+  },
+  "aromas": {
+    "strawberry": "Fresa",
+    "raspberry": "Frambuesa",
+    "red_cherry": "Cereza roja",
+    "cranberry": "Arándano rojo",
+    "red_plum": "Ciruela roja",
+    "blackberry": "Mora",
+    "blackcurrant": "Grosella negra",
+    "black_cherry": "Cereza negra",
+    "plum": "Ciruela",
+    "blueberry": "Arándano",
+    "fig": "Higo",
+    "prune": "Ciruela pasa",
+    "raisin": "Pasas",
+    "jam": "Mermelada",
+    "violet": "Violeta",
+    "rose": "Rosa",
+    "lavender": "Lavanda",
+    "bell_pepper": "Pimiento verde",
+    "mint": "Menta",
+    "eucalyptus": "Eucalipto",
+    "dried_herbs": "Hierbas secas",
+    "black_pepper": "Pimienta negra",
+    "clove": "Clavo",
+    "cinnamon": "Canela",
+    "licorice": "Regaliz",
+    "vanilla": "Vainilla",
+    "cedar": "Cedro",
+    "toast": "Pan tostado",
+    "smoke": "Ahumado",
+    "coffee": "Café",
+    "chocolate": "Chocolate",
+    "coconut": "Coco",
+    "leather": "Cuero",
+    "tobacco": "Tabaco",
+    "forest_floor": "Sotobosque",
+    "mushroom": "Seta",
+    "truffle": "Trufa",
+    "graphite": "Grafito",
+    "apple": "Manzana verde",
+    "pear": "Pera",
+    "citrus": "Cítricos",
+    "peach": "Melocotón",
+    "tropical": "Fruta tropical",
+    "heather": "Brezo",
+    "blossom": "Flor blanca",
+    "grass": "Hierba fresca",
+    "malt": "Malta",
+    "biscuit": "Galleta",
+    "bread": "Pan",
+    "honey": "Miel",
+    "caramel": "Caramelo",
+    "toffee": "Toffee",
+    "peat_smoke": "Humo de turba",
+    "bonfire": "Hoguera",
+    "iodine": "Yodo",
+    "ash": "Ceniza",
+    "sea_salt": "Sal marina",
+    "seaweed": "Algas",
+    "sherry": "Jerez",
+    "walnut": "Nuez",
+    "almond": "Almendra",
+    "ginger": "Jengibre",
+    "nutmeg": "Nuez moscada",
+    "oak": "Roble",
+    "sandalwood": "Sándalo"
+  },
+  "countries": {
+    "FR": "Francia",
+    "ES": "España",
+    "IT": "Italia",
+    "US": "EE. UU.",
+    "AU": "Australia",
+    "AR": "Argentina",
+    "CL": "Chile",
+    "GB": "Escocia / Reino Unido",
+    "IE": "Irlanda",
+    "JP": "Japón",
+    "TW": "Taiwán",
+    "CA": "Canadá"
+  },
+  "entries": {
+    "how-to-taste": {
+      "name": "Los cinco pasos de la cata",
+      "sub": "See · Swirl · Sniff · Sip · Savor",
+      "tagline": "Ver, girar, oler, probar, saborear: la base de la cata profesional en 5 minutos.",
+      "intro": "La cata profesional no tiene misterio: es observar con orden. Sigue estos cinco pasos y cada copa te contará más, además de ser más fácil de registrar.",
+      "steps": [
+        {
+          "h": "Ver (See)",
+          "t": "Inclina la copa frente a un fondo blanco y observa el color y el borde. Púrpura indica juventud; teja y marrón, crianza."
+        },
+        {
+          "h": "Girar (Swirl)",
+          "t": "Sujeta la copa por el pie y haz círculos suaves: al airearse, el vino libera mejor sus aromas."
+        },
+        {
+          "h": "Oler (Sniff)",
+          "t": "Inspira corto dos o tres veces. Busca primero lo general (fruta, flores, especias, madera, tierra) y luego el detalle."
+        },
+        {
+          "h": "Probar (Sip)",
+          "t": "Toma un sorbo pequeño, deja que el vino recorra la lengua unos segundos y nota el dulzor, la acidez, los taninos y el cuerpo."
+        },
+        {
+          "h": "Saborear (Savor)",
+          "t": "Tras tragar, cuenta cuántos segundos duran los sabores. Cuanto más largo y complejo el final, mejor suele ser la calidad."
+        }
+      ],
+      "tip": "Puntúa antes de leer otras opiniones para no dejarte influir."
+    },
+    "read-label": {
+      "name": "Cómo leer la etiqueta",
+      "sub": "Reading a Wine Label",
+      "tagline": "El Viejo Mundo indica el origen; el Nuevo Mundo, la uva. Las cinco claves de la etiqueta.",
+      "intro": "La etiqueta es el carné de identidad del vino. En el \"Viejo Mundo\" (Francia, Italia…) el nombre suele ser la región, así que hay que saber qué uvas lleva; en el \"Nuevo Mundo\" (EE. UU., Australia…) suele figurar la uva.",
+      "steps": [
+        {
+          "h": "Bodega / marca",
+          "t": "Suele ser lo más grande; por ejemplo, empieza por Château, Domaine, Bodega o Tenuta."
+        },
+        {
+          "h": "Región y categoría",
+          "t": "Como AOC/AOP (Francia), DOCG (Italia) o DOCa (España): cuanto más precisa, más estricta la normativa."
+        },
+        {
+          "h": "Añada",
+          "t": "El año de la vendimia. Las buenas añadas suelen dar vinos más concentrados y longevos."
+        },
+        {
+          "h": "Uva",
+          "t": "En el Nuevo Mundo suele indicarse, como Cabernet Sauvignon o Shiraz."
+        },
+        {
+          "h": "Graduación",
+          "t": "En tintos suele ir del 12,5 al 15 %. Más alcohol suele indicar una zona cálida, uvas más maduras y más cuerpo."
+        }
+      ],
+      "tip": "Grand Cru, Riserva o Gran Reserva indican una categoría superior o una crianza más larga."
+    },
+    "serving": {
+      "name": "Temperatura y decantación",
+      "sub": "Serving, Glassware & Decanting",
+      "tagline": "Dos grados de diferencia cambian mucho el sabor.",
+      "intro": "\"Tinto a temperatura ambiente\" se refería a las casas europeas antiguas, unos 16–18 °C. En un verano cálido, el tinto suele estar demasiado caliente: sabe alcohólico y los aromas se dispersan.",
+      "steps": [
+        {
+          "h": "Temperatura",
+          "t": "Tintos ligeros (Pinot Noir, Gamay): 12–15 °C; tintos con cuerpo (Cabernet, Syrah): 16–18 °C. Si está caliente, 15–20 minutos en la nevera."
+        },
+        {
+          "h": "Copa",
+          "t": "Una copa amplia tipo tulipán, sirviendo por debajo de lo más ancho (aprox. 1/3), para poder girarla y oler."
+        },
+        {
+          "h": "Decantación",
+          "t": "Un vino joven y tánico se redondea en 30–60 minutos; en uno viejo, decanta rápido solo para separar el sedimento y evitar que se pierdan los aromas."
+        },
+        {
+          "h": "Conservar abierto",
+          "t": "Con el corcho puesto y en la nevera, dura unos 2–4 días; sácalo antes para que se atempere."
+        }
+      ],
+      "tip": "¿Sin decantador? Gira bien la copa grande: el efecto es parecido."
+    },
+    "food-pairing": {
+      "name": "Principios de maridaje",
+      "sub": "Food & Wine Pairing",
+      "tagline": "Peso con peso, taninos con grasa, acidez con acidez.",
+      "intro": "Maridar es que comida y vino se realcen mutuamente. Con unas pocas reglas sencillas resuelves casi cualquier ocasión.",
+      "steps": [
+        {
+          "h": "Peso con peso",
+          "t": "Estofado de ternera con un tinto con cuerpo; pollo asado o salmón con un Pinot Noir ligero."
+        },
+        {
+          "h": "Taninos con grasa y proteína",
+          "t": "La grasa del chuletón suaviza los taninos: por eso el Cabernet va con la carne."
+        },
+        {
+          "h": "Acidez con acidez",
+          "t": "Los platos con tomate piden un Sangiovese de buena acidez; así el vino no se queda plano."
+        },
+        {
+          "h": "Ojo con el picante y el dulce",
+          "t": "El picante amplifica el alcohol y los taninos; un postre necesita un vino más dulce que él."
+        },
+        {
+          "h": "Lo local con lo local",
+          "t": "Platos y vinos de un mismo lugar suelen entenderse bien, como la cocina italiana con vinos italianos."
+        }
+      ],
+      "tip": "Cocina taiwanesa: con arroz con carne estofada o pollo a las tres copas, prueba Garnacha o Zinfandel, de fruta rica y taninos suaves."
+    },
+    "aging": {
+      "name": "Crianza y conservación",
+      "sub": "Aging & Cellaring",
+      "tagline": "No todos los vinos aguantan: la mayoría se beben mejor en 3 años.",
+      "intro": "Solo los vinos con acidez, taninos y fruta bien concentrados mejoran con el tiempo. Con los años, la fruta fresca da paso a aromas más complejos: fruta seca, cuero, tabaco, setas.",
+      "steps": [
+        {
+          "h": "Vinos para guardar",
+          "t": "Burdeos de primer nivel, Barolo (Nebbiolo), grand crus de Borgoña, Rioja Gran Reserva…"
+        },
+        {
+          "h": "Condiciones",
+          "t": "Temperatura constante de 12–15 °C, sin luz ni vibraciones, humedad del 60–70 % y botellas tumbadas para mantener húmedo el corcho."
+        },
+        {
+          "h": "Cuándo beberlo",
+          "t": "La mayoría de los tintos de supermercado están hechos para beberse ya: mejor en 1–3 años."
+        }
+      ],
+      "tip": "Con clima cálido y húmedo y sin vinoteca, guárdalo en el fondo del armario más fresco y oscuro de la casa."
+    },
+    "cabernet-sauvignon": {
+      "name": "Cabernet Sauvignon",
+      "sub": "Cabernet Sauvignon",
+      "tagline": "La reina de las tintas: grosella negra, cedro y taninos potentes.",
+      "intro": "Una de las uvas tintas más plantadas del mundo, originaria de Burdeos, cruce natural de Cabernet Franc y Sauvignon Blanc. De piel gruesa, taninos firmes y buena acidez, es estructurada y una de las mejores para envejecer.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "De joven, grosella negra y cereza negra, a menudo con notas herbáceas de pimiento y menta; tras la barrica, vainilla, cedro y tabaco."
+        },
+        {
+          "h": "Regiones clave",
+          "t": "Margen izquierda de Burdeos (Médoc, Pauillac), Valle de Napa, Maipo en Chile y Coonawarra en Australia."
+        }
+      ],
+      "pairing": "Chuletón a la parrilla, cordero, quesos curados, ternera estofada.",
+      "tip": "En Burdeos suele ensamblarse con Merlot y Cabernet Franc para redondear la boca."
+    },
+    "merlot": {
+      "name": "Merlot",
+      "sub": "Merlot",
+      "tagline": "Ciruela jugosa y chocolate, suave: la más amable para empezar.",
+      "intro": "Junto con el Cabernet Sauvignon, protagonista de Burdeos; brilla en la margen derecha, en Pomerol y Saint-Émilion. Taninos más suaves que el Cabernet y fruta plena: de joven ya es fácil de beber.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Ciruela, cereza negra y ciruela roja, con dulces notas de chocolate, vainilla e higo."
+        },
+        {
+          "h": "Regiones clave",
+          "t": "Margen derecha de Burdeos, Toscana, estado de Washington (EE. UU.) y Chile."
+        }
+      ],
+      "pairing": "Cerdo asado, hamburguesa, platos de setas, pasta con ragú.",
+      "tip": "Pétrus, uno de los vinos más caros del mundo, es sobre todo Merlot."
+    },
+    "pinot-noir": {
+      "name": "Pinot Noir",
+      "sub": "Pinot Noir",
+      "tagline": "Elegante, ligera y cambiante: la uva más difícil y más seductora.",
+      "intro": "Originaria de Borgoña, de piel fina, sensible al calor y a las enfermedades, rinde mejor en zonas frescas. Color pálido, taninos bajos y acidez alta; destaca por la delicadeza de sus aromas y su textura.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Cereza roja, frambuesa, fresa y rosa; con los años, setas y sotobosque, el carácter terroso \"borgoñón\"."
+        },
+        {
+          "h": "Regiones clave",
+          "t": "Borgoña, Oregón (EE. UU.), Central Otago (Nueva Zelanda) y Alemania (Spätburgunder)."
+        }
+      ],
+      "pairing": "Pato asado, salmón, platos de setas; también pato laqueado.",
+      "tip": "El Pinot Noir también es una de las uvas del champán."
+    },
+    "syrah": {
+      "name": "Syrah / Shiraz",
+      "sub": "Syrah / Shiraz",
+      "tagline": "Mora, pimienta negra y ahumado: una uva, dos personalidades.",
+      "intro": "En el Ródano se llama Syrah y es más fresca, con pimienta y violeta; en Australia, Shiraz, madura e intensa, con más notas de mermelada y chocolate.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Mora, arándano, pimienta negra y violeta; con los años, ahumado, cuero y carne."
+        },
+        {
+          "h": "Regiones clave",
+          "t": "Norte del Ródano (Hermitage, Côte-Rôtie), Valle de Barossa y estado de Washington."
+        }
+      ],
+      "pairing": "Parrilla, costillas BBQ, chuletón a la pimienta, brochetas de cordero.",
+      "tip": "En Côte-Rôtie se fermenta con un poco de Viognier, una uva blanca, para dar más aroma."
+    },
+    "grenache": {
+      "name": "Garnacha",
+      "sub": "Grenache / Garnacha",
+      "tagline": "Mermelada de fresa y canela bajo el sol, con calidez alcohólica.",
+      "intro": "Originaria de España, resiste calor y sequía y acumula mucho azúcar en zonas cálidas, por lo que suele tener graduación alta. Taninos suaves y fruta dulce; a menudo se ensambla con Syrah y Mourvèdre (GSM).",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Fresa, frambuesa y mermelada, con canela, regaliz y hierbas secas (la \"garrigue\" del sur de Francia)."
+        },
+        {
+          "h": "Regiones clave",
+          "t": "Sur del Ródano (Châteauneuf-du-Pape), Priorat en España y McLaren Vale en Australia."
+        }
+      ],
+      "pairing": "Carnes especiadas a la brasa, guisos, pollo a las tres copas, estofados.",
+      "tip": "Châteauneuf-du-Pape permite hasta 13 variedades, pero casi siempre predomina la Garnacha."
+    },
+    "tempranillo": {
+      "name": "Tempranillo",
+      "sub": "Tempranillo",
+      "tagline": "Orgullo de España: cereza roja, cuero y coco del roble americano.",
+      "intro": "La uva tinta más importante de España; su nombre viene de \"temprano\", porque madura pronto. En Rioja suele criarse largo tiempo en roble americano, con su estilo clásico de vainilla, coco y cuero.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Cereza roja, higo, tabaco y cuero; tras el roble americano, vainilla y coco."
+        },
+        {
+          "h": "Niveles de crianza",
+          "t": "Crianza → Reserva → Gran Reserva: cada vez más tiempo de envejecimiento, con sabores más maduros y complejos."
+        }
+      ],
+      "pairing": "Jamón, cochinillo asado, cerdo ibérico, estofado con tomate.",
+      "tip": "En Portugal se llama Tinta Roriz y es una de las uvas del oporto."
+    },
+    "sangiovese": {
+      "name": "Sangiovese",
+      "sub": "Sangiovese",
+      "tagline": "El alma de la Toscana: acidez alta, cereza roja y hierbas secas.",
+      "intro": "La uva tinta más plantada de Italia; su nombre significa \"sangre de Júpiter\". Acidez alta y taninos medio-altos, protagonista de Chianti y Brunello di Montalcino, y compañera natural de los platos con tomate.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Cereza roja, ciruela roja, hierbas secas y tabaco; con los años, cuero y tierra."
+        },
+        {
+          "h": "Regiones clave",
+          "t": "Chianti Classico, Montalcino y Montepulciano, en la Toscana italiana."
+        }
+      ],
+      "pairing": "Pasta con ragú, pizza, chuleta a la florentina, parmesano.",
+      "tip": "Si el cuello de la botella lleva un gallo negro, es Chianti Classico."
+    },
+    "nebbiolo": {
+      "name": "Nebbiolo",
+      "sub": "Nebbiolo",
+      "tagline": "\"Alquitrán y rosas\": color pálido, pero uno de los tintos más potentes.",
+      "intro": "La uva insignia del Piamonte, con la que se elaboran Barolo y Barbaresco. De color claro, como el Pinot Noir, pero con acidez y taninos altísimos; duro de joven, tras diez años o más florece con aromas asombrosos.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Rosa, cereza roja, regaliz, trufa y tabaco; la descripción clásica es \"alquitrán y rosas\"."
+        },
+        {
+          "h": "Regiones clave",
+          "t": "Barolo, Barbaresco y Langhe, en el Piamonte italiano."
+        }
+      ],
+      "pairing": "Platos con trufa blanca, estofado de ternera, risotto de setas, quesos curados.",
+      "tip": "Su nombre viene de \"nebbia\" (niebla), pues la vendimia suele hacerse entre nieblas otoñales."
+    },
+    "malbec": {
+      "name": "Malbec",
+      "sub": "Malbec",
+      "tagline": "El violeta intenso de la altura argentina: ciruela, violeta y cacao.",
+      "intro": "Originaria del suroeste de Francia (Cahors), encontró su gran escenario en Mendoza, Argentina. La altitud y el sol intenso le dan color profundo y fruta plena, con taninos relativamente redondos.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Ciruela, mora, violeta, cacao y tabaco; tras la barrica, vainilla."
+        },
+        {
+          "h": "Regiones clave",
+          "t": "Mendoza (Valle de Uco, Luján de Cuyo) en Argentina y Cahors en Francia."
+        }
+      ],
+      "pairing": "Asado argentino, hamburguesa, salchichas a la parrilla.",
+      "tip": "Cada 17 de abril se celebra el Día Mundial del Malbec."
+    },
+    "zinfandel": {
+      "name": "Zinfandel",
+      "sub": "Zinfandel / Primitivo",
+      "tagline": "La fruta desbordante de California, con pimienta y ahumado.",
+      "intro": "Variedad que triunfa en California; su ADN es idéntico al del Primitivo del sur de Italia y al del Tribidrag croata. Madura de forma desigual, así que suele combinar fruta fresca con dulzor concentrado de pasa; graduación alta.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Mermelada, mora, pasas, canela, pimienta negra y ahumado."
+        },
+        {
+          "h": "Regiones clave",
+          "t": "Sonoma, Lodi y Paso Robles en California; Apulia en Italia (Primitivo)."
+        }
+      ],
+      "pairing": "BBQ, carne glaseada con miel, pizza, barbacoa coreana.",
+      "tip": "El rosado \"White Zinfandel\" es un rosado semidulce de la misma uva."
+    },
+    "cabernet-franc": {
+      "name": "Cabernet Franc",
+      "sub": "Cabernet Franc",
+      "tagline": "Padre del Cabernet Sauvignon: frambuesa, violeta y grafito.",
+      "intro": "Más ligera y aromática que el Cabernet Sauvignon; en el Loira (Chinon) se embotella sola y en Burdeos aporta aroma a los ensamblajes. Cheval Blanc, de Saint-Émilion, la usa en gran proporción.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Frambuesa, cereza roja, pimiento verde, violeta, grafito y hierbas secas."
+        },
+        {
+          "h": "Regiones clave",
+          "t": "Valle del Loira, margen derecha de Burdeos, estado de Nueva York y Argentina."
+        }
+      ],
+      "pairing": "Pollo asado, cerdo, verduras mediterráneas, queso de cabra.",
+      "tip": "Un poco fresco (14–16 °C), sus aromas resultan más vivos."
+    },
+    "gamay": {
+      "name": "Gamay",
+      "sub": "Gamay",
+      "tagline": "La ligereza frutal del Beaujolais: el tinto ideal para el verano.",
+      "intro": "Uva emblemática del Beaujolais, al sur de Borgoña. Suele elaborarse por maceración carbónica, con aromas de plátano y chicle. Taninos muy bajos y acidez fresca: admite servirse frío.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Frambuesa, cereza roja, arándano rojo y violeta; fresco y jugoso."
+        },
+        {
+          "h": "Categorías",
+          "t": "El Beaujolais Nouveau sale cada tercer jueves de noviembre; los diez \"crus\" (como Morgon o Fleurie) tienen más estructura."
+        }
+      ],
+      "pairing": "Fiambres, pollo asado, fondue o hot pot, yakitori.",
+      "tip": "A 12–14 °C, es uno de los tintos más fáciles de beber en verano."
+    },
+    "bordeaux": {
+      "name": "Burdeos",
+      "sub": "Bordeaux, France",
+      "tagline": "Capital mundial del tinto, famosa por sus ensamblajes; margen izquierda y derecha, cada una con su estilo.",
+      "intro": "En el suroeste de Francia, junto al Atlántico, con clima oceánico. El estuario de la Gironda divide la región: en la margen izquierda, suelos de grava y Cabernet Sauvignon, de estructura potente; en la derecha, arcilla y Merlot, suave y redondo.",
+      "notes": [
+        {
+          "h": "Subregiones conocidas",
+          "t": "Margen izquierda: Médoc, Pauillac, Margaux, Pessac-Léognan; margen derecha: Saint-Émilion, Pomerol."
+        },
+        {
+          "h": "Clasificación de 1855",
+          "t": "Bajo Napoleón III se clasificaron los châteaux de la margen izquierda en cinco niveles; los cinco primeros crus siguen entre los vinos más caros del mundo."
+        }
+      ],
+      "pairing": "Cordero asado, chuletón, magret de pato.",
+      "tip": "Château en la etiqueta indica la bodega; no siempre hay un castillo de verdad."
+    },
+    "burgundy": {
+      "name": "Borgoña",
+      "sub": "Bourgogne, France",
+      "tagline": "Santuario del Pinot Noir: cada parcela, un sabor.",
+      "intro": "En el este de Francia, de clima continental. Los tintos son casi todos de Pinot Noir y se da gran importancia al \"terroir\": viñedos a ambos lados de un mismo camino pueden diferir mucho en precio y sabor.",
+      "notes": [
+        {
+          "h": "Clasificación",
+          "t": "Bourgogne regional → villages → Premier Cru → Grand Cru; hay unos 33 grands crus."
+        },
+        {
+          "h": "Pueblos conocidos",
+          "t": "Gevrey-Chambertin, Vosne-Romanée, Chambolle-Musigny, Pommard, Volnay."
+        }
+      ],
+      "pairing": "Ternera al vino tinto, pato asado, coq au vin, platos de setas.",
+      "tip": "Romanée-Conti, uno de los tintos más caros del mundo, es de Vosne-Romanée."
+    },
+    "rhone": {
+      "name": "Valle del Ródano",
+      "sub": "Vallée du Rhône, France",
+      "tagline": "Syrah en el norte, ensamblajes en el sur: cálido y especiado.",
+      "intro": "Se extiende de norte a sur a lo largo del Ródano. El norte, estrecho y escarpado, se dedica a la Syrah en solitario; el sur, de clima mediterráneo, a la Garnacha ensamblada con Syrah y Mourvèdre.",
+      "notes": [
+        {
+          "h": "Denominaciones conocidas",
+          "t": "Norte: Côte-Rôtie, Hermitage, Cornas; sur: Châteauneuf-du-Pape, Gigondas."
+        },
+        {
+          "h": "Para el día a día",
+          "t": "Côtes du Rhône es una opción básica, asequible y de calidad estable."
+        }
+      ],
+      "pairing": "Cordero estofado, ratatouille, pollo asado con especias.",
+      "tip": "En el sur sopla el fuerte \"mistral\", que mantiene los viñedos secos y sanos."
+    },
+    "rioja": {
+      "name": "Rioja",
+      "sub": "Rioja, Spain",
+      "tagline": "La región tinta más clásica de España, famosa por la crianza larga en barrica.",
+      "intro": "En el valle del Ebro, al norte de España, con Tempranillo como base y Garnacha en el ensamblaje. Las bodegas tradicionales crían mucho tiempo en roble americano y solo sacan el vino al mercado cuando está \"listo\".",
+      "notes": [
+        {
+          "h": "Niveles de crianza",
+          "t": "Crianza: mín. 2 años (1 en barrica); Reserva: mín. 3 años; Gran Reserva: mín. 5 años (2 en barrica)."
+        },
+        {
+          "h": "Estilo",
+          "t": "Clásico: cuero, vainilla, coco; moderno: más fruta fresca y roble francés."
+        }
+      ],
+      "pairing": "Jamón, cordero asado, chorizo, tapas.",
+      "tip": "Un Gran Reserva sale ya con muchos años de crianza y se puede beber nada más comprarlo."
+    },
+    "tuscany": {
+      "name": "Toscana",
+      "sub": "Toscana, Italy",
+      "tagline": "Cipreses, colinas y Sangiovese, más los rebeldes \"Super Toscanos\".",
+      "intro": "La región más famosa del centro de Italia, con el Sangiovese como núcleo. En los años 70, algunas bodegas rompieron las normas y usaron Cabernet Sauvignon, Merlot y otras uvas internacionales para crear los \"Super Toscanos\", de talla mundial.",
+      "notes": [
+        {
+          "h": "Denominaciones conocidas",
+          "t": "Chianti Classico, Brunello di Montalcino, Vino Nobile di Montepulciano, Bolgheri."
+        },
+        {
+          "h": "Super Toscanos",
+          "t": "Sassicaia, Tignanello, Ornellaia…; al principio solo podían etiquetarse como el vino de mesa más básico."
+        }
+      ],
+      "pairing": "Platos con tomate, pizza al horno de leña, chuletón, queso pecorino.",
+      "tip": "El Brunello di Montalcino exige al menos 5 años de crianza antes de salir al mercado."
+    },
+    "piedmont": {
+      "name": "Piamonte",
+      "sub": "Piemonte, Italy",
+      "tagline": "Al pie de los Alpes, patria del Barolo y la trufa blanca.",
+      "intro": "En el noroeste de Italia; su nombre significa \"al pie de los montes\". Con las nieblas de otoño, el Nebbiolo da aquí el Barolo, \"rey de los vinos\". También produce Barbera y Dolcetto, buenos para el día a día.",
+      "notes": [
+        {
+          "h": "Denominaciones conocidas",
+          "t": "Barolo, Barbaresco, Barbera d'Asti, Langhe."
+        },
+        {
+          "h": "Para el día a día",
+          "t": "La Barbera, de acidez alta, taninos bajos y mucha fruta, es una opción económica que marida muy bien."
+        }
+      ],
+      "pairing": "Trufa blanca, risotto de ternera, tajarin (pasta fresca al huevo).",
+      "tip": "La Feria de la Trufa Blanca de Alba, cada otoño, es el mejor momento para probar Barolo."
+    },
+    "napa": {
+      "name": "Valle de Napa",
+      "sub": "Napa Valley, USA",
+      "tagline": "Cabernets de primer nivel bajo el sol de California: intensos y maduros.",
+      "intro": "Al norte de San Francisco, con mucho sol y gran amplitud térmica entre día y noche. En la cata a ciegas del \"Juicio de París\" de 1976, los tintos de Napa superaron a grandes châteaux de Burdeos y entraron en la élite mundial.",
+      "notes": [
+        {
+          "h": "Estilo",
+          "t": "Frutas negras maduras, vainilla y chocolate; cuerpo pleno y taninos finos."
+        },
+        {
+          "h": "Subregiones conocidas",
+          "t": "Oakville, Rutherford, Stags Leap District, Howell Mountain."
+        }
+      ],
+      "pairing": "Entrecot, costillas a la parrilla, hamburguesa.",
+      "tip": "La vecina Sonoma es famosa por su Pinot Noir y su Zinfandel."
+    },
+    "barossa": {
+      "name": "Valle de Barossa",
+      "sub": "Barossa Valley, Australia",
+      "tagline": "Capital de la Shiraz, con viñas centenarias.",
+      "intro": "Al norte de Adelaida, en el sur de Australia, colonizado por inmigrantes alemanes en el siglo XIX. Al no haber sufrido la filoxera, conserva muchas cepas de más de 100 años que dan Shiraz intensas y densas.",
+      "notes": [
+        {
+          "h": "Estilo",
+          "t": "Mora, ciruela, chocolate y regaliz; cuerpo potente y graduación alta."
+        },
+        {
+          "h": "Zonas vecinas",
+          "t": "Eden Valley (más fresca), McLaren Vale (Garnacha y Shiraz)."
+        }
+      ],
+      "pairing": "BBQ australiano, carrilleras estofadas, chuletón a la pimienta negra.",
+      "tip": "Old Vine en la etiqueta indica viñas viejas: menos rendimiento y sabor más concentrado."
+    },
+    "mendoza": {
+      "name": "Mendoza",
+      "sub": "Mendoza, Argentina",
+      "tagline": "Viñedos de altura al pie de los Andes, hogar del Malbec.",
+      "intro": "La región más importante de Argentina, con viñedos a 800–1.500 m. El clima seco, el sol intenso y la gran amplitud térmica dan a su Malbec color profundo y fruta densa, sin perder una acidez fresca.",
+      "notes": [
+        {
+          "h": "Subregiones conocidas",
+          "t": "Luján de Cuyo y Valle de Uco (más altitud y estilo más elegante)."
+        },
+        {
+          "h": "Riego",
+          "t": "Llueve muy poco; se riega con el deshielo de los Andes."
+        }
+      ],
+      "pairing": "Asado, chimichurri.",
+      "tip": "Los vinos de altura suelen tener color más oscuro y aromas más concentrados."
+    },
+    "chile": {
+      "name": "Valle Central de Chile",
+      "sub": "Central Valley, Chile",
+      "tagline": "Cabernet y Carménère con muy buena relación calidad-precio.",
+      "intro": "Chile, entre los Andes y el Pacífico, quedó aislado y se libró de la filoxera. Maipo destaca por su Cabernet Sauvignon; también es la segunda patria de la Carménère, casi desaparecida en Francia.",
+      "notes": [
+        {
+          "h": "Subregiones conocidas",
+          "t": "Maipo, Colchagua, Rapel, Aconcagua."
+        },
+        {
+          "h": "Carménère",
+          "t": "Se confundió con Merlot durante mucho tiempo y no se identificó hasta 1994; da notas de pimiento rojo, mora y café."
+        }
+      ],
+      "pairing": "Carne a la parrilla, platos picantes, burritos.",
+      "tip": "En los supermercados, los tintos chilenos suelen ser los de mejor relación calidad-precio de su gama."
+    },
+    "how-whisky-is-made": {
+      "name": "Cómo se hace el whisky",
+      "sub": "From Barley to Bottle",
+      "tagline": "De la cebada a la botella: malteado, maceración, fermentación, destilación y maduración.",
+      "intro": "El whisky es una \"cerveza\" de cereales que se destila y madura en barrica de roble. Cada paso influye en el sabor final, pero la maduración aporta la mayor parte de aromas y color.",
+      "steps": [
+        {
+          "h": "Malteado (Malting)",
+          "t": "La cebada se remoja y germina, generando las enzimas que convierten el almidón en azúcar, y luego se seca. Si se seca con turba, adquiere sabor ahumado."
+        },
+        {
+          "h": "Maceración (Mashing)",
+          "t": "La malta molida se mezcla con agua caliente para extraer los azúcares y obtener un mosto dulce."
+        },
+        {
+          "h": "Fermentación (Fermentation)",
+          "t": "Se añade levadura y, en 2–4 días, queda un caldo de cerca del 8 % con abundantes aromas frutales."
+        },
+        {
+          "h": "Destilación (Distillation)",
+          "t": "El malta suele destilarse dos veces en alambiques de cobre (en Irlanda, a menudo tres); la forma del alambique influye en el cuerpo."
+        },
+        {
+          "h": "Maduración (Maturation)",
+          "t": "Mínimo 3 años en roble. Cada año se evapora cerca del 2 %: es la \"parte de los ángeles\"."
+        }
+      ],
+      "tip": "Una vez embotellado, el whisky ya no madura: da igual cuánto tiempo lo guardes."
+    },
+    "how-to-nose": {
+      "name": "Cómo catar el whisky",
+      "sub": "How to Nose & Taste",
+      "tagline": "Copa, distancia y una gota de agua: así se abren los aromas de un destilado fuerte.",
+      "intro": "El whisky tiene mucho alcohol y se huele distinto que el vino. Con la nariz demasiado cerca, el alcohol pica y no se percibe nada.",
+      "steps": [
+        {
+          "h": "La copa adecuada",
+          "t": "Una copa de cata en forma de tulipán (como la Glencairn) concentra los aromas y es mejor que un vaso clásico."
+        },
+        {
+          "h": "Oler con la boca entreabierta",
+          "t": "Con la copa a la altura de la barbilla y la boca ligeramente abierta, el alcohol resulta mucho menos agresivo."
+        },
+        {
+          "h": "Sorbos pequeños",
+          "t": "El primer sorbo es para acostumbrar la lengua al alcohol; la cata de verdad empieza con el segundo."
+        },
+        {
+          "h": "Una gota de agua",
+          "t": "Unas gotas con un cuentagotas liberan aromas tapados por el alcohol, sobre todo en whiskies a temperatura de barrica."
+        },
+        {
+          "h": "Atención al final",
+          "t": "Tras tragar, nota cuánto duran y cómo cambian la madera, las especias y el ahumado en la garganta."
+        }
+      ],
+      "tip": "Come algo antes y, entre catas, bebe agua y toma galletas saladas sin sal para limpiar el paladar."
+    },
+    "label-terms": {
+      "name": "Cómo leer la etiqueta del whisky",
+      "sub": "Label Terms",
+      "tagline": "Single Malt, Cask Strength, NAS… todo claro de una vez.",
+      "intro": "Los términos de la etiqueta del whisky están regulados por ley. Si los entiendes, sabrás qué hay en la botella y por qué cambia el precio.",
+      "steps": [
+        {
+          "h": "Single Malt (malta única)",
+          "t": "De una sola destilería, 100 % malta y destilado en alambique. Ojo: no significa \"un solo barril\"."
+        },
+        {
+          "h": "Edad (Age Statement)",
+          "t": "Indica los años del destilado más joven de la botella. NAS (No Age Statement) significa que no se indica edad."
+        },
+        {
+          "h": "Cask Strength (a temperatura de barrica)",
+          "t": "Sin diluir al salir de la barrica, suele rondar el 50–65 % vol. y es el de sabor más intenso."
+        },
+        {
+          "h": "Single Cask (barrica única)",
+          "t": "Toda la botella procede de la misma barrica; cada una sabe distinto y hay pocas unidades."
+        },
+        {
+          "h": "Non Chill-Filtered / Natural Colour",
+          "t": "Sin filtrado en frío ni colorante de caramelo: conserva más untuosidad y sabor original."
+        }
+      ],
+      "tip": "El Blended Malt es una mezcla de maltas de varias destilerías, sin whisky de grano."
+    },
+    "peat": {
+      "name": "Turba y ahumado",
+      "sub": "Peat & Smoke",
+      "tagline": "Hoguera, brisa marina, desinfectante: o lo amas o lo temes.",
+      "intro": "La turba es un combustible formado durante miles de años por la descomposición de plantas en pantanos. Al secar la cebada germinada con turba, los fenoles del humo se adhieren a la malta y dan al whisky su sabor ahumado.",
+      "steps": [
+        {
+          "h": "PPM (fenoles)",
+          "t": "Concentración de fenoles en la malta. Por debajo de 10, ahumado leve; 30–50, el típico de Islay; algunas ediciones experimentales superan 100."
+        },
+        {
+          "h": "Diferencias de terruño",
+          "t": "La turba de Islay contiene algas y sal marina, con notas medicinales y de yodo; la de tierra firme, sobre todo brezo, da un humo más dulce, de hoguera."
+        },
+        {
+          "h": "Para empezar",
+          "t": "Empieza por la turba ligera, como Highlands o Islas, y avanza poco a poco hacia Islay."
+        }
+      ],
+      "tip": "Los fenoles bajan con la maduración, así que un whisky joven turbado suele ser más ahumado que uno viejo."
+    },
+    "ways-to-drink": {
+      "name": "Cómo beber el whisky",
+      "sub": "Neat, Water, Rocks & Highball",
+      "tagline": "No hay forma incorrecta, solo la que va con el momento.",
+      "intro": "Solo muestra mejor cómo es el whisky, pero con agua, con hielo o en highball también enseña otras caras.",
+      "steps": [
+        {
+          "h": "Solo (Neat)",
+          "t": "A temperatura ambiente y sin nada, en copa de cata y despacio: así se aprecian mejor los detalles."
+        },
+        {
+          "h": "Con agua (With water)",
+          "t": "De unas gotas a una cucharadita: suaviza el alcohol y abre los aromas."
+        },
+        {
+          "h": "Con hielo (On the rocks)",
+          "t": "Con un hielo grande o una esfera, que se derrite lento y diluye poco. El frío cierra los aromas y suaviza la boca."
+        },
+        {
+          "h": "Highball",
+          "t": "1 parte de whisky por 3–4 de agua con gas, mucho hielo y una remoción suave. Fresco y apto para acompañar comidas."
+        }
+      ],
+      "tip": "El highball va muy bien con fritos, parrilla y salteados taiwaneses."
+    },
+    "single-malt-scotch": {
+      "name": "Whisky de malta escocés",
+      "sub": "Single Malt Scotch",
+      "tagline": "Una destilería, pura malta, alambique: el mejor reflejo del carácter de cada destilería.",
+      "intro": "Elaborado en una sola destilería escocesa con 100 % cebada malteada, destilado en alambique y madurado al menos 3 años en barrica de roble. Escocia tiene más de 140 destilerías, con estilos desde floral y fresco hasta turba intensa.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Malta, miel, manzana verde, brezo, roble y vainilla; varía mucho según la región y la barrica."
+        },
+        {
+          "h": "Edades habituales",
+          "t": "Las más comunes son 12, 15 y 18 años; también hay muchos NAS (sin indicar edad)."
+        }
+      ],
+      "pairing": "Chocolate negro, salmón ahumado, frutos secos, quesos curados.",
+      "tip": "Para conocer el single malt, empieza por un 12 años de Speyside o de las Highlands."
+    },
+    "blended-scotch": {
+      "name": "Whisky escocés de mezcla",
+      "sub": "Blended Scotch",
+      "tagline": "El arte de mezclar malta y grano: el 90 % de las ventas mundiales.",
+      "intro": "Mezcla maltas de varias destilerías con whisky de grano de destilación continua; el maestro mezclador logra un sabor estable y constante. De boca suave y precio asequible, también es buena base para cócteles.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Miel, vainilla, malta, pera y galleta; algunos con un leve ahumado."
+        },
+        {
+          "h": "Categorías",
+          "t": "Desde el de diario hasta mezclas de 18, 21 años o más, con calidades muy distintas."
+        }
+      ],
+      "pairing": "Highball con pollo frito o carne a la brasa; solo, con frutos secos.",
+      "tip": "Mezcla no significa peor: muchas mezclas de gran edad son exquisitas."
+    },
+    "bourbon": {
+      "name": "Bourbon",
+      "sub": "Bourbon",
+      "tagline": "Maíz y roble nuevo tostado: vainilla, caramelo y canela.",
+      "intro": "El destilado emblemático de EE. UU. Por ley: al menos 51 % de maíz, maduración en roble nuevo con el interior carbonizado y producción en EE. UU. Casi todo es de Kentucky, donde el calor acelera la maduración.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Vainilla, caramelo, toffee, canela y melocotón; boca dulce y redonda."
+        },
+        {
+          "h": "Menciones habituales",
+          "t": "Straight Bourbon: mín. 2 años de maduración; Bottled-in-Bond: más de 4 años y 50 % vol."
+        }
+      ],
+      "pairing": "BBQ, costillas ahumadas, tarta de pacanas, helado de vainilla.",
+      "tip": "Las barricas de bourbon, de un solo uso, no se vuelven a llenar de bourbon y se convierten en las más usadas para el whisky escocés y el japonés."
+    },
+    "rye": {
+      "name": "Whisky de centeno (Rye)",
+      "sub": "Rye Whiskey",
+      "tagline": "Más especiado y seco que el bourbon, con carácter de pimienta negra.",
+      "intro": "El rye estadounidense debe llevar al menos 51 % de centeno, que aporta especias de pimienta, clavo y jengibre; es más seco que el bourbon y la base tradicional de cócteles clásicos como el Manhattan y el Sazerac.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Pimienta negra, clavo, jengibre, pan, piel de cítricos y roble."
+        },
+        {
+          "h": "Origen",
+          "t": "Pensilvania y Maryland son zonas históricas; en los últimos años también producen mucho Kentucky e Indiana."
+        }
+      ],
+      "pairing": "Carnes ahumadas, encurtidos, platos picantes.",
+      "tip": "Prueba un Old Fashioned: whisky de centeno, azúcar, amargo de angostura y piel de naranja."
+    },
+    "irish": {
+      "name": "Whiskey irlandés",
+      "sub": "Irish Whiskey",
+      "tagline": "Suave por la triple destilación, con manzana y miel.",
+      "intro": "Irlanda pudo ser la cuna del whisky. La mayoría se destila tres veces, con boca ligera, suave y rara vez turbada. El peculiar \"Single Pot Still\" mezcla cebada malteada y sin maltear, con untuosidad y especias.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Manzana verde, pera, miel, vainilla, galleta y hierba fresca."
+        },
+        {
+          "h": "Tipos",
+          "t": "Single Malt, Single Pot Still, Single Grain y Blended."
+        }
+      ],
+      "pairing": "Estofado irlandés, scones, tarta de queso; también protagonista del Irish Coffee.",
+      "tip": "Irlanda escribe Whiskey (con e) y Escocia, Whisky."
+    },
+    "japanese": {
+      "name": "Whisky japonés",
+      "sub": "Japanese Whisky",
+      "tagline": "Fino y equilibrado, de mezcla cuidada, con el sándalo del roble mizunara.",
+      "intro": "Nació en los años 20 inspirado en Escocia y hoy gana premios internacionales. Las destilerías japonesas suelen producir en casa destilados de distintos estilos para mezclar sabores equilibrados y delicados. Desde 2024, la norma del sector exige que el \"whisky japonés\" se elabore, destile y madure en Japón.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Sándalo, miel, cítricos, melocotón y flor blanca; estructura delicada."
+        },
+        {
+          "h": "Cultura del consumo",
+          "t": "El highball y el mizuwari (con agua y hielo) son muy populares en Japón y suelen acompañar la comida."
+        }
+      ],
+      "pairing": "Sushi, tempura, yakitori, wagashi.",
+      "tip": "Revisa la etiqueta: algunos \"whiskies japoneses\" económicos usan destilado importado."
+    },
+    "taiwanese": {
+      "name": "Whisky taiwanés",
+      "sub": "Taiwanese Whisky",
+      "tagline": "Maduración rápida subtropical: fruta tropical y barrica intensa.",
+      "intro": "El clima cálido y húmedo de Taiwán acelera mucho la interacción entre el destilado y la madera, con una parte de los ángeles de más del 10 % anual, y en pocos años logra sabores intensos. Gana muchos premios internacionales y las destilerías usan barricas variadas, como las de vino y jerez.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Fruta tropical (mango, piña), melocotón, vainilla, toffee, fruta seca y canela."
+        },
+        {
+          "h": "Estilos habituales",
+          "t": "Barrica de vino (STR), barrica de jerez, barrica única de bourbon y graduación de barrica."
+        }
+      ],
+      "pairing": "Postres de mango, huevas de mújol, parrilla, pastel de azúcar moreno.",
+      "tip": "Como madura rápido, suele no llevar edad; la calidad depende de la barrica y del sabor real."
+    },
+    "canadian": {
+      "name": "Whisky canadiense",
+      "sub": "Canadian Whisky",
+      "tagline": "Mezcla ligera y suave, a menudo llamada Rye.",
+      "intro": "La mayoría es de mezcla: base de maíz con whiskies de sabor como el de centeno; por ley, mínimo 3 años de maduración. Boca ligera y dulce, buena para cócteles y para el día a día.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Caramelo, vainilla, toffee, pimienta negra y pan."
+        },
+        {
+          "h": "Nombre",
+          "t": "Por costumbre histórica se le llama \"Rye\", aunque no siempre predomine el centeno."
+        }
+      ],
+      "pairing": "Tortitas con sirope de arce, beicon ahumado, BBQ.",
+      "tip": "Con hielo o con ginger ale es como suelen tomarlo los canadienses."
+    },
+    "speyside": {
+      "name": "Speyside",
+      "sub": "Speyside",
+      "tagline": "La zona de Escocia con más destilerías: fruta, miel y jerez.",
+      "intro": "A lo largo del valle del río Spey, concentra casi la mitad de las destilerías escocesas. Aguas puras y estilo de fruta y flores elegantes; también famosa por whiskies intensos madurados en barrica de jerez.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Manzana verde, pera, miel y flor blanca; en barrica de jerez, pasas, fruta seca y frutos secos."
+        },
+        {
+          "h": "Destilerías conocidas",
+          "t": "Glenfiddich, The Macallan, The Glenlivet, Aberlour, Glenfarclas."
+        }
+      ],
+      "pairing": "Tarta de frutas, galletas de almendra, chocolate.",
+      "tip": "Speyside es ideal para iniciarse en el single malt."
+    },
+    "highlands": {
+      "name": "Highlands",
+      "sub": "Highlands",
+      "tagline": "La mayor y más variada: de lo floral a un leve ahumado.",
+      "intro": "La región más extensa de Escocia, con montañas del norte y costa. Las Highlands del norte aportan miel y cera; las del este, malta y fruta; las del oeste, brisa marina y turba ligera.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Brezo, miel, cítricos, malta y roble, con un leve ahumado y jengibre ocasional."
+        },
+        {
+          "h": "Destilerías conocidas",
+          "t": "Glenmorangie, Dalmore, Clynelish, Oban, Aberfeldy."
+        }
+      ],
+      "pairing": "Salmón asado, miel con frutos secos, crema catalana.",
+      "tip": "Por su extensión, es la región más difícil de resumir en un solo estilo."
+    },
+    "islay": {
+      "name": "Islay",
+      "sub": "Islay",
+      "tagline": "Cuna de los monstruos de turba: humo, yodo y sal marina.",
+      "intro": "Una pequeña isla al suroeste de Escocia, cubierta de turba y brisa marina. La mayoría de las destilerías hacen whiskies muy turbados, con ahumado intenso, notas medicinales y marinas: la región más reconocible.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Humo de turba, yodo, sal marina, algas y ceniza, con un fondo dulce de vainilla."
+        },
+        {
+          "h": "Destilerías conocidas",
+          "t": "Laphroaig, Ardbeg, Lagavulin, Bowmore, Bruichladdich, Bunnahabhain."
+        }
+      ],
+      "pairing": "Ostras, marisco ahumado, queso azul, chocolate negro.",
+      "tip": "No todas las destilerías de Islay son tan ahumadas: Bunnahabhain y Bruichladdich tienen versiones sin turba."
+    },
+    "lowlands": {
+      "name": "Lowlands",
+      "sub": "Lowlands",
+      "tagline": "Hierba fresca y flores suaves y ligeras: para empezar y antes de comer.",
+      "intro": "En el sur de Escocia, tradicionalmente con triple destilación y un estilo ligero y delicado. Su número de destilerías bajó mucho; en los últimos años han abierto varias nuevas y los estilos se diversifican.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Hierba, cítricos, flor blanca, malta y galleta; boca ligera."
+        },
+        {
+          "h": "Destilerías conocidas",
+          "t": "Auchentoshan, Glenkinchie, Bladnoch."
+        }
+      ],
+      "pairing": "Ensalada, pescado al vapor, carnes blancas.",
+      "tip": "En días de calor, en highball es muy refrescante."
+    },
+    "campbeltown": {
+      "name": "Campbeltown",
+      "sub": "Campbeltown",
+      "tagline": "Fue capital del whisky; hoy, pocas destilerías con sabor salino y dulce.",
+      "intro": "En el siglo XIX tuvo más de 30 destilerías y se llamó la \"capital mundial del whisky\"; hoy quedan muy pocas. Su estilo único combina sal marina, untuosidad, toffee y turba ligera.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Sal marina, toffee, turba ligera, pera y una untuosidad casi de aceite."
+        },
+        {
+          "h": "Destilerías conocidas",
+          "t": "Springbank, Glen Scotia, Glengyle (Kilkerran)."
+        }
+      ],
+      "pairing": "Marisco a la parrilla, postres de caramelo salado.",
+      "tip": "Springbank es de las pocas que hacen todo el proceso, del malteado en suelo al embotellado."
+    },
+    "islands": {
+      "name": "Islas",
+      "sub": "Islands",
+      "tagline": "Brisa marina, brezo y ahumado suave.",
+      "intro": "Las islas escocesas salvo Islay, como Skye, Orcadas y Mull. Oficialmente son parte de las Highlands, pero su estilo suele combinar notas marinas y un ahumado suave, por lo que a menudo se consideran una región aparte.",
+      "notes": [
+        {
+          "h": "Perfil",
+          "t": "Sal marina, brezo, miel, turba ligera y pimienta negra."
+        },
+        {
+          "h": "Destilerías conocidas",
+          "t": "Talisker (Skye), Highland Park (Orcadas), Tobermory (Mull)."
+        }
+      ],
+      "pairing": "Ostras, pescado asado, queso ahumado.",
+      "tip": "Para iniciarse en la turba suave, Islas es un buen trampolín."
+    },
+    "ex-bourbon": {
+      "name": "Barrica de bourbon",
+      "sub": "Ex-Bourbon Barrel",
+      "tagline": "La más común: vainilla, miel y coco.",
+      "intro": "La ley de EE. UU. obliga al bourbon a usar barricas nuevas; las ya usadas se exportan en masa a Escocia, Irlanda, Japón y Taiwán. Cerca del 90 % del whisky escocés madura en barrica de bourbon de roble blanco americano.",
+      "notes": [
+        {
+          "h": "Sabores que aporta",
+          "t": "Vainilla, miel, caramelo, coco, manzana verde y melocotón; color oro pálido."
+        },
+        {
+          "h": "Capacidad",
+          "t": "El barril estándar (Barrel) tiene unos 200 litros; el Hogshead, más grande, unos 250 litros."
+        }
+      ],
+      "pairing": "",
+      "tip": "La primera vez que se llena se llama First Fill y da el sabor más intenso; los Refill posteriores son más suaves."
+    },
+    "sherry-cask": {
+      "name": "Barrica de jerez",
+      "sub": "Sherry Cask",
+      "tagline": "Fruta seca, frutos secos y dulzor intenso de color cobre rojizo.",
+      "intro": "Barrica de roble europeo que contuvo jerez español. El Oloroso aporta fruta seca, nuez y especias; el PX (Pedro Ximénez), más dulce, pasas, higo y melaza. Es cara y clave en los whiskies de gama alta.",
+      "notes": [
+        {
+          "h": "Sabores que aporta",
+          "t": "Jerez, pasas, higo, nuez, chocolate y canela; color cobre rojizo."
+        },
+        {
+          "h": "Uso habitual",
+          "t": "Maduración completa en jerez, o en bourbon y después un \"finish\" en jerez."
+        }
+      ],
+      "pairing": "",
+      "tip": "Hoy, la mayoría de las barricas de jerez se \"sazonan\" con jerez expresamente para la industria del whisky."
+    },
+    "port-cask": {
+      "name": "Barrica de oporto",
+      "sub": "Port Cask",
+      "tagline": "Frutas rojas y dulzor del vino generoso portugués.",
+      "intro": "Barrica que contuvo oporto portugués, usada sobre todo en el finish. Aporta fruta roja y negra dulce y notas de chocolate, y a veces un ligero reflejo rosado.",
+      "notes": [
+        {
+          "h": "Sabores que aporta",
+          "t": "Pasas, ciruela, mermelada, chocolate y canela."
+        }
+      ],
+      "pairing": "",
+      "tip": "La barrica de Ruby Port da fruta más viva; la de Tawny Port, más frutos secos y caramelo."
+    },
+    "wine-cask": {
+      "name": "Barrica de vino",
+      "sub": "Wine Cask",
+      "tagline": "Frutos rojos, cacao y clavo de la barrica de tinto.",
+      "intro": "Barrica de roble que contuvo vino tinto o blanco, de Burdeos, Borgoña u otras regiones. La famosa STR de las destilerías taiwanesas es una barrica de vino que se rasca (Shave), se tuesta (Toast) y se vuelve a quemar (Re-char) para reutilizarla.",
+      "notes": [
+        {
+          "h": "Sabores que aporta",
+          "t": "Cereza roja, mora, chocolate, clavo y roble; cuerpo más denso."
+        }
+      ],
+      "pairing": "",
+      "tip": "La STR une la fruta del vino con la vainilla del roble tostado: uno de los sellos del whisky taiwanés."
+    },
+    "mizunara": {
+      "name": "Roble mizunara",
+      "sub": "Mizunara Oak",
+      "tagline": "Sándalo e incienso oriental del roble japonés.",
+      "intro": "Roble nativo de Japón, usado desde la Segunda Guerra Mundial por la escasez de barricas importadas. Su madera porosa pierde líquido con facilidad y es cara, pero tras una larga maduración da un singular aroma a sándalo y agar.",
+      "notes": [
+        {
+          "h": "Sabores que aporta",
+          "t": "Sándalo, coco, miel, cítricos y clavo, con un aire de incienso de templo oriental."
+        }
+      ],
+      "pairing": "",
+      "tip": "Sus rasgos suelen notarse solo tras 15–20 años o más de maduración."
+    },
+    "new-charred-oak": {
+      "name": "Roble nuevo tostado",
+      "sub": "New Charred Oak",
+      "tagline": "Imprescindible para el bourbon: vainilla y caramelo intensos.",
+      "intro": "Barrica nueva de roble blanco americano, con el interior quemado a fuego hasta formar una capa de carbón (Char), del nivel n.º 1 al n.º 4 (piel de cocodrilo). El carbón filtra impurezas y la madera caramelizada libera mucha vainilla y dulzor.",
+      "notes": [
+        {
+          "h": "Sabores que aporta",
+          "t": "Vainilla, caramelo, pan tostado, ahumado, coco y canela; el color se oscurece rápido."
+        }
+      ],
+      "pairing": "",
+      "tip": "En el nivel n.º 4, el interior se agrieta como piel de cocodrilo; de ahí el nombre Alligator Char."
+    }
+  }
+}
