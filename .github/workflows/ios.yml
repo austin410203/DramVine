@@ -67,20 +67,21 @@ jobs:
             sleep "$secs"; xcrun simctl io "$UDID" screenshot ci-out/$name.png
             xcrun simctl terminate "$UDID" "$BUNDLE" || true; sleep 2
           }
-          shot 01_gate 12 --lang zh
-          shot 02_explore 10 --ageok --lang zh --drink wine
-          shot 03_explore_white 8 --ageok --lang zh --drink white
-          shot 04_entry 9 --ageok --lang zh --entry how-to-taste
-          shot 05_entry_whisky 9 --ageok --lang zh --entry islay
-          shot 06_record 9 --ageok --lang zh --record wine
-          shot 07_journal 10 --ageok --demo --lang zh --tab journal
-          shot 08_note 10 --ageok --lang zh --note
-          shot 09_ask 8 --ageok --lang zh --tab ask
-          shot 10_me 8 --ageok --lang zh --tab me
-          shot 11_explore_en 8 --ageok --lang en --drink whisky
-          shot 12_record_ja 8 --ageok --lang ja --record white
-          shot 13_journal_ko 8 --ageok --lang ko --tab journal
-          shot 14_entry_es 8 --ageok --lang es --entry chardonnay
+          shot 00_warm 40 --ageok --lang zh
+          shot 01_gate 22 --lang zh --resetage
+          shot 02_explore 22 --ageok --lang zh --drink wine
+          shot 03_explore_white 22 --ageok --lang zh --drink white
+          shot 04_entry 22 --ageok --lang zh --entry how-to-taste
+          shot 05_entry_whisky 22 --ageok --lang zh --entry islay
+          shot 06_record 22 --ageok --lang zh --record wine
+          shot 07_journal 22 --ageok --demo --lang zh --tab journal
+          shot 08_note 22 --ageok --lang zh --note
+          shot 09_ask 22 --ageok --lang zh --tab ask
+          shot 10_me 22 --ageok --lang zh --tab me
+          shot 11_explore_en 22 --ageok --lang en --drink whisky
+          shot 12_record_ja 22 --ageok --lang ja --record white
+          shot 13_journal_ko 22 --ageok --lang ko --tab journal
+          shot 14_entry_es 22 --ageok --lang es --entry chardonnay
           cat ci-out/console_*.log | tr -d '\r' | grep -iE "DRAMVINE|fatal|error" | head -60 || true
       - uses: actions/upload-artifact@v4
         if: always()

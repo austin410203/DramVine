@@ -13,6 +13,7 @@ struct DramVineApp: App {
         func arg(_ k: String) -> String? { a.firstIndex(of: k).flatMap { $0 + 1 < a.count ? a[$0 + 1] : nil } }
         if let l = arg("--lang") { Lib.shared.setLang(l) }
         if a.contains("--ageok") { UserDefaults.standard.set(true, forKey: "ageOK") }
+        if a.contains("--resetage") { UserDefaults.standard.set(false, forKey: "ageOK") }
         if a.contains("--demo") { NoteStore.shared.seedDemo() }
     }
 
