@@ -1,3 +1,5 @@
+**2026-11-08 狀態：三項法律聲明已由 Claude 代填（老闆同意）：App 隱私 5 類已發佈、年齡分級 18+（巴西 A16、韓國 19+）、內容版權「否」。出口合規已在 build 15（ITSAppUsesNonExemptEncryption=false）。剩下只有送審，時機由老闆決定。**
+
 # 品飲手帳上架：老闆要在 App Store Connect 自己按的項目
 
 App Store Connect → App → 品飲手帳 Dram & Vine（6831868104）。以下是法律聲明，建議答案寫在這裡。
