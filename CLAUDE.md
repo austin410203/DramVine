@@ -39,7 +39,7 @@
 - 長頁面底部要留 `TABBAR_CLEARANCE`（Model.swift），否則最後的按鈕會被浮動分頁列蓋住；分頁列底板與框線要畫在 `.background` 裡，不能用 `.overlay`（會切過凸出的記錄鈕）。
 
 ## 上架與訂閱（2026-11-07）
-- 方案：免費每月 scan 15 / ask 30 / write 15（worker CAPS，UTC 月初歸零）；**Pro 月訂閱 NT$120**（`com.austin410203.dramvine.pro.monthly`，群組 Dram & Vine Pro，ASC subscription 6831968506，美國自動換算 US$3.99），每個計費週期 AI 成本上限 **US$0.92（≈NT$30）**，依實際 token 計（`PRO.usd`），每天最多 300 次防濫用。Haiku 5.5 價格 US$0.10/0.50 每百萬 token：scan ≈ US$0.00065、ask ≈ 0.0011、write ≈ 0.00035。
+- 方案：免費每月 scan 15 / ask 30 / write 15（worker CAPS，UTC 月初歸零）；**Pro 月訂閱 NT$120**（`com.austin410203.dramvine.pro.monthly`，群組 Dram & Vine Pro，ASC subscription 6831968506，美國自動換算 US$3.99）；**Pro 年訂閱 NT$990**（`com.austin410203.dramvine.pro.yearly`，同群組，ASC 6843329881，美國 US$29.99，2026-12-05 加；年訂閱的計費鍵再加 `:m<購買後第幾月>`，所以額度一樣每月 NT$30，見 worker `proKey`；訂閱頁年／月二選一，預設年）。每個計費週期 AI 成本上限 **US$0.92（≈NT$30）**，依實際 token 計（`PRO.usd`），每天最多 300 次防濫用。Haiku 5.5 價格 US$0.10/0.50 每百萬 token：scan ≈ US$0.00065、ask ≈ 0.0011、write ≈ 0.00035。
 - Pro 驗證：iOS `ProStore.swift`（StoreKit 2）把目前有效的 `jwsRepresentation` 存在 UserDefaults `subJWS`，每次 API 放在 `x-sub` 標頭；`worker/appstore.js`（從寄往遠方複製）驗 Apple Root G3 憑證鏈，計費鍵 = originalTransactionId:purchaseDate（每期重置）。偽造的 x-sub 會被當成免費使用者。
 - 免費次數用完 → `quota_cap_user` → API.errorText 發 `.dvPaywall` 通知開訂閱頁（RecordView 自己的 sheet 也接）。訂閱頁要有價格／期間、恢復購買、自動續訂說明、EULA 與隱私權政策連結。
 - 上架文案 `tools/make_store_meta.py` → `store/metadata.json`（五語＋es-MX，檢查字數上限）；`scripts/asc_release.py prepare`（本機跑：`ASC_KEY_PATH=keys/AuthKey_F9L9F86S76.p8`）填文案、類別 Food & Drink / Reference、免費、地區、build、審核聯絡人（沿用散霧筆記）與 `store/review-notes.md`；`REPLACE_SHOTS=1` 重傳截圖。訂閱：`scripts/asc_iap_setup.py`（可重跑，含審核截圖 store/iap_review.png）。
