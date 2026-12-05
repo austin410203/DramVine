@@ -92,8 +92,8 @@ struct PaywallView: View {
 
     /// 年訂閱換算每月（用商品自己的幣別格式）
     private var perMonth: String? {
-        guard let y = pro.products[ProStore.yearlyId] else { return demoPrice != nil ? "NT$83" : nil }
-        return (y.price / 12).formatted(y.priceFormatStyle.precision(.fractionLength(0)))
+        guard let y = pro.products[ProStore.yearlyId] else { return demoPrice != nil ? "NT$82.5" : nil }
+        return (y.price / 12).formatted(y.priceFormatStyle)   // 不四捨五入到整數（$2.50 不能寫成 $2）
     }
 
     private func plan(_ id: String, title: String, price: String, note: String?, badge: String?) -> some View {
@@ -147,7 +147,7 @@ struct PaywallView: View {
                         plan(ProStore.yearlyId, title: lib.ui("pro_yearly"),
                              price: lib.ui("pro_price_year", ["price": pro.products[ProStore.yearlyId]?.displayPrice ?? "NT$990"]),
                              note: perMonth.map { lib.ui("pro_per_month", ["price": $0]) },
-                             badge: (demoPrice != nil ? 31 : pro.yearlySave).map { lib.ui("pro_save", ["pct": "\($0)"]) })
+                             badge: (pro.yearlySave ?? (demoPrice != nil ? 31 : nil)).map { lib.ui("pro_save", ["pct": "\($0)"]) })
                         plan(ProStore.monthlyId, title: lib.ui("pro_monthly"),
                              price: lib.ui("pro_price", ["price": pro.products[ProStore.monthlyId]?.displayPrice ?? demoPrice ?? ""]), note: nil, badge: nil)
                     }
