@@ -44,5 +44,5 @@
 - 免費次數用完 → `quota_cap_user` → API.errorText 發 `.dvPaywall` 通知開訂閱頁（RecordView 自己的 sheet 也接）。訂閱頁要有價格／期間、恢復購買、自動續訂說明、EULA 與隱私權政策連結。
 - 上架文案 `tools/make_store_meta.py` → `store/metadata.json`（五語＋es-MX，檢查字數上限）；`scripts/asc_release.py prepare`（本機跑：`ASC_KEY_PATH=keys/AuthKey_F9L9F86S76.p8`）填文案、類別 Food & Drink / Reference、免費、地區、build、審核聯絡人（沿用散霧筆記）與 `store/review-notes.md`；`REPLACE_SHOTS=1` 重傳截圖。訂閱：`scripts/asc_iap_setup.py`（可重跑，含審核截圖 store/iap_review.png）。
 - 商店截圖：CI `ios.yml` mode=store-shots（iPhone Pro Max 6.9 吋，五語各 8 張，含 --demochat 示範對話、--recordnote/--note --pick 2、--paywall），artifact 解到 `_art/store_raw/`，`python tools/store_shots.py` 加標題 → `store/screenshots/<lang>/`。
-- 法律聲明（年齡分級 18+、App 隱私 5 類、內容版權）由老闆在網頁按，建議答案在 `store/OWNER_TODO.md`。**一次只送審一款，品飲手帳停在 Ready to Submit。**
+- 法律聲明（年齡分級 18+、App 隱私 5 類、內容版權）由老闆在網頁按，建議答案在 `store/OWNER_TODO.md`。**一次只送審一款。2026-12-05 已送審（1.0 build 19＋月／年訂閱＋群組）。** 訂閱價格要涵蓋全部 175 個地區（含不上架的中國），否則網頁「加入審查」會報 You must add a subscription price；新群組要群組＋每個訂閱都加入草稿。
 - 隱私權政策／支援頁：`public/legal/`，網址 `/legal/privacy`、`/legal/support`（.html 會 307 到無副檔名）。

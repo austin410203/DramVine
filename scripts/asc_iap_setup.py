@@ -107,7 +107,7 @@ def setup(P):
             'relationships': {'subscription': rel('subscriptions', sid), 'availableTerritories': {'data': [{'type': 'territories', 'id': t} for t in terr]}}}})
         print('availability set for', len(terr), 'territories')
 
-    # 4. prices: base price in Taiwan, equalized everywhere else
+    # 4. prices: base price in Taiwan, equalized for all 175 territories (CHN included even though it's not available), equalized everywhere else
     existing = all_pages(f'/v1/subscriptions/{sid}/prices?limit=200&include=territory')
     priced = {p['relationships']['territory']['data']['id'] for p in existing if p.get('relationships', {}).get('territory', {}).get('data')}
     if BASE_TERRITORY not in priced:
@@ -117,7 +117,7 @@ def setup(P):
         todo = [(BASE_TERRITORY, base['id'])] + [(e['relationships']['territory']['data']['id'], e['id']) for e in eq]
         n = 0
         for t, pp in todo:
-            if t in priced or t == 'CHN':
+            if t in priced:   # 中國也要有價格（只是不上架），否則網頁「加入審查」會報 You must add a subscription price、API 狀態卡在 MISSING_METADATA
                 continue
             call('POST', '/v1/subscriptionPrices', {'data': {'type': 'subscriptionPrices',
                 'attributes': {'preserveCurrentPrice': False},
