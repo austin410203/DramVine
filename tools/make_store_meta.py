@@ -40,7 +40,7 @@ L['zh-Hant'] = dict(
 
 ■ 免費與 Pro
 ・免費版每月：15 次酒標辨識、30 次侍酒師提問、15 次整理品飲描述
-・品飲手帳 Pro 月訂閱（台灣 NT$120／月）：每月 AI 額度大幅提高，例如約 800 次提問或約 1,300 次酒標辨識，三種功能共用、每期自動恢復
+・品飲手帳 Pro（台灣年訂閱 NT$990／年，或月訂閱 NT$120／月）：每月 AI 額度大幅提高，例如約 800 次提問或約 1,300 次酒標辨識，三種功能共用、每月自動恢復
 ・訂閱會自動續訂，可隨時在 Apple 帳號的訂閱項目取消
 不用註冊、沒有廣告。
 繁體中文、English、日本語、한국어、Español
@@ -83,7 +83,7 @@ YOUR JOURNAL
 
 FREE AND PRO
 - Free every month: 15 label scans, 30 sommelier questions and 15 written notes
-- Dram & Vine Pro monthly subscription: a much bigger monthly AI allowance (for example about 800 questions or about 1,300 label scans), shared by all three features and refilled every period
+- Dram & Vine Pro, yearly or monthly subscription: a much bigger monthly AI allowance (for example about 800 questions or about 1,300 label scans), shared by all three features and refilled every month
 - The subscription renews automatically; cancel any time in your Apple Account subscriptions
 No sign-up, no ads.
 繁體中文、English、日本語、한국어、Español
@@ -126,7 +126,7 @@ L['ja'] = dict(
 
 ■ 無料版と Pro
 ・無料版は毎月：ラベル読み取り 15 回、ソムリエへの質問 30 回、コメント作成 15 回
-・テイスティング手帳 Pro（月額サブスクリプション）：毎月の AI 枠が大幅アップ。たとえば質問約 800 回、またはラベル読み取り約 1,300 回分を 3 つの機能で共有し、期間ごとに回復
+・テイスティング手帳 Pro（年額または月額サブスクリプション）：毎月の AI 枠が大幅アップ。たとえば質問約 800 回、またはラベル読み取り約 1,300 回分を 3 つの機能で共有し、毎月回復
 ・自動更新。Apple アカウントのサブスクリプションからいつでも解約できます
 登録不要、広告なし。
 繁體中文、English、日本語、한국어、Español
@@ -169,7 +169,7 @@ L['ko'] = dict(
 
 ■ 무료 버전과 Pro
 ・무료 버전은 매월: 라벨 인식 15회, 소믈리에 질문 30회, 노트 정리 15회
-・테이스팅 노트 Pro 월간 구독: 월간 AI 사용량이 크게 늘어요(예: 질문 약 800회 또는 라벨 인식 약 1,300회). 세 기능이 함께 쓰고 기간마다 충전돼요
+・테이스팅 노트 Pro 연간 또는 월간 구독: 월간 AI 사용량이 크게 늘어요(예: 질문 약 800회 또는 라벨 인식 약 1,300회). 세 기능이 함께 쓰고 매월 충전돼요
 ・자동 갱신되며 Apple 계정의 구독에서 언제든 취소할 수 있어요
 가입 없음, 광고 없음.
 繁體中文、English、日本語、한국어、Español
@@ -212,7 +212,7 @@ TU CUADERNO
 
 GRATIS Y PRO
 - Gratis cada mes: 15 lecturas de etiquetas, 30 preguntas al sumiller y 15 notas redactadas
-- Suscripción mensual Dram & Vine Pro: mucho más uso de IA al mes (por ejemplo unas 800 preguntas o unas 1.300 lecturas de etiquetas), compartido entre las tres funciones y renovado cada periodo
+- Suscripción anual o mensual Dram & Vine Pro: mucho más uso de IA al mes (por ejemplo unas 800 preguntas o unas 1.300 lecturas de etiquetas), compartido entre las tres funciones y renovado cada mes
 - Se renueva automáticamente; cancélala cuando quieras en las suscripciones de tu cuenta de Apple
 Sin registro y sin anuncios.
 繁體中文、English、日本語、한국어、Español

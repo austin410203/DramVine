@@ -91,6 +91,15 @@ ok((await q({ op: 'peek', pro: 'tx1:111' })).usd === 0.5, 'pro spend accumulates
 await q({ op: 'spend', pro: 'tx1:111', usd: 0.43 });
 ok((await q(P)).error === 'cap_pro', 'pro cap (NT$30) enforced');
 ok((await q({ ...P, pro: 'tx1:222' })).ok, 'new billing period resets pro budget');
+{
+  const { proKey } = await import('../worker/index.js');
+  const pd = Date.UTC(2026, 0, 15), D = 86400e3;
+  const m = { originalTransactionId: 'o1', purchaseDate: pd, productId: 'com.austin410203.dramvine.pro.monthly' };
+  const y = { ...m, productId: 'com.austin410203.dramvine.pro.yearly' };
+  ok(proKey(m, pd + 200 * D) === `o1:${pd}`, 'monthly key = billing period');
+  ok(proKey(y, pd + 10 * D) === `o1:${pd}`, 'yearly month 0 key');
+  ok(proKey(y, pd + 40 * D) === `o1:${pd}:m1` && proKey(y, pd + 340 * D) === `o1:${pd}:m11`, 'yearly key changes every month (cap resets monthly)');
+}
 
 r = await worker.fetch(new Request('https://x/api/scan', { method: 'POST', body: '{}' }), { ...env, ANTHROPIC_API_KEY: '' });
 ok(r.status === 503 && (await r.json()).error === 'no_key', 'no key → 503 no_key');

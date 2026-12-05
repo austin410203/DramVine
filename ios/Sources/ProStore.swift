@@ -1,16 +1,18 @@
-// 品飲手帳 Pro：月訂閱（StoreKit 2）。額度由伺服器控管：每次 AI 呼叫都在 x-sub 標頭附上目前有效的簽章交易（JWS），
-// worker/appstore.js 驗證 Apple 憑證鏈後，依這一期實際的模型成本累計，上限 US$0.92（≈NT$30）／期。
+// 品飲手帳 Pro：年訂閱 NT$990／月訂閱 NT$120（StoreKit 2，同一個訂閱群組）。額度由伺服器控管：每次 AI 呼叫都在 x-sub 標頭附上目前有效的簽章交易（JWS），
+// worker/appstore.js 驗證 Apple 憑證鏈後，依這個月實際的模型成本累計，上限 US$0.92（≈NT$30）／月（年訂閱也是每月）。
 import SwiftUI
 import StoreKit
 
 @MainActor
 final class ProStore: ObservableObject {
     static let shared = ProStore()
-    static let productId = "com.austin410203.dramvine.pro.monthly"
+    static let yearlyId = "com.austin410203.dramvine.pro.yearly"
+    static let monthlyId = "com.austin410203.dramvine.pro.monthly"
+    static let productIds = [yearlyId, monthlyId]
     /// API 從背景執行緒讀，所以放在 UserDefaults（只有簽章交易字串，不是秘密）
     nonisolated static var jws: String? { UserDefaults.standard.string(forKey: "subJWS") }
 
-    @Published var product: Product?
+    @Published var products: [String: Product] = [:]
     @Published var isPro = UserDefaults.standard.string(forKey: "subJWS") != nil
     @Published var expires: Date?
     @Published var busy = false
@@ -30,7 +32,7 @@ final class ProStore: ObservableObject {
     func refresh() async {
         var best: (String, Date)?
         for await result in Transaction.currentEntitlements {
-            if case .verified(let tx) = result, tx.productID == Self.productId, tx.revocationDate == nil,
+            if case .verified(let tx) = result, Self.productIds.contains(tx.productID), tx.revocationDate == nil,
                let exp = tx.expirationDate, exp > Date(), exp > (best?.1 ?? .distantPast) {
                 best = (result.jwsRepresentation, exp)
             }
@@ -41,15 +43,23 @@ final class ProStore: ObservableObject {
     }
 
     func loadProduct() async {
-        if product == nil { product = try? await Product.products(for: [Self.productId]).first }
+        guard products.count < Self.productIds.count, let list = try? await Product.products(for: Self.productIds) else { return }
+        products = Dictionary(list.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+    }
+
+    /// 年訂閱比 12 個月的月訂閱省多少（%）
+    var yearlySave: Int? {
+        guard let y = products[Self.yearlyId], let m = products[Self.monthlyId], m.price > 0 else { return nil }
+        let r = NSDecimalNumber(decimal: y.price / (m.price * 12)).doubleValue
+        return Int((1 - r) * 100)
     }
 
     enum Outcome { case purchased, pending, cancelled, failed }
 
-    func purchase() async -> Outcome {
+    func purchase(_ id: String) async -> Outcome {
         busy = true; defer { busy = false }
         await loadProduct()
-        guard let product else { return .failed }
+        guard let product = products[id] else { return .failed }
         do {
             switch try await product.purchase() {
             case .success(let v):
@@ -77,7 +87,35 @@ struct PaywallView: View {
     @EnvironmentObject var app: AppState
     @ObservedObject private var pro = ProStore.shared
     @Environment(\.dismiss) private var dismiss
-    var demoPrice: String? = nil   // 截圖用（模擬器拿不到 StoreKit 商品）
+    var demoPrice: String? = nil   // 截圖用（模擬器拿不到 StoreKit 商品）：月訂閱價，年訂閱顯示 NT$990
+    @State private var pick = ProStore.yearlyId
+
+    /// 年訂閱換算每月（用商品自己的幣別格式）
+    private var perMonth: String? {
+        guard let y = pro.products[ProStore.yearlyId] else { return demoPrice != nil ? "NT$83" : nil }
+        return (y.price / 12).formatted(y.priceFormatStyle.precision(.fractionLength(0)))
+    }
+
+    private func plan(_ id: String, title: String, price: String, note: String?, badge: String?) -> some View {
+        let on = pick == id, gold = Color(hex: "#e8c890"), cream = Color(hex: "#f7e3bf")
+        return Button { pick = id } label: {
+            HStack(spacing: 12) {
+                Image(systemName: on ? "largecircle.fill.circle" : "circle").font(.system(size: 20)).foregroundStyle(on ? gold : cream.opacity(0.5))
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: 8) {
+                        Text(title).font(.system(size: 16, weight: .bold))
+                        if let badge { Text(badge).font(.system(size: 11.5, weight: .bold)).foregroundStyle(Color(hex: "#2a1416")).padding(.horizontal, 8).padding(.vertical, 3).background(gold, in: Capsule()) }
+                    }
+                    if let note { Text(note).font(.system(size: 12.5)).foregroundStyle(Color(hex: "#d9c0a0")) }
+                }
+                Spacer()
+                Text(price).font(.system(size: 16, weight: .bold, design: .serif))
+            }
+            .foregroundStyle(cream).padding(.horizontal, 16).padding(.vertical, 14)
+            .background(Color.white.opacity(on ? 0.10 : 0.04), in: RoundedRectangle(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).stroke(on ? gold : gold.opacity(0.25), lineWidth: on ? 2 : 1))
+        }.buttonStyle(.plain)
+    }
 
     var body: some View {
         let gold = Color(hex: "#e8c890"), cream = Color(hex: "#f7e3bf"), soft = Color(hex: "#d9c0a0")
@@ -104,14 +142,21 @@ struct PaywallView: View {
                 .padding(18).frame(maxWidth: .infinity, alignment: .leading)
                 .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 18)).overlay(RoundedRectangle(cornerRadius: 18).stroke(gold.opacity(0.35)))
 
-                if let price = pro.product?.displayPrice ?? demoPrice {
-                    Text(lib.ui("pro_price", ["price": price])).font(.system(size: 22, weight: .bold, design: .serif)).foregroundStyle(cream)
+                if demoPrice != nil || !pro.products.isEmpty {
+                    VStack(spacing: 10) {
+                        plan(ProStore.yearlyId, title: lib.ui("pro_yearly"),
+                             price: lib.ui("pro_price_year", ["price": pro.products[ProStore.yearlyId]?.displayPrice ?? "NT$990"]),
+                             note: perMonth.map { lib.ui("pro_per_month", ["price": $0]) },
+                             badge: (demoPrice != nil ? 31 : pro.yearlySave).map { lib.ui("pro_save", ["pct": "\($0)"]) })
+                        plan(ProStore.monthlyId, title: lib.ui("pro_monthly"),
+                             price: lib.ui("pro_price", ["price": pro.products[ProStore.monthlyId]?.displayPrice ?? demoPrice ?? ""]), note: nil, badge: nil)
+                    }
                 } else {
                     ProgressView().tint(cream)
                 }
                 Button {
                     Task {
-                        switch await pro.purchase() {
+                        switch await pro.purchase(pick) {
                         case .purchased: app.show(lib.ui("pro_thanks")); dismiss()
                         case .pending: app.show(lib.ui("pro_pending"))
                         case .failed: app.show(lib.ui("pro_failed"))
@@ -122,7 +167,7 @@ struct PaywallView: View {
                     Text(lib.ui("pro_subscribe")).font(.system(size: 17, weight: .bold)).foregroundStyle(Color(hex: "#2a1416"))
                         .frame(maxWidth: .infinity).padding(.vertical, 16).background(gold, in: Capsule())
                 }
-                .disabled(pro.busy || (pro.product == nil && demoPrice == nil)).opacity(pro.busy ? 0.6 : 1)
+                .disabled(pro.busy || (pro.products[pick] == nil && demoPrice == nil)).opacity(pro.busy ? 0.6 : 1)
                 Button(lib.ui("pro_restore")) {
                     Task { app.show(await pro.restore() ? lib.ui("pro_restored") : lib.ui("pro_none")); if pro.isPro { dismiss() } }
                 }.font(.system(size: 14, weight: .semibold)).foregroundStyle(gold).disabled(pro.busy)

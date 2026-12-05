@@ -16,7 +16,9 @@ const MODEL = 'claude-haiku-5-5';
 const PRICE_IN = 0.10 / 1e6, PRICE_OUT = 0.50 / 1e6;     // Haiku 5.5（prompt ≤100K tokens）
 const CAPS = { scan: 15, ask: 30, write: 15, ip: 60, usd: 5 };   // 免費：每位使用者每月次數；每個 IP 每天次數；免費流量全站每天美元
 const PRO = { usd: 0.92, daily: 300 };   // Pro：每個計費週期 AI 成本上限（NT$30 ÷ 32.5）；每天最多呼叫次數（防濫用）
-const BUNDLE = 'com.austin410203.dramvine', PRO_PRODUCT = 'com.austin410203.dramvine.pro.monthly';
+const BUNDLE = 'com.austin410203.dramvine';
+const PRO_PRODUCTS = ['com.austin410203.dramvine.pro.monthly', 'com.austin410203.dramvine.pro.yearly'];
+const MONTH_MS = 365.25 / 12 * 86400e3;
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 // Anthropic 錯誤的可讀摘要（狀態碼、類型、訊息），寫進 Cloudflare 日誌
@@ -58,21 +60,24 @@ export default {
 
 // Pro 訂閱：驗證 x-sub 標頭的 StoreKit 簽章交易，回傳這一期的計費鍵（同一個 isolate 內快取驗證結果）
 const proCache = new Map();
+export function proKey(tx, now = Date.now()) {
+  // 月訂閱：每期（purchaseDate）一個鍵。年訂閱：同一期內再依購買後第幾個月切開，所以上限一樣是每月 US$0.92
+  const n = tx.productId.endsWith('.yearly') ? Math.max(0, Math.floor((now - tx.purchaseDate) / MONTH_MS)) : 0;
+  return `${tx.originalTransactionId}:${tx.purchaseDate}` + (n ? `:m${n}` : '');
+}
 async function proOf(req) {
   const jws = req.headers.get('x-sub');
   if (!jws || jws.length > 20000) return null;
-  const hit = proCache.get(jws);
-  if (hit && hit.exp > Date.now()) return hit;
-  const v = await verifyTransaction(jws);
-  const tx = v.tx;
-  if (v.error || tx.bundleId !== BUNDLE || tx.productId !== PRO_PRODUCT || tx.revocationDate || !(tx.expiresDate > Date.now())) {
-    if (v.error) console.warn('sub_invalid', v.error);
-    return null;
+  let tx = proCache.get(jws);
+  if (!tx) {
+    const v = await verifyTransaction(jws);
+    if (v.error) { console.warn('sub_invalid', v.error); return null; }
+    tx = v.tx;
+    if (proCache.size > 500) proCache.clear();
+    proCache.set(jws, tx);
   }
-  const r = { key: `${tx.originalTransactionId}:${tx.purchaseDate}`, exp: tx.expiresDate };
-  if (proCache.size > 500) proCache.clear();
-  proCache.set(jws, r);
-  return r;
+  if (tx.bundleId !== BUNDLE || !PRO_PRODUCTS.includes(tx.productId) || tx.revocationDate || !(tx.expiresDate > Date.now())) return null;
+  return { key: proKey(tx), exp: tx.expiresDate };
 }
 
 async function quotaInfo(req, env) {
