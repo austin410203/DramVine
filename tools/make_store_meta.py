@@ -42,7 +42,7 @@ L['zh-Hant'] = dict(
 ・免費版每月：15 次酒標辨識、30 次侍酒師提問、15 次整理品飲描述
 ・品飲手帳 Pro（台灣年訂閱 NT$990／年，或月訂閱 NT$120／月）：每月 AI 額度大幅提高，例如約 800 次提問或約 1,300 次酒標辨識，三種功能共用、每月自動恢復
 ・訂閱會自動續訂，可隨時在 Apple 帳號的訂閱項目取消
-不用註冊、沒有廣告。
+不用註冊。免費版在圖鑑與手帳頁底部有一條小廣告，Pro 沒有廣告。
 繁體中文、English、日本語、한국어、Español
 
 本 App 僅供已達法定飲酒年齡者使用。飲酒過量，有害健康。
@@ -85,7 +85,7 @@ FREE AND PRO
 - Free every month: 15 label scans, 30 sommelier questions and 15 written notes
 - Dram & Vine Pro, yearly or monthly subscription: a much bigger monthly AI allowance (for example about 800 questions or about 1,300 label scans), shared by all three features and refilled every month
 - The subscription renews automatically; cancel any time in your Apple Account subscriptions
-No sign-up, no ads.
+No sign-up. The free version shows one small banner ad on the Guide and Journal screens; Pro has no ads.
 繁體中文、English、日本語、한국어、Español
 
 For people of legal drinking age only. Please drink responsibly.
@@ -128,7 +128,7 @@ L['ja'] = dict(
 ・無料版は毎月：ラベル読み取り 15 回、ソムリエへの質問 30 回、コメント作成 15 回
 ・テイスティング手帳 Pro（年額または月額サブスクリプション）：毎月の AI 枠が大幅アップ。たとえば質問約 800 回、またはラベル読み取り約 1,300 回分を 3 つの機能で共有し、毎月回復
 ・自動更新。Apple アカウントのサブスクリプションからいつでも解約できます
-登録不要、広告なし。
+登録不要。無料版は図鑑と手帳の画面下に小さなバナー広告が 1 つ表示されます。Pro は広告なし。
 繁體中文、English、日本語、한국어、Español
 
 お酒は法定年齢になってから。飲酒は適量を。
@@ -171,7 +171,7 @@ L['ko'] = dict(
 ・무료 버전은 매월: 라벨 인식 15회, 소믈리에 질문 30회, 노트 정리 15회
 ・테이스팅 노트 Pro 연간 또는 월간 구독: 월간 AI 사용량이 크게 늘어요(예: 질문 약 800회 또는 라벨 인식 약 1,300회). 세 기능이 함께 쓰고 매월 충전돼요
 ・자동 갱신되며 Apple 계정의 구독에서 언제든 취소할 수 있어요
-가입 없음, 광고 없음.
+가입 없음. 무료 버전은 도감과 노트 화면 아래에 작은 배너 광고가 하나 있어요. Pro는 광고 없음.
 繁體中文、English、日本語、한국어、Español
 
 법정 음주 연령 이상만 이용하세요. 지나친 음주는 건강에 해롭습니다.
@@ -214,7 +214,7 @@ GRATIS Y PRO
 - Gratis cada mes: 15 lecturas de etiquetas, 30 preguntas al sumiller y 15 notas redactadas
 - Suscripción anual o mensual Dram & Vine Pro: mucho más uso de IA al mes (por ejemplo unas 800 preguntas o unas 1.300 lecturas de etiquetas), compartido entre las tres funciones y renovado cada mes
 - Se renueva automáticamente; cancélala cuando quieras en las suscripciones de tu cuenta de Apple
-Sin registro y sin anuncios.
+Sin registro. La versión gratuita muestra un pequeño banner en la guía y el cuaderno; Pro no tiene anuncios.
 繁體中文、English、日本語、한국어、Español
 
 Solo para personas con la edad legal para beber. Bebe con moderación.
@@ -227,7 +227,16 @@ SHOTS = {'zh-Hant': 'zh', 'en-US': 'en', 'ja': 'ja', 'ko': 'ko', 'es-ES': 'es', 
 anchor = {'zh-Hant': 'zh', 'en-US': 'en', 'ja': 'ja', 'ko': 'ko', 'es-ES': 'es', 'es-MX': 'es'}
 LIMITS = {'name': 30, 'subtitle': 30, 'keywords': 100, 'promotionalText': 170, 'description': 4000}
 ok = True
+WHATS = {   # 1.1 新功能說明（新版本必填）
+    'zh-Hant': '・新增 Pro 年訂閱，比月訂閱省約三成\n・免費版在圖鑑與手帳頁底部加入一條小廣告，訂閱 Pro 就沒有廣告\n・小幅修正與改善',
+    'en-US': '• New Pro yearly plan, about 30% less than monthly\n• The free version now shows one small banner ad on the Guide and Journal screens; Pro has no ads\n• Small fixes and improvements',
+    'ja': '・Pro 年額プランを追加（月額より約 3 割お得）\n・無料版は図鑑と手帳の画面下に小さなバナー広告を表示（Pro は広告なし）\n・細かな修正と改善',
+    'ko': '・Pro 연간 플랜 추가(월간보다 약 30% 절약)\n・무료 버전은 도감과 노트 화면 아래에 작은 배너 광고 표시(Pro는 광고 없음)\n・작은 수정과 개선',
+    'es-ES': '• Nuevo plan anual de Pro, un 30% más barato que el mensual\n• La versión gratuita muestra un pequeño banner en la guía y el cuaderno; Pro no tiene anuncios\n• Pequeñas mejoras y correcciones',
+}
+WHATS['es-MX'] = WHATS['es-ES']
 for loc, d in L.items():
+    d['whatsNew'] = WHATS[loc]
     d['privacyUrl'] = f'{BASE}/privacy#{anchor[loc]}'
     d['supportUrl'] = f'{BASE}/support#{anchor[loc]}'
     d['marketingUrl'] = 'https://emptyoffice.app/'
@@ -239,7 +248,7 @@ for loc, d in L.items():
     print(loc, {k: len(d[k]) for k in LIMITS})
 
 meta = {
-    'version': '1.0',
+    'version': '1.1',
     'copyright': '2026 Empty Office',
     'primaryCategory': 'FOOD_AND_DRINK',
     'secondaryCategory': 'REFERENCE',

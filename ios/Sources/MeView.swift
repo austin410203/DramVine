@@ -46,6 +46,7 @@ struct MeView: View {
                     HStack(spacing: 18) {
                         Link(lib.ui("me_privacy_link"), destination: URL(string: "https://dramvine.austin410203.workers.dev/legal/privacy#\(lib.lang)")!)
                         Link(lib.ui("me_support_link"), destination: URL(string: "https://dramvine.austin410203.workers.dev/legal/support#\(lib.lang)")!)
+                        if Ads.shared.hasPrivacyOptions { Button(lib.ui("me_ad_privacy")) { Ads.shared.showPrivacyOptions() } }
                     }.font(.system(size: 13, weight: .semibold)).padding(.top, 2)
                 }.font(.system(size: 12)).lineSpacing(4).foregroundStyle(Theme.ink3).padding(.horizontal, 24).padding(.top, 6)
 

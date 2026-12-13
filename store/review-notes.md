@@ -19,8 +19,11 @@ com.austin410203.dramvine.pro.yearly, NT$990 per year, and com.austin410203.dram
 AI DETAILS
 The AI features use Anthropic's Claude model through our own server (a Cloudflare Worker); the API key is kept on the server, never in the app. Only the label photo (resized) or the typed question is sent, plus, if the user turns on "Use my journal", a text summary of their notes (no photos). Our server does not store photos, notes or conversations. Usage limits are shown on the Me tab. The sommelier is instructed never to encourage heavy drinking or drunk driving, not to give drinking advice to minors, and to refer health or pregnancy questions to a doctor.
 
+ADS (new in 1.1)
+The free version shows one Google AdMob anchored banner above the tab bar on the Guide and Journal tabs only. There are no ads on the Record, Sommelier, Me or subscription screens, and no interstitial or video ads. Pro subscribers see no ads; the small "Remove ads" button on the banner opens the subscription sheet. We do not show the App Tracking Transparency prompt and do not use the IDFA. In the EU/UK, Google's consent form (UMP) is shown first; "Ad privacy options" on the Me tab reopens it. Ads are limited to the app's 18+ audience through AdMob content settings.
+
 BUILT FOR THIS APP
-Native SwiftUI app written for this product. The watercolour illustrations and icons were made for this app. There are no ads and no tracking.
+Native SwiftUI app written for this product. The watercolour illustrations and icons were made for this app. No cross-app tracking.
 
 LANGUAGES
 Traditional Chinese, English, Japanese, Korean and Spanish, chosen from the device language (others fall back to English).

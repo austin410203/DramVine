@@ -144,6 +144,7 @@ def prepare():
     vl = {l['attributes']['locale']: l['id'] for l in call('GET', f'/v1/appStoreVersions/{vid}/appStoreVersionLocalizations')['data']}
     for loc, L in META['locales'].items():
         attrs = {k: L[k] for k in ('description', 'keywords', 'promotionalText', 'supportUrl', 'marketingUrl')}
+        if L.get('whatsNew') and META['version'] != '1.0': attrs['whatsNew'] = L['whatsNew']   # 第一版不能填「新功能」
         if loc in vl:
             call('PATCH', f'/v1/appStoreVersionLocalizations/{vl[loc]}', {'data': {'type': 'appStoreVersionLocalizations', 'id': vl[loc], 'attributes': attrs}}, ok_fail=True)
         else:

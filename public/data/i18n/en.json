@@ -308,7 +308,7 @@
     "pro_b1": "A much bigger monthly AI allowance: for example about 800 sommelier questions, or about 1,300 label scans",
     "pro_b2": "Label scans, sommelier chats and note writing share the allowance, which refills every month (on the yearly plan too)",
     "pro_b3": "No ads, and your notes still stay on your phone",
-    "pro_free_line": "Free each month: 15 label scans, 30 questions, 15 written notes",
+    "pro_free_line": "Free each month: 15 label scans, 30 questions, 15 written notes (with ads)",
     "pro_price": "{price} / month",
     "pro_subscribe": "Subscribe to Pro",
     "pro_restore": "Restore purchases",
@@ -318,7 +318,7 @@
     "pro_left": "{pct}% of this month’s AI allowance left",
     "pro_manage": "Manage subscription",
     "pro_upgrade": "Upgrade to Pro",
-    "pro_card_desc": "More AI, with your sommelier any time",
+    "pro_card_desc": "More AI and no ads, with your sommelier any time",
     "pro_failed": "The purchase didn’t go through. Please try again later.",
     "pro_none": "No subscription to restore was found.",
     "pro_restored": "Pro subscription restored",
@@ -331,7 +331,9 @@
     "pro_monthly": "Monthly",
     "pro_price_year": "{price} / year",
     "pro_per_month": "About {price} a month",
-    "pro_save": "Save {pct}%"
+    "pro_save": "Save {pct}%",
+    "ad_remove": "Remove ads",
+    "me_ad_privacy": "Ad privacy options"
   },
   "aromas": {
     "strawberry": "Strawberry",

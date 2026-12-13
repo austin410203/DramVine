@@ -65,7 +65,12 @@ struct RootView: View {
                 case .me: MeView()
                 }
             }
-            .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 88) }   // 分頁列（含凸出的記錄鈕）的高度＋間距
+            .safeAreaInset(edge: .bottom) {   // 分頁列（含凸出的記錄鈕）的高度＋間距；免費版在圖鑑／手帳分頁列上方多一條廣告
+                VStack(spacing: 0) {
+                    if app.tab == .explore || app.tab == .journal { AdBannerSlot().padding(.bottom, 4) }
+                    Color.clear.frame(height: 88)
+                }
+            }
             TabBar()
             if let t = app.toast {
                 Text(t).font(.system(size: 13.5)).foregroundStyle(Color(hex: "#fff4e6"))

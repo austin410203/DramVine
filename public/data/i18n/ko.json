@@ -308,7 +308,7 @@
     "pro_b1": "월간 AI 사용량이 크게 늘어요: 예를 들어 소믈리에 질문 약 800회, 또는 라벨 인식 약 1,300회",
     "pro_b2": "라벨 인식, 소믈리에, 노트 작성이 사용량을 함께 쓰며 매월 자동으로 충전돼요(연간 플랜도 매월)",
     "pro_b3": "광고 없음. 기록은 지금처럼 휴대폰에만 저장돼요",
-    "pro_free_line": "무료 버전은 매월: 라벨 인식 15회, 질문 30회, 노트 정리 15회",
+    "pro_free_line": "무료 버전은 매월: 라벨 인식 15회, 질문 30회, 노트 정리 15회 (광고 포함)",
     "pro_price": "{price} / 월",
     "pro_subscribe": "Pro 구독하기",
     "pro_restore": "구매 복원",
@@ -318,7 +318,7 @@
     "pro_left": "이번 달 AI 사용량 {pct}% 남음",
     "pro_manage": "구독 관리",
     "pro_upgrade": "Pro로 업그레이드",
-    "pro_card_desc": "더 많은 AI, 언제든 소믈리에와 함께",
+    "pro_card_desc": "더 많은 AI, 광고 없이 언제든 소믈리에와 함께",
     "pro_failed": "구매가 완료되지 않았어요. 잠시 후 다시 시도해 주세요.",
     "pro_none": "복원할 구독을 찾지 못했어요.",
     "pro_restored": "Pro 구독을 복원했어요",
@@ -331,7 +331,9 @@
     "pro_monthly": "월간",
     "pro_price_year": "{price} / 년",
     "pro_per_month": "월 약 {price}",
-    "pro_save": "{pct}% 절약"
+    "pro_save": "{pct}% 절약",
+    "ad_remove": "광고 제거",
+    "me_ad_privacy": "광고 개인정보 옵션"
   },
   "aromas": {
     "strawberry": "딸기",

@@ -308,7 +308,7 @@
     "pro_b1": "每月 AI 額度大幅提高：例如約 800 次侍酒師提問，或約 1,300 次酒標辨識",
     "pro_b2": "酒標辨識、侍酒師問答、整理品飲描述共用額度，每月自動恢復（年訂閱也是每月恢復）",
     "pro_b3": "沒有廣告，記錄一樣只存在你的手機",
-    "pro_free_line": "免費版每月：15 次酒標辨識、30 次提問、15 次整理描述",
+    "pro_free_line": "免費版每月：15 次酒標辨識、30 次提問、15 次整理描述（有廣告）",
     "pro_price": "{price}／月",
     "pro_subscribe": "訂閱 Pro",
     "pro_restore": "恢復購買",
@@ -318,7 +318,7 @@
     "pro_left": "本月 AI 額度剩 {pct}%",
     "pro_manage": "管理訂閱",
     "pro_upgrade": "升級 Pro",
-    "pro_card_desc": "更多 AI 額度，侍酒師隨時陪你",
+    "pro_card_desc": "更多 AI 額度、沒有廣告，侍酒師隨時陪你",
     "pro_failed": "購買沒有完成，請稍後再試。",
     "pro_none": "沒有找到可以恢復的訂閱。",
     "pro_restored": "已恢復 Pro 訂閱",
@@ -331,7 +331,9 @@
     "pro_monthly": "月訂閱",
     "pro_price_year": "{price}／年",
     "pro_per_month": "每月約 {price}",
-    "pro_save": "省 {pct}%"
+    "pro_save": "省 {pct}%",
+    "ad_remove": "移除廣告",
+    "me_ad_privacy": "廣告隱私選項"
   },
   "aromas": {
     "strawberry": "草莓",

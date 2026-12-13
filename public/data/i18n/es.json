@@ -308,7 +308,7 @@
     "pro_b1": "Mucho más uso de IA al mes: por ejemplo unas 800 preguntas al sumiller o unas 1.300 lecturas de etiquetas",
     "pro_b2": "Etiquetas, sumiller y notas comparten el saldo, que se renueva cada mes (también en el plan anual)",
     "pro_b3": "Sin anuncios, y tus notas siguen solo en tu teléfono",
-    "pro_free_line": "Gratis cada mes: 15 lecturas de etiquetas, 30 preguntas y 15 notas redactadas",
+    "pro_free_line": "Gratis cada mes: 15 lecturas de etiquetas, 30 preguntas y 15 notas redactadas (con anuncios)",
     "pro_price": "{price} / mes",
     "pro_subscribe": "Suscribirme a Pro",
     "pro_restore": "Restaurar compras",
@@ -318,7 +318,7 @@
     "pro_left": "Queda un {pct}% del saldo de IA de este mes",
     "pro_manage": "Gestionar suscripción",
     "pro_upgrade": "Mejorar a Pro",
-    "pro_card_desc": "Más IA, con tu sumiller cuando quieras",
+    "pro_card_desc": "Más IA y sin anuncios, con tu sumiller cuando quieras",
     "pro_failed": "La compra no se completó. Inténtalo de nuevo más tarde.",
     "pro_none": "No se encontró ninguna suscripción para restaurar.",
     "pro_restored": "Suscripción Pro restaurada",
@@ -331,7 +331,9 @@
     "pro_monthly": "Mensual",
     "pro_price_year": "{price} / año",
     "pro_per_month": "Unos {price} al mes",
-    "pro_save": "Ahorra un {pct}%"
+    "pro_save": "Ahorra un {pct}%",
+    "ad_remove": "Quitar anuncios",
+    "me_ad_privacy": "Opciones de privacidad de anuncios"
   },
   "aromas": {
     "strawberry": "Fresa",
