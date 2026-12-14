@@ -151,6 +151,13 @@ jobs:
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" > archive.log 2>&1 || true
           grep -E "error:|ARCHIVE " archive.log | head -60
           test -d build/App.xcarchive && ! grep -q "ARCHIVE FAILED" archive.log
+          # 不簽名封存時，內嵌的 Google 框架（GoogleMobileAds、UMP）會留著 Google 原本的簽名，匯出時不會重簽 → 上傳報 Invalid Signature。
+          # 先拿掉原簽名，讓匯出步驟跟主程式一樣用 Distribution 憑證簽。
+          for f in build/App.xcarchive/Products/Applications/*.app/Frameworks/*.framework; do
+            [ -d "$f" ] || continue
+            codesign -dv "$f" 2>&1 | grep -E "Authority|Signature=" | head -2 || true
+            codesign --remove-signature "$f" && echo "unsigned: $f"
+          done
       - name: Export and upload to TestFlight
         env:
           TEAM: ${{ secrets.APPLE_TEAM_ID }}
