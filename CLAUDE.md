@@ -46,3 +46,10 @@
 - 商店截圖：CI `ios.yml` mode=store-shots（iPhone Pro Max 6.9 吋，五語各 8 張，含 --demochat 示範對話、--recordnote/--note --pick 2、--paywall），artifact 解到 `_art/store_raw/`，`python tools/store_shots.py` 加標題 → `store/screenshots/<lang>/`。
 - 法律聲明（年齡分級 18+、App 隱私 5 類、內容版權）由老闆在網頁按，建議答案在 `store/OWNER_TODO.md`。**一次只送審一款。1.0（build 19＋月／年訂閱）2026-12-06 通過並發佈，已上架。** 訂閱價格要涵蓋全部 175 個地區（含不上架的中國），否則網頁「加入審查」會報 You must add a subscription price；新群組要群組＋每個訂閱都加入草稿。
 - 隱私權政策／支援頁：`public/legal/`，網址 `/legal/privacy`、`/legal/support`（.html 會 307 到無副檔名）。
+
+## 廣告（1.1，2026-12-14）
+- AdMob（老闆帳號 pub-4390142574700801）：App `ca-app-pub-4390142574700801~8737894977`（已連結 App Store）、橫幅 `/4227804324`「DramVine tab banner」；值在 `ios/project.yml` 的 DV_ADMOB_APP_ID / DV_ADMOB_BANNER。
+- 只有免費版、只在「圖鑑」「手帳」分頁列上方一條自適應橫幅（`Ads.swift` 的 AdBannerSlot）；Pro 無廣告；「移除廣告」開訂閱頁。UMP 同意流程、不跳 ATT、不用 IDFA；「我的」頁有廣告隱私選項（只在需要時出現）。TestFlight／除錯版一律用 Google 測試橫幅。`--noads` 給商店截圖用。
+- `public/app-ads.txt` 由 Worker 提供；隱私權政策已加廣告段落。
+- Gotcha：封存用 CODE_SIGNING_ALLOWED=NO 時，SPM 內嵌的 GoogleMobileAds／UMP 框架保留 Google 原簽名，匯出不會重簽 → 上傳 Invalid Signature。ios.yml 在 Archive 後先 `codesign --remove-signature` 那些框架。
+- App 隱私標籤送審 1.1 前要加：裝置 ID、粗略位置、產品互動、廣告資料（第三方廣告）、當機／效能／其他診斷（分析），都不連結身分、不追蹤（同名片灣）。
