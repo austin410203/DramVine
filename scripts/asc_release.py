@@ -94,6 +94,8 @@ def upload_shot(set_id, path):
 
 def prepare():
     app = app_id(); print('app', app)
+    # 先建（或取得）可編輯的版本：已上架後，要有新版本才會出現可編輯的 appInfo
+    v = editable_version(app); vid = v['id']; print('  version', v['attributes']['versionString'], v['attributes']['appStoreState'])
     # App 資訊：名稱、副標題、隱私權政策網址（每個語言）、類別
     info = [i for i in call('GET', f'/v1/apps/{app}/appInfos')['data'] if i['attributes'].get('appStoreState') != 'READY_FOR_SALE'][0]
     rels = {k: {'data': {'type': 'appCategories', 'id': META[k]}} for k in
@@ -132,15 +134,16 @@ def prepare():
         print('  availability', len(terr))
 
     # 版本：版權、build、各語言描述與截圖
-    v = editable_version(app); vid = v['id']; print('  version', v['attributes']['versionString'], v['attributes']['appStoreState'])
     call('PATCH', f'/v1/appStoreVersions/{vid}', {'data': {'type': 'appStoreVersions', 'id': vid,
         'attributes': {'copyright': META['copyright'], 'releaseType': 'MANUAL', 'usesIdfa': False}}}, ok_fail=True)
-    builds = call('GET', f'/v1/builds?filter[app]={app}&sort=-uploadedDate&limit=5&fields[builds]=version,processingState,uploadedDate')['data']
-    vb = [x for x in builds if x['attributes']['processingState'] == 'VALID']
+    # 只用這個版本號的 build（處理中的不算；沒有就先跳過，處理完再重跑 prepare）
     pre = call('GET', f"/v1/builds?filter[app]={app}&filter[preReleaseVersion.version]={META['version']}&sort=-uploadedDate&limit=5&fields[builds]=version,processingState", ok_fail=True)
-    b = next((x for x in (pre or {}).get('data', []) if x['attributes']['processingState'] == 'VALID'), None) or vb[0]
-    call('PATCH', f'/v1/appStoreVersions/{vid}/relationships/build', {'data': {'type': 'builds', 'id': b['id']}}, ok_fail=True)
-    print('  build', b['attributes']['version'])
+    b = next((x for x in (pre or {}).get('data', []) if x['attributes']['processingState'] == 'VALID'), None)
+    if b:
+        call('PATCH', f'/v1/appStoreVersions/{vid}/relationships/build', {'data': {'type': 'builds', 'id': b['id']}}, ok_fail=True)
+        print('  build', b['attributes']['version'])
+    else:
+        print('  build: none VALID for', META['version'], '(rerun prepare after processing)')
     vl = {l['attributes']['locale']: l['id'] for l in call('GET', f'/v1/appStoreVersions/{vid}/appStoreVersionLocalizations')['data']}
     for loc, L in META['locales'].items():
         attrs = {k: L[k] for k in ('description', 'keywords', 'promotionalText', 'supportUrl', 'marketingUrl')}
