@@ -52,4 +52,4 @@
 - 只有免費版、只在「圖鑑」「手帳」分頁列上方一條自適應橫幅（`Ads.swift` 的 AdBannerSlot）；Pro 無廣告；「移除廣告」開訂閱頁。UMP 同意流程、不跳 ATT、不用 IDFA；「我的」頁有廣告隱私選項（只在需要時出現）。TestFlight／除錯版一律用 Google 測試橫幅。`--noads` 給商店截圖用。
 - `public/app-ads.txt` 由 Worker 提供；隱私權政策已加廣告段落。
 - Gotcha：封存用 CODE_SIGNING_ALLOWED=NO 時，SPM 內嵌的 GoogleMobileAds／UMP 框架保留 Google 原簽名，匯出不會重簽 → 上傳 Invalid Signature。ios.yml 在 Archive 後先 `codesign --remove-signature` 那些框架。
-- App 隱私標籤送審 1.1 前要加：裝置 ID、粗略位置、產品互動、廣告資料（第三方廣告）、當機／效能／其他診斷（分析），都不連結身分、不追蹤（同名片灣）。
+- App 隱私標籤已加（12-14）：裝置 ID、粗略位置、產品互動、廣告資料（第三方廣告）、當機／效能／其他診斷（分析），都不連結身分、不追蹤；年齡分級「廣告」＝是。**1.1 build 22 於 2026-12-14 送審（WAITING_FOR_REVIEW）**，通過後等老闆說再發佈。
