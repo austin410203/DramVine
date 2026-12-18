@@ -187,6 +187,7 @@ struct EntryView: View {
                     }.padding(.horizontal, 22).padding(.top, 22)
                     Text(n.t).font(.system(size: 15)).foregroundStyle(Theme.ink2).lineSpacing(6).padding(.horizontal, 22).padding(.top, 8)
                 }
+                Color.clear.frame(height: 1).id("grade")
                 GradeBlocks(e: e)
                 if let steps = t.steps {
                     VStack(spacing: 10) {
@@ -249,7 +250,7 @@ struct EntryView: View {
                 Color.clear.frame(height: 1).id("end")
             }.padding(.bottom, TABBAR_CLEARANCE + 10)
         }
-        .onAppear { if SCROLL_END { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { proxy.scrollTo("end", anchor: .bottom) } } }
+        .onAppear { if SCROLL_END || SCROLL_GRADE { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { proxy.scrollTo(SCROLL_GRADE ? "grade" : "end", anchor: SCROLL_GRADE ? .top : .bottom) } } }
         }
         .background(Theme.paper)
         .ignoresSafeArea(edges: .top)

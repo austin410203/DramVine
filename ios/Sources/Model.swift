@@ -193,3 +193,5 @@ let TABBAR_CLEARANCE: CGFloat = 110
 
 /// CI 截圖用：--scrollend 讓長頁面開啟後捲到最底，檢查底部按鈕
 let SCROLL_END = ProcessInfo.processInfo.arguments.contains("--scrollend")
+/// CI 截圖用：--scrollgrade 捲到「等級與參考價」
+let SCROLL_GRADE = ProcessInfo.processInfo.arguments.contains("--scrollgrade")

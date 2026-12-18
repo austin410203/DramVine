@@ -143,6 +143,7 @@ final class NoteStore: ObservableObject {
             var n = Note(id: NoteStore.newId(), drink: drink, date: NoteStore.today(), createdAt: Date().timeIntervalSince1970 * 1000)
             n.name = name; n.producer = prod; n.region = region; n.aromas = ar; n.structure = st; n.rating = r; n.color = color
             if drink == "whisky" { n.age = v; n.style = g } else { n.vintage = v; n.grape = g }
+            if drink == "whisky" { n.tier = "mid"; n.refLow = 75; n.refHigh = 110 } else { n.tier = "mid"; n.refLow = 45; n.refHigh = 70 }
             n.notes = lib.entry(img).tagline ?? ""
             save(n, photo: Res.image("img/e/\(img).webp"))
         }

@@ -92,7 +92,12 @@ jobs:
           shot 03_explore_white 22 --ageok --lang zh --drink white
           shot 04_entry 22 --ageok --lang zh --entry how-to-taste
           shot 05_entry_whisky 22 --ageok --lang zh --entry islay
-          shot 05b_entry_end 22 --ageok --lang zh --entry bordeaux --scrollend
+          shot 05b_entry_end 22 --ageok --lang zh --entry cabernet-sauvignon --scrollend
+          shot 05c_grade_zh 24 --ageok --noads --lang zh --entry bordeaux --scrollgrade
+          shot 05d_grade_ja 24 --ageok --noads --lang ja --entry japanese --scrollgrade
+          shot 05e_grade_ko 24 --ageok --noads --lang ko --entry islay --scrollgrade
+          shot 05f_grade_es 24 --ageok --noads --lang es --entry mosel --scrollgrade
+          shot 05g_grade_en 24 --ageok --noads --lang en --entry napa --scrollgrade
           shot 06_record 22 --ageok --lang zh --record wine
           shot 06b_record_end 22 --ageok --lang zh --record whisky --scrollend
           shot 07_journal 22 --ageok --demo --lang zh --tab journal
