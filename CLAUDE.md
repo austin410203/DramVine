@@ -60,3 +60,4 @@
 - 不放 Parker、Wine Spectator 等酒評分數（付費資料、沒授權），提示詞也禁止 AI 寫分數。
 - 酒標辨識多回 `tier`、`official`、`price_low/high`（美元）；等級由 worker `fixGrade` 依估價中位數決定（葡萄酒 25／90、威士忌 70／200），提示詞裡有查證過的錨點價，要偶爾更新。認不出來回 unknown／0，介面不顯示。scan 約 5,100 in＋400 out ≈ US$0.0007。
 - 記錄欄位：`tier`、`official`、`refLow`、`refHigh`（美元）；等級與官方分級可手改，參考價唯讀。
+- 1.2 build 24 於 2026-12-18 上傳 TestFlight（Apple 處理中），尚未送審；模擬器五語截圖已檢查（--scrollgrade 捲到等級區塊）。
