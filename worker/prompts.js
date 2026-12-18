@@ -51,10 +51,13 @@ export const SCAN_SCHEMA = {
       required: LEVELS,
     },
     color: { type: 'string', enum: COLORS },
+    tier: { type: 'string', enum: ['entry', 'mid', 'high', 'unknown'] },
+    official: str,
+    price_low: { type: 'integer' }, price_high: { type: 'integer' },
     description: str,
     confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
   },
-  required: ['drink', 'name', 'producer', 'vintage', 'age', 'country', 'region', 'grape', 'style', 'cask', 'abv', 'aromas', 'structure', 'color', 'description', 'confidence'],
+  required: ['drink', 'name', 'producer', 'vintage', 'age', 'country', 'region', 'grape', 'style', 'cask', 'abv', 'aromas', 'structure', 'color', 'tier', 'official', 'price_low', 'price_high', 'description', 'confidence'],
 };
 
 export const scanSystem = (lang, drink) => `You read wine and whisky labels for a tasting-journal app.
@@ -66,6 +69,9 @@ The user photographed a bottle label${drink ? ` (they think it is ${drink})` : '
 - aromas: 4–6 ids describing the TYPICAL nose/palate of this wine or whisky style.
 - structure: the typical profile as integers 1–5 for every key (sweetness, acidity, tannin, body, alcohol, finish, fruit, smoke, spice). 1 = very low, 5 = very high. Use 3 when unsure.
 - color: the most likely color id (red wine: purple/ruby/garnet/tawny/brown; white wine: w_pale/w_lemon/w_gold/w_deepgold/w_amber; whisky: straw/gold/amber/copper/mahogany).
+- price_low, price_high: your estimate of the typical current retail price range of one standard bottle (700–750 ml) of this exact product, in whole US dollars. For old or rare vintages use today's market price, not the release price. Keep the range realistic (high at most about twice low). Checked US prices, late 2026: Yamazaki 12 = 175–190, Yamazaki 18 = 800, Lagavulin 16 = 95, Ardbeg 10 = 63, Macallan 12 Sherry Oak = 110, Château Lafite = 1020, Château d'Yquem = 355. Japanese whisky prices rose sharply since 2024, so do not use older figures. If you do not recognise the product and cannot place it by appellation or style, use 0 for both.
+- tier: the price level of this bottle within its own category. Red or white wine: entry = under about US$25, mid = about US$25–90, high = above. Whisky: entry = under about US$70, mid = about US$70–200, high = above. Must agree with price_low/price_high. "unknown" when both prices are 0.
+- official: the official classification or quality designation that applies to this exact bottle, in its original language, e.g. "Premier Cru (Médoc 1855)", "Grand Cru", "Gran Reserva", "DOCG", "Prädikatswein Kabinett", "Bottled-in-Bond". Only if it is printed on the label or well established for this producer; otherwise "". Never put critic scores, points or medals here, and never mention critic scores in any field unless they are printed on the label.
 - description: 2–3 short sentences in ${langName(lang)} on what this bottle is and how it typically tastes, plus one serving tip. Plain text, no markdown.
 - confidence: how sure you are about the identification.
 If the image is not a drink label, set drink "other", leave fields "" and say so briefly in description.${glossary(lang)}`;

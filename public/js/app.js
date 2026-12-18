@@ -177,6 +177,24 @@ export function aromaColor(id, drink) {
   return 'var(--gold)';
 }
 
+// ---- 等級與參考價（資料存美元，依語言換成當地幣別的大約數字） ----
+export function money(usd) {
+  const f = S.content.fx[getLang()] || S.content.fx.en, v = usd * f.rate;
+  const step = v < 100 ? 1 : 10 ** (Math.floor(Math.log10(v)) - 1);   // 取兩位有效數字
+  return f.sym + (Math.round(v / step) * step).toLocaleString('en-US');
+}
+export const priceRange = (a, b) => b ? ui('price_about', { a: money(a), b: money(b) }) : ui('price_up', { a: money(a) });
+export const tierBadge = t => `<span class="tier t-${t}">${esc(ui('tier_' + t))}</span>`;
+
+function gradeBlock(e) {
+  if (!e.tiers) return '';
+  return `<div class="card block"><h4>${esc(ui('grade_title'))}</h4>
+    <div class="tiers">${e.tiers.map(t => `<div class="tier-row">${tierBadge(t.id)}<div><b>${esc(priceRange(t.low, t.high))}</b><span>${esc(t.ex.join(' · '))}</span></div></div>`).join('')}</div>
+    <p class="fine">${esc(ui('price_note'))}</p></div>
+    ${e.ladders ? `<div class="card block"><h4>${esc(ui('ladder_title'))}</h4>${e.ladders.map(l => `<div class="ladder"><b>${esc(l.name)}</b><small>${esc(ui('ladder_hint'))}</small><ol>${l.steps.map((s, i) => `<li style="--k:${(i + 1) / l.steps.length}">${esc(s)}</li>`).join('')}</ol></div>`).join('')}</div>` : ''}
+    ${e.awards ? `<div class="card block"><h4>${esc(ui('award_title'))}</h4>${e.awards.map(a => `<div class="award"><em>${a.year}</em><div><b>${esc(a.name)}</b><span>${esc(a.org)}</span></div></div>`).join('')}</div>` : ''}`;
+}
+
 function viewEntry(el, r) {
   const id = r.id, e = S.content.entries[id];
   if (!e) { el.innerHTML = '<p class="pad">Not found</p>'; return; }
@@ -198,6 +216,7 @@ function viewEntry(el, r) {
     ${e.profile ? `<div class="card block"><h4 class="h-ico">${ico(IC.profile)}${esc(ui('profile'))}</h4>${bars(e.profile, d)}</div>` : ''}
     ${e.aromas ? `<div class="card block"><h4 class="h-ico">${ico(IC.aromas)}${esc(ui('typical_aromas'))}</h4><div class="chips">${e.aromas.map(a => `<span class="chip" style="--c:${aromaColor(a, d)}"><i class="dot"></i>${esc(aroma(a))}</span>`).join('')}</div></div>` : ''}
     ${(tx.notes || []).map((n, i) => `<h3 class="note-h ${e.noteIcons?.[i] ? 'has-ico' : ''}">${ico(e.noteIcons?.[i])}${esc(n.h)}</h3><p class="note-t">${esc(n.t)}</p>`).join('')}
+    ${gradeBlock(e)}
     ${tx.steps ? `<ol class="steps ${e.stepIcons ? 'with-ico' : ''}">${tx.steps.map((s, i) => `<li>${ico(e.stepIcons?.[i], 'step-ico')}<b>${esc(s.h)}</b><span>${esc(s.t)}</span></li>`).join('')}</ol>` : ''}
     ${tx.pairing ? `<div class="card block"><h4>${esc(ui('pairing'))}</h4><div style="display:flex;gap:12px;align-items:center">${ico(IC.pairing)}<span>${esc(tx.pairing)}</span></div></div>` : ''}
     ${tx.tip ? `<div class="tip with-ico">${ico(IC.tip)}<span>${esc(tx.tip)}</span></div>` : ''}
@@ -274,6 +293,7 @@ async function viewNote(el, r) {
     [ui('f_producer'), n.producer], [d !== 'whisky' ? ui('f_vintage') : ui('f_age'), d !== 'whisky' ? n.vintage : n.age],
     [ui('f_region'), [n.region, n.country].filter(Boolean).join(', ')], [d !== 'whisky' ? ui('f_grape') : ui('f_style'), d !== 'whisky' ? n.grape : n.style],
     [ui('f_cask'), d === 'whisky' ? n.cask : ''], [ui('f_abv'), n.abv ? n.abv + '%' : ''], [ui('f_price'), n.price],
+    [ui('f_tier'), n.tier ? ui('tier_' + n.tier) : ''], [ui('f_official'), n.official], [ui('f_ref'), n.refLow ? priceRange(n.refLow, n.refHigh) : ''],
     [ui('f_serve'), d === 'whisky' && n.serve ? ui('serve_' + n.serve) : ''],
   ].filter(([, v]) => v);
   const ctx = [[ICON.pin, n.place], [ICON.me, n.with], [ICON.food, n.food]].filter(([, v]) => v);
@@ -287,6 +307,7 @@ async function viewNote(el, r) {
       <div style="display:flex;align-items:center;gap:10px;margin-top:8px">${stars(n.rating || 0)}<b style="font:700 18px var(--serif)">${n.rating ? n.rating.toFixed(1) : esc(ui('rating_none'))}</b>${n.again ? `<span class="chip" style="padding:3px 9px;font-size:12px">${esc(ui('f_again'))} ${esc(ui('again_' + n.again))}</span>` : ''}</div>
     </div>
     ${meta.length ? `<div class="facts">${meta.map(([k, v]) => `<div class="card fact"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`).join('')}</div>` : ''}
+    ${n.refLow ? `<p class="fine pad">${esc(ui('ref_note'))}</p>` : ''}
     ${keys.some(k => st[k]) ? `<div class="card block"><h4>${esc(ui('step_structure'))}</h4>${radar(keys.map(k => ui('s_' + k)), keys.map(k => st[k] || 0))}
       <div class="bars" style="margin-top:6px">${keys.filter(k => st[k]).map(k => `<div class="bar"><span class="lbl">${esc(ui('s_' + k))}</span><span class="pips">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= st[k] ? 'on' : ''}"></i>`).join('')}</span><span class="val">${esc(ui(levelKey(k, d))[st[k] - 1] || '')}</span></div>`).join('')}</div></div>` : ''}
     ${color || n.aromas?.length ? `<div class="card block"><h4>${esc(ui('step_look'))} · ${esc(ui('step_aroma'))}</h4>

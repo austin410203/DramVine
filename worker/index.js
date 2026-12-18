@@ -105,7 +105,7 @@ async function scan(client, charge, body) {
   const media = /^iVBOR/.test(img) ? 'image/png' : /^UklGR/.test(img) ? 'image/webp' : 'image/jpeg';
   const msg = await client.messages.create({
     model: MODEL,
-    max_tokens: 1200,
+    max_tokens: 1300,
     thinking: { type: 'disabled' },
     output_config: { effort: 'low', format: { type: 'json_schema', schema: SCAN_SCHEMA } },
     system: scanSystem(body.lang, body.drink),
@@ -118,7 +118,17 @@ async function scan(client, charge, body) {
   if (msg.stop_reason === 'refusal') return json({ ok: false, error: 'refusal' }, 200);
   const text = msg.content.find(b => b.type === 'text')?.text;
   let data; try { data = JSON.parse(text); } catch { return json({ ok: false, error: 'bad_output' }, 502); }
+  fixGrade(data);
   return json({ ok: true, data, usage: msg.usage });
+}
+
+// 等級一律由估價中位數決定，避免模型給的等級和價格互相矛盾；門檻同 tools/add_grades.py 的大分類
+export function fixGrade(d) {
+  const lo = Math.round(d.price_low), hi = Math.round(d.price_high);
+  if (d.drink === 'other' || !(lo > 0) || !(hi >= lo)) { d.price_low = d.price_high = 0; d.tier = 'unknown'; return d; }
+  const mid = (lo + hi) / 2, [a, b] = d.drink === 'whisky' ? [70, 200] : [25, 90];
+  d.tier = mid < a ? 'entry' : mid < b ? 'mid' : 'high';
+  return d;
 }
 
 // ---- 品飲描述整理 ---------------------------------------------------------

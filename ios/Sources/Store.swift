@@ -28,10 +28,14 @@ struct Note: Codable, Identifiable, Equatable {
     var rating: Double = 0
     var again: String?
     var serve: String?
+    var tier: String?          // entry / mid / high
+    var official: String = ""  // 官方分級（Grand Cru、Gran Reserva…）
+    var refLow: Int?           // AI 估計的參考價（美元）
+    var refHigh: Int?
     var createdAt: Double
     var updatedAt: Double = 0
 
-    enum CodingKeys: String, CodingKey { case id, drink, date, name, producer, vintage, age, country, region, grape, style, cask, abv, price, place, with, food, notes, color, aromas, structure, rating, again, serve, createdAt, updatedAt }
+    enum CodingKeys: String, CodingKey { case id, drink, date, name, producer, vintage, age, country, region, grape, style, cask, abv, price, place, with, food, notes, color, aromas, structure, rating, again, serve, tier, official, refLow, refHigh, createdAt, updatedAt }
     init(id: String, drink: String, date: String, createdAt: Double) { self.id = id; self.drink = drink; self.date = date; self.createdAt = createdAt }
     // 寬鬆解碼：網頁版匯出的檔案欄位可能缺漏
     init(from d: Decoder) throws {
@@ -46,6 +50,8 @@ struct Note: Codable, Identifiable, Equatable {
         rating = (try? c.decode(Double.self, forKey: .rating)) ?? 0
         again = try? c.decode(String.self, forKey: .again)
         serve = try? c.decode(String.self, forKey: .serve)
+        tier = try? c.decode(String.self, forKey: .tier); official = s(.official)
+        refLow = try? c.decode(Int.self, forKey: .refLow); refHigh = try? c.decode(Int.self, forKey: .refHigh)
         createdAt = (try? c.decode(Double.self, forKey: .createdAt)) ?? Date().timeIntervalSince1970 * 1000
         updatedAt = (try? c.decode(Double.self, forKey: .updatedAt)) ?? createdAt
     }

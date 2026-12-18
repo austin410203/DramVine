@@ -582,6 +582,41 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 25,
+          "ex": [
+            "Casillero del Diablo",
+            "Columbia Crest"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 25,
+          "high": 90,
+          "ex": [
+            "Jordan",
+            "Montes Alpha"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 90,
+          "ex": [
+            "Stag's Leap Wine Cellars",
+            "Opus One"
+          ]
+        }
+      ],
+      "awards": [
+        {
+          "year": 1976,
+          "name": "Stag's Leap Wine Cellars Cabernet Sauvignon 1973",
+          "org": "No. 1 · Judgment of Paris"
+        }
       ]
     },
     "merlot": {
@@ -612,6 +647,34 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 25,
+          "ex": [
+            "Columbia Crest",
+            "Blackstone"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 25,
+          "high": 80,
+          "ex": [
+            "Duckhorn",
+            "Northstar"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 80,
+          "ex": [
+            "Masseto",
+            "Petrus"
+          ]
+        }
       ]
     },
     "pinot-noir": {
@@ -641,6 +704,45 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 12,
+          "high": 30,
+          "ex": [
+            "Louis Jadot Bourgogne",
+            "Cono Sur"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 30,
+          "high": 100,
+          "ex": [
+            "Gevrey-Chambertin Village",
+            "Felton Road"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 100,
+          "ex": [
+            "Vosne-Romanée Premier Cru",
+            "Chambertin Grand Cru"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "Bourgogne",
+          "steps": [
+            "Régionale",
+            "Village",
+            "Premier Cru",
+            "Grand Cru"
+          ]
+        }
       ]
     },
     "syrah": {
@@ -671,6 +773,34 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 25,
+          "ex": [
+            "Yellow Tail Shiraz",
+            "Penfolds Koonunga Hill"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 25,
+          "high": 90,
+          "ex": [
+            "Saint-Joseph",
+            "Cornas"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 90,
+          "ex": [
+            "Hermitage",
+            "Penfolds Grange"
+          ]
+        }
       ]
     },
     "grenache": {
@@ -702,6 +832,34 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 25,
+          "ex": [
+            "Côtes du Rhône",
+            "Campo de Borja"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 25,
+          "high": 80,
+          "ex": [
+            "Gigondas",
+            "Châteauneuf-du-Pape"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 80,
+          "ex": [
+            "Château Rayas",
+            "Álvaro Palacios L'Ermita"
+          ]
+        }
       ]
     },
     "tempranillo": {
@@ -731,6 +889,44 @@
       "noteIcons": [
         "nose",
         "laurel"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 25,
+          "ex": [
+            "Rioja Crianza",
+            "Campo Viejo"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 25,
+          "high": 90,
+          "ex": [
+            "Rioja Reserva",
+            "Ribera del Duero"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 90,
+          "ex": [
+            "Vega Sicilia Unico",
+            "Pingus"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "Rioja",
+          "steps": [
+            "Crianza",
+            "Reserva",
+            "Gran Reserva"
+          ]
+        }
       ]
     },
     "sangiovese": {
@@ -760,6 +956,44 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 25,
+          "ex": [
+            "Chianti",
+            "Morellino di Scansano"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 25,
+          "high": 70,
+          "ex": [
+            "Chianti Classico Riserva",
+            "Rosso di Montalcino"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 70,
+          "ex": [
+            "Brunello di Montalcino",
+            "Tignanello"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "Chianti Classico",
+          "steps": [
+            "Annata",
+            "Riserva",
+            "Gran Selezione"
+          ]
+        }
       ]
     },
     "nebbiolo": {
@@ -789,6 +1023,34 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 18,
+          "high": 35,
+          "ex": [
+            "Langhe Nebbiolo",
+            "Nebbiolo d'Alba"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 35,
+          "high": 100,
+          "ex": [
+            "Barbaresco",
+            "Barolo"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 100,
+          "ex": [
+            "Gaja Barbaresco",
+            "Giacomo Conterno Monfortino"
+          ]
+        }
       ]
     },
     "malbec": {
@@ -818,6 +1080,34 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 8,
+          "high": 22,
+          "ex": [
+            "Alamos",
+            "Trapiche"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 22,
+          "high": 70,
+          "ex": [
+            "Catena Alta",
+            "Achaval-Ferrer"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 70,
+          "ex": [
+            "Catena Zapata Adrianna",
+            "Viña Cobos"
+          ]
+        }
       ]
     },
     "zinfandel": {
@@ -847,6 +1137,34 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 22,
+          "ex": [
+            "Bogle Old Vine",
+            "Ravenswood"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 22,
+          "high": 60,
+          "ex": [
+            "Ridge Lytton Springs",
+            "Seghesio"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 60,
+          "ex": [
+            "Turley",
+            "Martinelli Jackass Hill"
+          ]
+        }
       ]
     },
     "cabernet-franc": {
@@ -877,6 +1195,34 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 12,
+          "high": 25,
+          "ex": [
+            "Chinon",
+            "Saumur-Champigny"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 25,
+          "high": 70,
+          "ex": [
+            "Bourgueil",
+            "Catherine & Pierre Breton"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 70,
+          "ex": [
+            "Clos Rougeard",
+            "Château Cheval Blanc"
+          ]
+        }
       ]
     },
     "gamay": {
@@ -905,6 +1251,44 @@
       "noteIcons": [
         "nose",
         "laurel"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 20,
+          "ex": [
+            "Beaujolais",
+            "Beaujolais-Villages"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 20,
+          "high": 45,
+          "ex": [
+            "Morgon",
+            "Fleurie"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 45,
+          "ex": [
+            "Marcel Lapierre Cuvée Marcel",
+            "Yvon Métras"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "Beaujolais",
+          "steps": [
+            "Beaujolais",
+            "Beaujolais-Villages",
+            "Crus du Beaujolais"
+          ]
+        }
       ]
     },
     "bordeaux": {
@@ -919,6 +1303,54 @@
       "noteIcons": [
         "map_pin",
         "laurel"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 12,
+          "high": 30,
+          "ex": [
+            "Mouton Cadet",
+            "Bordeaux Supérieur"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 30,
+          "high": 120,
+          "ex": [
+            "Cru Bourgeois",
+            "Saint-Émilion Grand Cru"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 120,
+          "ex": [
+            "Château Margaux",
+            "Château Lafite Rothschild"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "Médoc 1855",
+          "steps": [
+            "Cinquième Cru",
+            "Quatrième Cru",
+            "Troisième Cru",
+            "Deuxième Cru",
+            "Premier Cru"
+          ]
+        },
+        {
+          "name": "Saint-Émilion 2022",
+          "steps": [
+            "Grand Cru Classé",
+            "Premier Grand Cru Classé",
+            "Premier Grand Cru Classé A"
+          ]
+        }
       ]
     },
     "burgundy": {
@@ -932,6 +1364,45 @@
       "noteIcons": [
         "laurel",
         "chateau"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 18,
+          "high": 40,
+          "ex": [
+            "Bourgogne Pinot Noir",
+            "Bourgogne Hautes-Côtes"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 40,
+          "high": 130,
+          "ex": [
+            "Gevrey-Chambertin",
+            "Pommard"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 130,
+          "ex": [
+            "Chambertin Grand Cru",
+            "Romanée-Conti"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "Bourgogne",
+          "steps": [
+            "Régionale",
+            "Village",
+            "Premier Cru",
+            "Grand Cru"
+          ]
+        }
       ]
     },
     "rhone": {
@@ -945,6 +1416,44 @@
       "noteIcons": [
         "map_pin",
         "tulip_glass"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 25,
+          "ex": [
+            "Guigal Côtes du Rhône",
+            "Côtes du Rhône Villages"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 25,
+          "high": 90,
+          "ex": [
+            "Gigondas",
+            "Châteauneuf-du-Pape"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 90,
+          "ex": [
+            "Côte-Rôtie",
+            "Hermitage"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "Côtes du Rhône",
+          "steps": [
+            "Côtes du Rhône",
+            "Côtes du Rhône Villages",
+            "Crus"
+          ]
+        }
       ]
     },
     "rioja": {
@@ -958,6 +1467,44 @@
       "noteIcons": [
         "laurel",
         "tulip_glass"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 25,
+          "ex": [
+            "Campo Viejo",
+            "Crianza"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 25,
+          "high": 70,
+          "ex": [
+            "La Rioja Alta Viña Ardanza",
+            "Reserva"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 70,
+          "ex": [
+            "La Rioja Alta 904",
+            "CVNE Imperial Gran Reserva"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "Rioja",
+          "steps": [
+            "Crianza",
+            "Reserva",
+            "Gran Reserva"
+          ]
+        }
       ]
     },
     "tuscany": {
@@ -971,6 +1518,44 @@
       "noteIcons": [
         "map_pin",
         "laurel"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 28,
+          "ex": [
+            "Chianti",
+            "Rosso di Toscana"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 28,
+          "high": 90,
+          "ex": [
+            "Chianti Classico Riserva",
+            "Brunello di Montalcino"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 90,
+          "ex": [
+            "Sassicaia",
+            "Ornellaia"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "Chianti Classico",
+          "steps": [
+            "Annata",
+            "Riserva",
+            "Gran Selezione"
+          ]
+        }
       ]
     },
     "piedmont": {
@@ -983,6 +1568,34 @@
       "noteIcons": [
         "map_pin",
         "tulip_glass"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 12,
+          "high": 35,
+          "ex": [
+            "Barbera d'Asti",
+            "Langhe Nebbiolo"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 35,
+          "high": 100,
+          "ex": [
+            "Produttori del Barbaresco",
+            "Barolo"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 100,
+          "ex": [
+            "Gaja",
+            "Giacomo Conterno"
+          ]
+        }
       ]
     },
     "napa": {
@@ -997,6 +1610,46 @@
       "noteIcons": [
         "tulip_glass",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 20,
+          "high": 45,
+          "ex": [
+            "Robert Mondavi",
+            "Louis M. Martini"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 45,
+          "high": 120,
+          "ex": [
+            "Frog's Leap",
+            "Stag's Leap Artemis"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 120,
+          "ex": [
+            "Opus One",
+            "Screaming Eagle"
+          ]
+        }
+      ],
+      "awards": [
+        {
+          "year": 1976,
+          "name": "Stag's Leap Wine Cellars Cabernet Sauvignon 1973",
+          "org": "No. 1 · Judgment of Paris"
+        },
+        {
+          "year": 1976,
+          "name": "Chateau Montelena Chardonnay 1973",
+          "org": "No. 1 · Judgment of Paris"
+        }
       ]
     },
     "barossa": {
@@ -1010,6 +1663,34 @@
       "noteIcons": [
         "tulip_glass",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 25,
+          "ex": [
+            "Jacob's Creek",
+            "Peter Lehmann"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 25,
+          "high": 90,
+          "ex": [
+            "Torbreck The Struie",
+            "St Hallett Blackwell"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 90,
+          "ex": [
+            "Henschke Hill of Grace",
+            "Torbreck RunRig"
+          ]
+        }
       ]
     },
     "mendoza": {
@@ -1022,6 +1703,34 @@
       "noteIcons": [
         "map_pin",
         "sun"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 8,
+          "high": 22,
+          "ex": [
+            "Alamos",
+            "Trapiche"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 22,
+          "high": 70,
+          "ex": [
+            "Catena Alta",
+            "Zuccardi Q"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 70,
+          "ex": [
+            "Catena Zapata Adrianna",
+            "Zuccardi Finca Piedra Infinita"
+          ]
+        }
       ]
     },
     "chile": {
@@ -1035,6 +1744,34 @@
       "noteIcons": [
         "map_pin",
         "grapes"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 8,
+          "high": 20,
+          "ex": [
+            "Casillero del Diablo",
+            "Cono Sur"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 20,
+          "high": 70,
+          "ex": [
+            "Montes Alpha",
+            "Marques de Casa Concha"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 70,
+          "ex": [
+            "Don Melchor",
+            "Almaviva"
+          ]
+        }
       ]
     },
     "how-whisky-is-made": {
@@ -1122,6 +1859,51 @@
       "noteIcons": [
         "nose",
         "calendar"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 35,
+          "high": 70,
+          "ex": [
+            "Glenfiddich 12",
+            "Laphroaig 10"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 70,
+          "high": 200,
+          "ex": [
+            "Lagavulin 16",
+            "Macallan 12 Sherry Oak"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 200,
+          "ex": [
+            "Glenfiddich 21",
+            "Macallan 18 Sherry Oak"
+          ]
+        }
+      ],
+      "awards": [
+        {
+          "year": 2026,
+          "name": "Bowmore 21 Sherry Oak Cask",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        },
+        {
+          "year": 2025,
+          "name": "The GlenAllachie 12",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        },
+        {
+          "year": 2021,
+          "name": "The GlenAllachie 10 Cask Strength Batch 4",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        }
       ]
     },
     "blended-scotch": {
@@ -1150,6 +1932,34 @@
       "noteIcons": [
         "nose",
         "laurel"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 15,
+          "high": 40,
+          "ex": [
+            "Johnnie Walker Black Label",
+            "Chivas Regal 12"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 40,
+          "high": 130,
+          "ex": [
+            "Johnnie Walker Gold Label",
+            "Chivas Regal 18"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 130,
+          "ex": [
+            "Johnnie Walker Blue Label",
+            "Royal Salute 21"
+          ]
+        }
       ]
     },
     "bourbon": {
@@ -1178,6 +1988,34 @@
       "noteIcons": [
         "nose",
         "wine_label"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 18,
+          "high": 40,
+          "ex": [
+            "Buffalo Trace",
+            "Maker's Mark"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 40,
+          "high": 120,
+          "ex": [
+            "Woodford Reserve Double Oaked",
+            "Blanton's"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 120,
+          "ex": [
+            "Michter's 10",
+            "Pappy Van Winkle"
+          ]
+        }
       ]
     },
     "rye": {
@@ -1206,6 +2044,34 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 22,
+          "high": 40,
+          "ex": [
+            "Rittenhouse",
+            "Bulleit Rye"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 40,
+          "high": 120,
+          "ex": [
+            "Pikesville",
+            "WhistlePig 10"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 120,
+          "ex": [
+            "WhistlePig 15",
+            "Michter's 10 Rye"
+          ]
+        }
       ]
     },
     "irish": {
@@ -1234,6 +2100,41 @@
       "noteIcons": [
         "nose",
         "whisky_bottle"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 20,
+          "high": 45,
+          "ex": [
+            "Jameson",
+            "Bushmills Original"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 45,
+          "high": 130,
+          "ex": [
+            "Redbreast 12",
+            "Green Spot"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 130,
+          "ex": [
+            "Redbreast 21",
+            "Midleton Very Rare"
+          ]
+        }
+      ],
+      "awards": [
+        {
+          "year": 2019,
+          "name": "Teeling 24 Vintage Reserve",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        }
       ]
     },
     "japanese": {
@@ -1262,6 +2163,61 @@
       "noteIcons": [
         "nose",
         "highball"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 30,
+          "high": 80,
+          "ex": [
+            "Suntory Toki",
+            "Nikka From The Barrel"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 80,
+          "high": 250,
+          "ex": [
+            "Hibiki Japanese Harmony",
+            "Yamazaki 12"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 250,
+          "ex": [
+            "Yamazaki 18",
+            "Hibiki 21"
+          ]
+        }
+      ],
+      "awards": [
+        {
+          "year": 2020,
+          "name": "Hakushu 25",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        },
+        {
+          "year": 2018,
+          "name": "Hakushu 25",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        },
+        {
+          "year": 2012,
+          "name": "Yamazaki 25",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        },
+        {
+          "year": 2011,
+          "name": "Yamazaki 1984",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        },
+        {
+          "year": 2008,
+          "name": "Yoichi 1987",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        }
       ]
     },
     "taiwanese": {
@@ -1291,6 +2247,41 @@
       "noteIcons": [
         "nose",
         "oak_cask"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 50,
+          "high": 90,
+          "ex": [
+            "Kavalan Classic",
+            "Omar Bourbon Cask"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 90,
+          "high": 200,
+          "ex": [
+            "Kavalan Solist Ex-Bourbon",
+            "Omar Cask Strength"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 200,
+          "ex": [
+            "Kavalan Solist Vinho Barrique",
+            "Kavalan Solist Amontillado"
+          ]
+        }
+      ],
+      "awards": [
+        {
+          "year": 2015,
+          "name": "Kavalan Solist Vinho Barrique",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        }
       ]
     },
     "canadian": {
@@ -1319,6 +2310,34 @@
       "noteIcons": [
         "nose",
         "wine_label"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 12,
+          "high": 35,
+          "ex": [
+            "Canadian Club",
+            "Crown Royal"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 35,
+          "high": 90,
+          "ex": [
+            "Lot No. 40",
+            "Pike Creek"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 90,
+          "ex": [
+            "Crown Royal 18",
+            "Canadian Club 40"
+          ]
+        }
       ]
     },
     "speyside": {
@@ -1347,6 +2366,51 @@
       "noteIcons": [
         "nose",
         "pot_still"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 35,
+          "high": 70,
+          "ex": [
+            "Glenfiddich 12",
+            "The Glenlivet 12"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 70,
+          "high": 200,
+          "ex": [
+            "Macallan 12 Sherry Oak",
+            "Aberlour A'bunadh"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 200,
+          "ex": [
+            "Macallan 18",
+            "Glenfarclas 25"
+          ]
+        }
+      ],
+      "awards": [
+        {
+          "year": 2025,
+          "name": "The GlenAllachie 12",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        },
+        {
+          "year": 2021,
+          "name": "The GlenAllachie 10 Cask Strength Batch 4",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        },
+        {
+          "year": 2017,
+          "name": "Craigellachie 31",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        }
       ]
     },
     "highlands": {
@@ -1374,6 +2438,41 @@
       "noteIcons": [
         "nose",
         "pot_still"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 35,
+          "high": 70,
+          "ex": [
+            "Glenmorangie Original",
+            "Old Pulteney 12"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 70,
+          "high": 200,
+          "ex": [
+            "Dalmore 15",
+            "Oban 14"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 200,
+          "ex": [
+            "Dalmore 18",
+            "Glendronach 21"
+          ]
+        }
+      ],
+      "awards": [
+        {
+          "year": 2016,
+          "name": "Old Pulteney Vintage 1989",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        }
       ]
     },
     "islay": {
@@ -1402,6 +2501,51 @@
       "noteIcons": [
         "nose",
         "pot_still"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 45,
+          "high": 75,
+          "ex": [
+            "Laphroaig 10",
+            "Ardbeg 10"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 75,
+          "high": 200,
+          "ex": [
+            "Lagavulin 16",
+            "Ardbeg Corryvreckan"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 200,
+          "ex": [
+            "Bowmore 21",
+            "Laphroaig 25"
+          ]
+        }
+      ],
+      "awards": [
+        {
+          "year": 2026,
+          "name": "Bowmore 21 Sherry Oak Cask",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        },
+        {
+          "year": 2013,
+          "name": "Ardbeg Galileo",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        },
+        {
+          "year": 2010,
+          "name": "Ardbeg Corryvreckan",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        }
       ]
     },
     "lowlands": {
@@ -1428,6 +2572,34 @@
       "noteIcons": [
         "nose",
         "pot_still"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 35,
+          "high": 65,
+          "ex": [
+            "Auchentoshan American Oak",
+            "Glenkinchie 12"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 65,
+          "high": 180,
+          "ex": [
+            "Auchentoshan Three Wood",
+            "Bladnoch 14"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 180,
+          "ex": [
+            "Auchentoshan 21",
+            "Rosebank"
+          ]
+        }
       ]
     },
     "campbeltown": {
@@ -1455,6 +2627,34 @@
       "noteIcons": [
         "nose",
         "pot_still"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 50,
+          "high": 80,
+          "ex": [
+            "Glen Scotia Double Cask",
+            "Kilkerran 12"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 80,
+          "high": 220,
+          "ex": [
+            "Springbank 10",
+            "Springbank 15"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 220,
+          "ex": [
+            "Springbank 18",
+            "Springbank 21"
+          ]
+        }
       ]
     },
     "islands": {
@@ -1482,6 +2682,46 @@
       "noteIcons": [
         "nose",
         "pot_still"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 40,
+          "high": 80,
+          "ex": [
+            "Talisker 10",
+            "Highland Park 12"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 80,
+          "high": 220,
+          "ex": [
+            "Talisker Distillers Edition",
+            "Highland Park 15"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 220,
+          "ex": [
+            "Talisker 18",
+            "Highland Park 21"
+          ]
+        }
+      ],
+      "awards": [
+        {
+          "year": 2009,
+          "name": "Highland Park 21",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        },
+        {
+          "year": 2007,
+          "name": "Talisker 18",
+          "org": "World's Best Single Malt · World Whiskies Awards"
+        }
       ]
     },
     "ex-bourbon": {
@@ -1659,6 +2899,52 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 25,
+          "ex": [
+            "Mâcon-Villages",
+            "Kendall-Jackson"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 25,
+          "high": 90,
+          "ex": [
+            "Chablis Premier Cru",
+            "Chateau Montelena"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 90,
+          "ex": [
+            "Meursault Premier Cru",
+            "Montrachet Grand Cru"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "Bourgogne",
+          "steps": [
+            "Régionale",
+            "Village",
+            "Premier Cru",
+            "Grand Cru"
+          ]
+        }
+      ],
+      "awards": [
+        {
+          "year": 1976,
+          "name": "Chateau Montelena Chardonnay 1973",
+          "org": "No. 1 · Judgment of Paris"
+        }
       ]
     },
     "sauvignon-blanc": {
@@ -1687,6 +2973,34 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 22,
+          "ex": [
+            "Kim Crawford",
+            "Villa Maria"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 22,
+          "high": 60,
+          "ex": [
+            "Cloudy Bay",
+            "Sancerre"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 60,
+          "ex": [
+            "Didier Dagueneau",
+            "Château Haut-Brion Blanc"
+          ]
+        }
       ]
     },
     "riesling": {
@@ -1717,6 +3031,55 @@
       "noteIcons": [
         "nose",
         "laurel"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 25,
+          "ex": [
+            "Dr. Loosen Dr. L",
+            "Chateau Ste. Michelle"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 25,
+          "high": 80,
+          "ex": [
+            "Joh. Jos. Prüm Kabinett",
+            "Alsace Grand Cru"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 80,
+          "ex": [
+            "Trimbach Clos Ste. Hune",
+            "Egon Müller Scharzhofberger"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "VDP",
+          "steps": [
+            "Gutswein",
+            "Ortswein",
+            "Erste Lage",
+            "Große Lage"
+          ]
+        },
+        {
+          "name": "Prädikatswein",
+          "steps": [
+            "Kabinett",
+            "Spätlese",
+            "Auslese",
+            "Beerenauslese",
+            "Trockenbeerenauslese"
+          ]
+        }
       ]
     },
     "pinot-grigio": {
@@ -1744,6 +3107,34 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 8,
+          "high": 18,
+          "ex": [
+            "Cavit",
+            "Ecco Domani"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 18,
+          "high": 40,
+          "ex": [
+            "Santa Margherita",
+            "Alsace Pinot Gris"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 40,
+          "ex": [
+            "Jermann",
+            "Zind-Humbrecht Grand Cru"
+          ]
+        }
       ]
     },
     "chenin-blanc": {
@@ -1772,6 +3163,34 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 22,
+          "ex": [
+            "Ken Forrester Petit",
+            "Vouvray"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 22,
+          "high": 60,
+          "ex": [
+            "Savennières",
+            "Domaine Huet"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 60,
+          "ex": [
+            "Nicolas Joly Coulée de Serrant",
+            "Clos Rougeard Brézé"
+          ]
+        }
       ]
     },
     "gewurztraminer": {
@@ -1799,6 +3218,34 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 12,
+          "high": 25,
+          "ex": [
+            "Hugel",
+            "Alsace AOC"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 25,
+          "high": 60,
+          "ex": [
+            "Alsace Grand Cru",
+            "Cantina Tramin Nussbaumer"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 60,
+          "ex": [
+            "Vendanges Tardives",
+            "Sélection de Grains Nobles"
+          ]
+        }
       ]
     },
     "viognier": {
@@ -1826,6 +3273,34 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 25,
+          "ex": [
+            "Yalumba Y Series",
+            "Pays d'Oc"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 25,
+          "high": 70,
+          "ex": [
+            "Yalumba The Virgilius",
+            "Condrieu"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 70,
+          "ex": [
+            "Guigal La Doriane",
+            "Château-Grillet"
+          ]
+        }
       ]
     },
     "semillon": {
@@ -1854,6 +3329,44 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 25,
+          "ex": [
+            "Bordeaux Blanc",
+            "Peter Lehmann"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 25,
+          "high": 70,
+          "ex": [
+            "Tyrrell's Vat 1",
+            "Pessac-Léognan Blanc"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 70,
+          "ex": [
+            "Château Climens",
+            "Château d'Yquem"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "Sauternes & Barsac 1855",
+          "steps": [
+            "Deuxième Cru",
+            "Premier Cru",
+            "Premier Cru Supérieur"
+          ]
+        }
       ]
     },
     "albarino": {
@@ -1881,6 +3394,34 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 12,
+          "high": 22,
+          "ex": [
+            "Burgáns",
+            "Martín Códax"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 22,
+          "high": 45,
+          "ex": [
+            "Pazo Señorans",
+            "Do Ferreiro"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 45,
+          "ex": [
+            "Do Ferreiro Cepas Vellas",
+            "Pazo Señorans Selección de Añada"
+          ]
+        }
       ]
     },
     "gruner-veltliner": {
@@ -1908,6 +3449,44 @@
       "noteIcons": [
         "nose",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 22,
+          "ex": [
+            "Grüner Veltliner Steinfeder",
+            "Laurenz V."
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 22,
+          "high": 50,
+          "ex": [
+            "Federspiel",
+            "Schloss Gobelsburg"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 50,
+          "ex": [
+            "Smaragd",
+            "F.X. Pichler"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "Vinea Wachau",
+          "steps": [
+            "Steinfeder",
+            "Federspiel",
+            "Smaragd"
+          ]
+        }
       ]
     },
     "chablis": {
@@ -1921,6 +3500,45 @@
       "noteIcons": [
         "laurel",
         "tulip_glass"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 18,
+          "high": 35,
+          "ex": [
+            "Petit Chablis",
+            "Chablis"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 35,
+          "high": 90,
+          "ex": [
+            "Chablis Premier Cru",
+            "William Fèvre"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 90,
+          "ex": [
+            "Chablis Grand Cru",
+            "Raveneau"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "Chablis",
+          "steps": [
+            "Petit Chablis",
+            "Chablis",
+            "Chablis Premier Cru",
+            "Chablis Grand Cru"
+          ]
+        }
       ]
     },
     "loire": {
@@ -1934,6 +3552,34 @@
       "noteIcons": [
         "map_pin",
         "tulip_glass"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 25,
+          "ex": [
+            "Muscadet",
+            "Touraine Sauvignon"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 25,
+          "high": 70,
+          "ex": [
+            "Sancerre",
+            "Pouilly-Fumé"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 70,
+          "ex": [
+            "Didier Dagueneau Silex",
+            "Clos Rougeard"
+          ]
+        }
       ]
     },
     "mosel": {
@@ -1946,6 +3592,55 @@
       "noteIcons": [
         "tulip_glass",
         "chateau"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 12,
+          "high": 28,
+          "ex": [
+            "Dr. Loosen",
+            "Gutsriesling"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 28,
+          "high": 90,
+          "ex": [
+            "Joh. Jos. Prüm Spätlese",
+            "Große Lage GG"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 90,
+          "ex": [
+            "Egon Müller Scharzhofberger",
+            "Trockenbeerenauslese"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "VDP",
+          "steps": [
+            "Gutswein",
+            "Ortswein",
+            "Erste Lage",
+            "Große Lage"
+          ]
+        },
+        {
+          "name": "Prädikatswein",
+          "steps": [
+            "Kabinett",
+            "Spätlese",
+            "Auslese",
+            "Beerenauslese",
+            "Trockenbeerenauslese"
+          ]
+        }
       ]
     },
     "alsace": {
@@ -1960,6 +3655,43 @@
       "noteIcons": [
         "grapes",
         "laurel"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 12,
+          "high": 28,
+          "ex": [
+            "Trimbach",
+            "Hugel Classic"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 28,
+          "high": 80,
+          "ex": [
+            "Alsace Grand Cru",
+            "Zind-Humbrecht"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 80,
+          "ex": [
+            "Trimbach Clos Ste. Hune",
+            "Sélection de Grains Nobles"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "Alsace",
+          "steps": [
+            "Alsace",
+            "Alsace Grand Cru"
+          ]
+        }
       ]
     },
     "marlborough": {
@@ -1972,6 +3704,34 @@
       "noteIcons": [
         "tulip_glass",
         "grapes"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 10,
+          "high": 20,
+          "ex": [
+            "Kim Crawford",
+            "Villa Maria"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 20,
+          "high": 45,
+          "ex": [
+            "Cloudy Bay",
+            "Greywacke"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 45,
+          "ex": [
+            "Cloudy Bay Te Koko",
+            "Dog Point Section 94"
+          ]
+        }
       ]
     },
     "rias-baixas": {
@@ -1984,6 +3744,34 @@
       "noteIcons": [
         "tulip_glass",
         "map_pin"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 12,
+          "high": 22,
+          "ex": [
+            "Martín Códax",
+            "Burgáns"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 22,
+          "high": 45,
+          "ex": [
+            "Pazo Señorans",
+            "Do Ferreiro"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 45,
+          "ex": [
+            "Do Ferreiro Cepas Vellas",
+            "Zárate El Palomar"
+          ]
+        }
       ]
     },
     "wachau": {
@@ -1997,6 +3785,44 @@
       "noteIcons": [
         "laurel",
         "grapes"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 15,
+          "high": 28,
+          "ex": [
+            "Steinfeder",
+            "Domäne Wachau"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 28,
+          "high": 60,
+          "ex": [
+            "Federspiel",
+            "Domäne Wachau Smaragd"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 60,
+          "ex": [
+            "F.X. Pichler",
+            "Prager Smaragd"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "Vinea Wachau",
+          "steps": [
+            "Steinfeder",
+            "Federspiel",
+            "Smaragd"
+          ]
+        }
       ]
     },
     "sauternes": {
@@ -2011,6 +3837,44 @@
       "noteIcons": [
         "tulip_glass",
         "laurel"
+      ],
+      "tiers": [
+        {
+          "id": "entry",
+          "low": 20,
+          "high": 45,
+          "ex": [
+            "Sauternes AOC",
+            "Barsac"
+          ]
+        },
+        {
+          "id": "mid",
+          "low": 45,
+          "high": 120,
+          "ex": [
+            "Château Guiraud",
+            "Château Suduiraut"
+          ]
+        },
+        {
+          "id": "high",
+          "low": 120,
+          "ex": [
+            "Château Climens",
+            "Château d'Yquem"
+          ]
+        }
+      ],
+      "ladders": [
+        {
+          "name": "Sauternes & Barsac 1855",
+          "steps": [
+            "Deuxième Cru",
+            "Premier Cru",
+            "Premier Cru Supérieur"
+          ]
+        }
       ]
     }
   },
@@ -2035,5 +3899,27 @@
     "w_step_structure": "balance",
     "wh_step_look": "tulip_glass",
     "wh_step_basic": "wine_label"
+  },
+  "fx": {
+    "zh": {
+      "sym": "NT$",
+      "rate": 32
+    },
+    "en": {
+      "sym": "US$",
+      "rate": 1
+    },
+    "ja": {
+      "sym": "¥",
+      "rate": 155
+    },
+    "ko": {
+      "sym": "₩",
+      "rate": 1450
+    },
+    "es": {
+      "sym": "US$",
+      "rate": 1
+    }
   }
 }

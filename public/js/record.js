@@ -1,13 +1,13 @@
 // 新增／編輯品飲記錄：拍照 → AI 辨識酒標 → 外觀、香氣、口感拉桿、總評、情境、筆記
-import { S, LS, seg, bindSeg, levelKey, aromaColor } from './app.js';
+import { S, LS, seg, bindSeg, levelKey, aromaColor, priceRange } from './app.js';
 import { ui, aroma, entry, country } from './i18n.js';
 import { getNote, putNote, newId, loadImage, resize, blobToBase64 } from './db.js';
 import { esc, $, $$, ICON, stars, toast, todayISO, ico } from './ui.js';
 import { scanLabel, writeNote, aiErrorText, report } from './api.js';
 
 const TEXT_FIELDS = {
-  wine: [['name', 'f_name', 'full'], ['producer', 'f_producer', 'full'], ['vintage', 'f_vintage', '', 'numeric'], ['abv', 'f_abv', '', 'decimal'], ['country', 'f_country'], ['region', 'f_region'], ['grape', 'f_grape', 'full'], ['price', 'f_price', 'full']],
-  whisky: [['name', 'f_name', 'full'], ['producer', 'f_producer', 'full'], ['age', 'f_age', '', 'numeric'], ['abv', 'f_abv', '', 'decimal'], ['country', 'f_country'], ['region', 'f_region'], ['style', 'f_style'], ['cask', 'f_cask'], ['price', 'f_price', 'full']],
+  wine: [['name', 'f_name', 'full'], ['producer', 'f_producer', 'full'], ['vintage', 'f_vintage', '', 'numeric'], ['abv', 'f_abv', '', 'decimal'], ['country', 'f_country'], ['region', 'f_region'], ['grape', 'f_grape', 'full'], ['official', 'f_official', 'full'], ['price', 'f_price', 'full']],
+  whisky: [['name', 'f_name', 'full'], ['producer', 'f_producer', 'full'], ['age', 'f_age', '', 'numeric'], ['abv', 'f_abv', '', 'decimal'], ['country', 'f_country'], ['region', 'f_region'], ['style', 'f_style'], ['cask', 'f_cask'], ['official', 'f_official', 'full'], ['price', 'f_price', 'full']],
 };
 
 TEXT_FIELDS.white = TEXT_FIELDS.wine;
@@ -44,7 +44,7 @@ export async function openRecord({ id, from, drink, onClose }) {
       <div class="pad" style="display:flex;justify-content:center;margin-bottom:12px">${seg([['wine', ui('wine')], ['white', ui('white')], ['whisky', ui('whisky')]], d, 'three')}</div>
       ${photoBlock()}
       <div class="ai-slot"></div>
-      ${card(1, 'step_basic', '', `<div class="fgrid">${TEXT_FIELDS[d].map(([k, l, cls, im]) => field(k, l, cls, im)).join('')}</div>`)}
+      ${card(1, 'step_basic', '', `<div class="fgrid">${TEXT_FIELDS[d].map(([k, l, cls, im]) => field(k, l, cls, im)).join('')}</div>${gradeFields()}`)}
       ${card(2, 'step_look', `help_look_${d}`, `<div class="swatches">${S.content.colors[d].map(c => `<button class="swatch" data-color="${c.id}" aria-pressed="${N.color === c.id}"><i style="--sw:${c.hex}"></i>${esc(ui('c_' + c.id))}</button>`).join('')}</div>`)}
       ${card(3, 'step_aroma', `help_aroma_${d}`, S.content.aromaGroups[d].map(g => `<div class="agroup"><div class="gh"><i style="--c:${g.color}"></i>${esc(ui('g_' + g.id))}</div><div class="chips">${g.items.map(a => chip(a, g.color)).join('')}</div></div>`).join('') + extraAromas(d), `<span class="asel"></span>`)}
       ${card(4, 'step_structure', `help_structure_${d}`, S.content.structure[d].map(k => slider(k, d)).join(''))}
@@ -63,6 +63,7 @@ export async function openRecord({ id, from, drink, onClose }) {
     bindSeg(body, (v, sg) => {
       if (sg.classList.contains('again')) N.again = v;
       else if (sg.classList.contains('serve')) N.serve = v;
+      else if (sg.classList.contains('tierseg')) { N.tier = v; delete N.ai.tier; }
       else if (v !== N.drink) { N.drink = v; N.color = S.content.colors[v].some(c => c.id === N.color) ? N.color : undefined; document.documentElement.dataset.drink = v; render(); }
       saveDraft();
     });
@@ -73,6 +74,9 @@ export async function openRecord({ id, from, drink, onClose }) {
 
   const card = (n, title, help, inner, extra = '') => `<div class="card fcard"><div class="fcard-h"><span class="n-ico">${ico(S.content.icons[({ whisky: 'w_', white: 'wh_' }[N.drink] || '') + title] || S.content.icons[title])}<span class="n">${n}</span></span><h3>${esc(ui(title))}</h3>${extra}${help ? `<button class="help" data-help="${help}">${ICON.help}${esc(ui('help'))}</button>` : ''}</div><div class="helpbox hidden" data-helpbox="${help}">${help ? esc(ui(help)) : ''}</div>${inner}</div>`;
   const field = (k, l, cls = '', im = '') => `<label class="field ${cls} ${N.ai[k] ? 'ai' : ''}"><span>${esc(ui(l))}${N.ai[k] ? `<em>${esc(ui('ai_filled'))}</em>` : ''}</span><input data-f="${k}" value="${esc(N[k] || '')}" ${im ? `inputmode="${im}"` : ''} autocomplete="off"></label>`;
+  const gradeFields = () => `<div class="grade-f"><span>${esc(ui('f_tier'))}${N.ai.tier ? `<em>${esc(ui('ai_filled'))}</em>` : ''}</span>
+    ${seg(['entry', 'mid', 'high'].map(t => [t, ui('tier_' + t)]), N.tier || '', 'small tierseg')}
+    ${N.refLow ? `<div class="refp"><span>${esc(ui('f_ref'))}</span><b>${esc(priceRange(N.refLow, N.refHigh))}</b><small>${esc(ui('ref_note'))}</small></div>` : ''}</div>`;
   const chip = (a, c) => `<button class="chip ${N.ai.aromas?.includes(a) ? 'ai' : ''}" style="--c:${c}" data-aroma="${a}" aria-pressed="${N.aromas.includes(a)}"><i class="dot"></i>${esc(aroma(a))}</button>`;
   // AI 選到但不在本類清單內的香氣，也要能顯示與取消
   const extraAromas = d => {
@@ -181,11 +185,14 @@ export async function openRecord({ id, from, drink, onClose }) {
 
   function applyScan(r, demo) {
     if (['wine', 'white', 'whisky'].includes(r.drink)) { N.drink = r.drink; document.documentElement.dataset.drink = r.drink; }
-    const map = { name: r.name, producer: r.producer, vintage: r.vintage, age: r.age, country: r.country, region: r.region, grape: r.grape, style: r.style, cask: r.cask, abv: r.abv };
+    const map = { name: r.name, producer: r.producer, vintage: r.vintage, age: r.age, country: r.country, region: r.region, grape: r.grape, style: r.style, cask: r.cask, abv: r.abv, official: r.official };
     for (const [k, v] of Object.entries(map)) {
       if (!v) continue;
       if (!N[k] || N.ai[k]) { N[k] = v; N.ai[k] = true; }
     }
+    const lo = Math.round(+r.price_low || 0), hi = Math.round(+r.price_high || 0);
+    if (lo > 0 && hi >= lo) { N.refLow = lo; N.refHigh = hi; } else { delete N.refLow; delete N.refHigh; }
+    if (['entry', 'mid', 'high'].includes(r.tier) && (!N.tier || N.ai.tier)) { N.tier = r.tier; N.ai.tier = true; }
     const allowed = new Set(Object.values(S.content.aromaGroups).flatMap(gs => gs.flatMap(g => g.items)));
     const ai = (r.aromas || []).filter(a => allowed.has(a)).slice(0, 8);
     N.ai.aromas = ai;

@@ -18,8 +18,9 @@ enum API {
         var drink = "", name = "", producer = "", vintage = "", age = "", country = "", region = "", grape = "", style = "", cask = "", abv = ""
         var aromas: [String] = []
         var structure: [String: Int] = [:]
-        var color = "", description = "", confidence = ""
-        enum K: String, CodingKey { case drink, name, producer, vintage, age, country, region, grape, style, cask, abv, aromas, structure, color, description, confidence }
+        var color = "", description = "", confidence = "", tier = "", official = ""
+        var priceLow = 0, priceHigh = 0
+        enum K: String, CodingKey { case drink, name, producer, vintage, age, country, region, grape, style, cask, abv, aromas, structure, color, description, confidence, tier, official; case priceLow = "price_low"; case priceHigh = "price_high" }
         init(from d: Decoder) throws {
             let c = try d.container(keyedBy: K.self)
             func s(_ k: K) -> String { (try? c.decode(String.self, forKey: k)) ?? "" }
@@ -28,6 +29,8 @@ enum API {
             aromas = (try? c.decode([String].self, forKey: .aromas)) ?? []
             structure = (try? c.decode([String: Int].self, forKey: .structure)) ?? [:]
             color = s(.color); description = s(.description); confidence = s(.confidence)
+            tier = s(.tier); official = s(.official)
+            priceLow = (try? c.decode(Int.self, forKey: .priceLow)) ?? 0; priceHigh = (try? c.decode(Int.self, forKey: .priceHigh)) ?? 0
         }
     }
 

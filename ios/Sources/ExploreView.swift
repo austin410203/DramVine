@@ -187,6 +187,7 @@ struct EntryView: View {
                     }.padding(.horizontal, 22).padding(.top, 22)
                     Text(n.t).font(.system(size: 15)).foregroundStyle(Theme.ink2).lineSpacing(6).padding(.horizontal, 22).padding(.top, 8)
                 }
+                GradeBlocks(e: e)
                 if let steps = t.steps {
                     VStack(spacing: 10) {
                         ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
@@ -254,6 +255,77 @@ struct EntryView: View {
         .ignoresSafeArea(edges: .top)
         .toolbarBackground(.hidden, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+// ───────────────────────── 等級與參考價 ─────────────────────────
+struct TierBadge: View {
+    let id: String
+    let drink: String
+    var body: some View {
+        let high = id == "high"
+        Text(Lib.shared.ui("tier_\(id)")).font(.system(size: 12, weight: .bold)).lineLimit(1)
+            .foregroundStyle(high ? Color.white : Theme.ink)
+            .padding(.horizontal, 10).padding(.vertical, 5).frame(minWidth: 64)
+            .background(high ? Theme.accent(drink) : id == "mid" ? Theme.gold.opacity(0.22) : Color.clear, in: Capsule())
+            .overlay(Capsule().stroke(high ? Color.clear : Theme.gold))
+    }
+}
+
+/// 條目頁：三級價位與代表酒款、官方分級、公開得獎紀錄
+struct GradeBlocks: View {
+    let e: EntryDef
+    @EnvironmentObject var lib: Lib
+    var body: some View {
+        if let tiers = e.tiers {
+            Block(title: lib.ui("grade_title"), icon: nil) {
+                ForEach(tiers) { t in
+                    HStack(spacing: 12) {
+                        TierBadge(id: t.id, drink: e.drink)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(lib.priceRange(t.low, t.high)).font(.serif(16))
+                            Text(t.ex.joined(separator: " · ")).font(.system(size: 13)).foregroundStyle(Theme.ink3).fixedSize(horizontal: false, vertical: true)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                }
+                Text(lib.ui("price_note")).font(.system(size: 12)).foregroundStyle(Theme.ink3).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        if let ladders = e.ladders {
+            Block(title: lib.ui("ladder_title"), icon: nil) {
+                ForEach(ladders.indices, id: \.self) { i in ladder(ladders[i]) }
+            }
+        }
+        if let awards = e.awards {
+            Block(title: lib.ui("award_title"), icon: nil) {
+                ForEach(awards.indices, id: \.self) { i in
+                    HStack(alignment: .top, spacing: 12) {
+                        Text(String(awards[i].year)).font(.system(size: 15, weight: .bold, design: .serif)).foregroundStyle(Theme.gold)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(awards[i].name).font(.system(size: 14.5, weight: .semibold))
+                            Text(awards[i].org).font(.system(size: 12)).foregroundStyle(Theme.ink3)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                }
+            }
+        }
+    }
+    private func ladder(_ l: LadderDef) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                Text(l.name).font(.serif(15))
+                Text(lib.ui("ladder_hint")).font(.system(size: 12)).foregroundStyle(Theme.ink3)
+            }
+            ForEach(l.steps.indices, id: \.self) { i in
+                let k = Double(i + 1) / Double(l.steps.count)
+                Text(l.steps[i]).font(.system(size: 13.5)).padding(.horizontal, 12).padding(.vertical, 7)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Theme.gold.opacity(0.1 + 0.28 * k), in: RoundedRectangle(cornerRadius: 9))
+                    .padding(.trailing, CGFloat((1 - k) * 130))
+            }
+        }
     }
 }
 

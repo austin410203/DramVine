@@ -227,12 +227,13 @@ SHOTS = {'zh-Hant': 'zh', 'en-US': 'en', 'ja': 'ja', 'ko': 'ko', 'es-ES': 'es', 
 anchor = {'zh-Hant': 'zh', 'en-US': 'en', 'ja': 'ja', 'ko': 'ko', 'es-ES': 'es', 'es-MX': 'es'}
 LIMITS = {'name': 30, 'subtitle': 30, 'keywords': 100, 'promotionalText': 170, 'description': 4000}
 ok = True
-WHATS = {   # 1.1 新功能說明（新版本必填）
-    'zh-Hant': '・新增 Pro 年訂閱，比月訂閱省約三成\n・免費版在圖鑑與手帳頁底部加入一條小廣告，訂閱 Pro 就沒有廣告\n・小幅修正與改善',
-    'en-US': '• New Pro yearly plan, about 30% less than monthly\n• The free version now shows one small banner ad on the Guide and Journal screens; Pro has no ads\n• Small fixes and improvements',
-    'ja': '・Pro 年額プランを追加（月額より約 3 割お得）\n・無料版は図鑑と手帳の画面下に小さなバナー広告を表示（Pro は広告なし）\n・細かな修正と改善',
-    'ko': '・Pro 연간 플랜 추가(월간보다 약 30% 절약)\n・무료 버전은 도감과 노트 화면 아래에 작은 배너 광고 표시(Pro는 광고 없음)\n・작은 수정과 개선',
-    'es-ES': '• Nuevo plan anual de Pro, un 30% más barato que el mensual\n• La versión gratuita muestra un pequeño banner en la guía y el cuaderno; Pro no tiene anuncios\n• Pequeñas mejoras y correcciones',
+WHATS = {   # 1.2 新功能說明（新版本必填）
+ 'zh-Hant': '圖鑑每個品種、產區和威士忌類型都加上入門、中階、高級三級的參考價和代表酒款，也能看官方分級制度與公開得獎紀錄。拍酒標時，AI 會一併估計這支酒的等級和參考價。',
+ 'en-US': 'Every grape, region and whisky style in the guide now shows typical prices and example bottles at three levels, plus official classifications and award winners. Label scans also estimate the bottle\'s level and typical price.',
+ 'ja': '図鑑の品種、産地、ウイスキーの種類に、入門・中級・高級の参考価格と代表的な銘柄を追加しました。公式の格付けと受賞歴も見られます。ラベルを読み取ると、AI がランクと参考価格も推定します。',
+ 'ko': '도감의 품종, 산지, 위스키 종류마다 입문·중급·고급 참고 가격과 대표 제품을 추가했어요. 공식 등급과 수상 기록도 볼 수 있어요. 라벨을 찍으면 AI가 등급과 참고 가격도 추정해요.',
+ 'es-ES': 'Cada uva, región y tipo de whisky de la guía muestra ahora precios orientativos y botellas de ejemplo en tres niveles, además de clasificaciones oficiales y premios. Al leer una etiqueta, la IA también estima el nivel y el precio.',
+ 'es-MX': 'Cada uva, región y tipo de whisky de la guía muestra ahora precios orientativos y botellas de ejemplo en tres niveles, además de clasificaciones oficiales y premios. Al leer una etiqueta, la IA también estima el nivel y el precio.',
 }
 WHATS['es-MX'] = WHATS['es-ES']
 for loc, d in L.items():
@@ -248,7 +249,7 @@ for loc, d in L.items():
     print(loc, {k: len(d[k]) for k in LIMITS})
 
 meta = {
-    'version': '1.1',
+    'version': '1.2',
     'copyright': '2026 Empty Office',
     'primaryCategory': 'FOOD_AND_DRINK',
     'secondaryCategory': 'REFERENCE',

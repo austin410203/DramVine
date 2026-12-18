@@ -53,3 +53,10 @@
 - `public/app-ads.txt` 由 Worker 提供；隱私權政策已加廣告段落。
 - Gotcha：封存用 CODE_SIGNING_ALLOWED=NO 時，SPM 內嵌的 GoogleMobileAds／UMP 框架保留 Google 原簽名，匯出不會重簽 → 上傳 Invalid Signature。ios.yml 在 Archive 後先 `codesign --remove-signature` 那些框架。
 - App 隱私標籤已加（12-14）：裝置 ID、粗略位置、產品互動、廣告資料（第三方廣告）、當機／效能／其他診斷（分析），都不連結身分、不追蹤；年齡分級「廣告」＝是。**1.1 build 22 於 2026-12-14 送審，2026-12-15 通過並發佈（READY_FOR_SALE）。**
+
+## 等級與參考價（1.2，2026-12-18）
+- 資料由 `tools/add_grades.py` 產生（可重跑），寫進 content.json：54 個條目的 `tiers`（入門／中階／高級，美元，首尾相接）、`ladders`（官方分級，低→高，專有名詞不翻譯）、`awards`（World Whiskies Awards、1976 巴黎評審會）、`fx`（依語言換算：zh 32、ja 155、ko 1450、en/es 美元，兩位有效數字）。基礎課與桶型沒有。
+- 價格來源與哪些是編輯估計：`store/PRICE_SOURCES.md`。只有少數酒款有查到報價。
+- 不放 Parker、Wine Spectator 等酒評分數（付費資料、沒授權），提示詞也禁止 AI 寫分數。
+- 酒標辨識多回 `tier`、`official`、`price_low/high`（美元）；等級由 worker `fixGrade` 依估價中位數決定（葡萄酒 25／90、威士忌 70／200），提示詞裡有查證過的錨點價，要偶爾更新。認不出來回 unknown／0，介面不顯示。scan 約 5,100 in＋400 out ≈ US$0.0007。
+- 記錄欄位：`tier`、`official`、`refLow`、`refHigh`（美元）；等級與官方分級可手改，參考價唯讀。

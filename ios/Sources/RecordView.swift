@@ -59,10 +59,10 @@ struct RecordView: View {
     private var fields: [(String, String, Bool, UIKeyboardType)] {
         if n.drink == "whisky" {
             return [("name", "f_name", true, .default), ("producer", "f_producer", true, .default), ("age", "f_age", false, .numberPad), ("abv", "f_abv", false, .decimalPad),
-                    ("country", "f_country", false, .default), ("region", "f_region", false, .default), ("style", "f_style", false, .default), ("cask", "f_cask", false, .default), ("price", "f_price", true, .default)]
+                    ("country", "f_country", false, .default), ("region", "f_region", false, .default), ("style", "f_style", false, .default), ("cask", "f_cask", false, .default), ("official", "f_official", true, .default), ("price", "f_price", true, .default)]
         }
         return [("name", "f_name", true, .default), ("producer", "f_producer", true, .default), ("vintage", "f_vintage", false, .numberPad), ("abv", "f_abv", false, .decimalPad),
-                ("country", "f_country", false, .default), ("region", "f_region", false, .default), ("grape", "f_grape", true, .default), ("price", "f_price", true, .default)]
+                ("country", "f_country", false, .default), ("region", "f_region", false, .default), ("grape", "f_grape", true, .default), ("official", "f_official", true, .default), ("price", "f_price", true, .default)]
     }
 
     var body: some View {
@@ -79,7 +79,7 @@ struct RecordView: View {
                         Text(m).font(.system(size: 13.5)).lineSpacing(4).padding(12).frame(maxWidth: .infinity, alignment: .leading)
                             .background(Theme.accentSoft(n.drink), in: RoundedRectangle(cornerRadius: 14))
                     }
-                    card(1, "step_basic", nil) { basicFields }
+                    card(1, "step_basic", nil) { basicFields; gradeFields }
                     card(2, "step_look", "help_look_\(n.drink)") { swatches }
                     card(3, "step_aroma", "help_aroma_\(n.drink)") { aromas }
                     card(4, "step_structure", "help_structure_\(n.drink)") { sliders }
@@ -197,10 +197,12 @@ struct RecordView: View {
     private func apply(_ r: API.ScanResult) {
         if DRINKS.contains(r.drink) { n.drink = r.drink }
         let map: [(String, String)] = [("name", r.name), ("producer", r.producer), ("vintage", r.vintage), ("age", r.age), ("country", r.country),
-                                       ("region", r.region), ("grape", r.grape), ("style", r.style), ("cask", r.cask), ("abv", r.abv)]
+                                       ("region", r.region), ("grape", r.grape), ("style", r.style), ("cask", r.cask), ("abv", r.abv), ("official", r.official)]
         for (k, v) in map where !v.isEmpty {
             if get(k).isEmpty || aiFields.contains(k) { set(k, v); aiFields.insert(k) }
         }
+        if r.priceLow > 0, r.priceHigh >= r.priceLow { n.refLow = r.priceLow; n.refHigh = r.priceHigh } else { n.refLow = nil; n.refHigh = nil }
+        if TIERS.contains(r.tier), n.tier == nil || aiFields.contains("tier") { n.tier = r.tier; aiFields.insert("tier") }
         let allowed = Set(lib.content.aromaGroups.values.flatMap { $0.flatMap(\.items) })
         let ai = r.aromas.filter { allowed.contains($0) }.prefix(8)
         aiAromas = Set(ai)
@@ -218,7 +220,7 @@ struct RecordView: View {
 
     private static let keys: [String: WritableKeyPath<Note, String>] = [
         "name": \.name, "producer": \.producer, "vintage": \.vintage, "age": \.age, "country": \.country, "region": \.region,
-        "grape": \.grape, "style": \.style, "cask": \.cask, "abv": \.abv, "price": \.price, "place": \.place, "with": \.with, "food": \.food,
+        "grape": \.grape, "style": \.style, "cask": \.cask, "abv": \.abv, "official": \.official, "price": \.price, "place": \.place, "with": \.with, "food": \.food,
     ]
     private func get(_ k: String) -> String { RecordView.keys[k].map { n[keyPath: $0] } ?? "" }
     private func set(_ k: String, _ v: String) { if let kp = RecordView.keys[k] { n[keyPath: kp] = v } }
@@ -272,6 +274,23 @@ struct RecordView: View {
                 HStack(spacing: 10) {
                     ForEach(rows[r].indices, id: \.self) { i in fieldBox(rows[r][i]) }
                 }
+            }
+        }
+    }
+    private var gradeFields: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(lib.ui("f_tier")).font(.system(size: 11.5)).foregroundStyle(Theme.ink3)
+                Spacer()
+                if aiFields.contains("tier") { Text(lib.ui("ai_filled")).font(.system(size: 11, weight: .bold)).foregroundStyle(Theme.gold) }
+            }
+            Seg(items: TIERS.map { ($0, lib.ui("tier_\($0)")) }, value: Binding(get: { n.tier ?? "" }, set: { n.tier = $0; aiFields.remove("tier") }), accent: accent, small: true)
+            if let lo = n.refLow {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(lib.ui("f_ref")).font(.system(size: 11.5)).foregroundStyle(Theme.ink3)
+                    Text(lib.priceRange(lo, n.refHigh)).font(.serif(17))
+                    Text(lib.ui("ref_note")).font(.system(size: 12)).foregroundStyle(Theme.ink3)
+                }.padding(12).frame(maxWidth: .infinity, alignment: .leading).background(Theme.paper2, in: RoundedRectangle(cornerRadius: 12))
             }
         }
     }

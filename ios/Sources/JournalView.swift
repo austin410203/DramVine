@@ -152,13 +152,17 @@ struct NoteDetailView: View {
         let d = n.drink, accent = Theme.accent(d), keys = lib.content.structure[d] ?? []
         let color = lib.content.colors[d]?.first { $0.id == n.color }
         let w = d == "whisky"
-        let meta: [(String, String)] = [
+        let tierText: String = n.tier == nil ? "" : lib.ui("tier_\(n.tier!)")
+        let refText: String = n.refLow == nil ? "" : lib.priceRange(n.refLow!, n.refHigh)
+        let grade: [(String, String)] = [(lib.ui("f_tier"), tierText), (lib.ui("f_official"), n.official), (lib.ui("f_ref"), refText)]
+        let base: [(String, String)] = [
             (lib.ui("f_producer"), n.producer), (lib.ui(w ? "f_age" : "f_vintage"), w ? n.age : n.vintage),
             (lib.ui("f_region"), [n.region, n.country].filter { !$0.isEmpty }.joined(separator: ", ")),
             (lib.ui(w ? "f_style" : "f_grape"), w ? n.style : n.grape), (lib.ui("f_cask"), w ? n.cask : ""),
             (lib.ui("f_abv"), n.abv.isEmpty ? "" : n.abv + "%"), (lib.ui("f_price"), n.price),
             (lib.ui("f_serve"), w && n.serve != nil ? lib.ui("serve_\(n.serve!)") : ""),
-        ].filter { !$0.1.isEmpty }
+        ]
+        let meta: [(String, String)] = (base + grade).filter { !$0.1.isEmpty }
         let ctx: [(String, String)] = [("mappin.and.ellipse", n.place), ("person.2", n.with), ("fork.knife", n.food)].filter { !$0.1.isEmpty }
         return ScrollViewReader { proxy in
         ScrollView {
@@ -190,6 +194,7 @@ struct NoteDetailView: View {
                         }
                     }.padding(.horizontal, 20).padding(.top, 18)
                 }
+                if n.refLow != nil { Text(lib.ui("ref_note")).font(.system(size: 12)).foregroundStyle(Theme.ink3).padding(.horizontal, 22).padding(.top, 8) }
                 if keys.contains(where: { (n.structure[$0] ?? 0) > 0 }) {
                     Block(title: lib.ui("step_structure"), icon: lib.content.icons["step_structure"]) {
                         Radar(labels: keys.map { lib.ui("s_\($0)") }, values: keys.map { n.structure[$0] ?? 0 }, color: accent)

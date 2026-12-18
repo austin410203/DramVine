@@ -7,6 +7,11 @@ let DRINKS = ["wine", "white", "whisky"]
 struct AromaGroup: Decodable, Identifiable { let id: String; let color: String; let items: [String] }
 struct ColorDef: Decodable, Identifiable { let id: String; let hex: String }
 struct SectionDef: Decodable, Identifiable { let id: String; let items: [String] }
+struct TierDef: Decodable, Identifiable { let id: String; let low: Int; let high: Int?; let ex: [String] }
+struct LadderDef: Decodable { let name: String; let steps: [String] }
+struct AwardDef: Decodable { let year: Int; let name: String; let org: String }
+struct FxDef: Decodable { let sym: String; let rate: Double }
+let TIERS = ["entry", "mid", "high"]
 struct EntryDef: Decodable {
     let kind: String
     let drink: String
@@ -17,6 +22,9 @@ struct EntryDef: Decodable {
     let temp: String?
     let stepIcons: [String]?
     let noteIcons: [String]?
+    let tiers: [TierDef]?
+    let ladders: [LadderDef]?
+    let awards: [AwardDef]?
 }
 struct ContentData: Decodable {
     let aromaGroups: [String: [AromaGroup]]
@@ -25,6 +33,7 @@ struct ContentData: Decodable {
     let sections: [String: [SectionDef]]
     let entries: [String: EntryDef]
     let icons: [String: String]
+    let fx: [String: FxDef]
 }
 
 struct HT: Decodable, Hashable { let h: String; let t: String }
@@ -120,6 +129,20 @@ final class Lib: ObservableObject {
     func aroma(_ id: String) -> String { cur?.aromas[id] ?? fb?.aromas[id] ?? id }
     func country(_ c: String) -> String { cur?.countries[c] ?? fb?.countries[c] ?? c }
     func entry(_ id: String) -> EntryText { cur?.entries[id] ?? fb?.entries[id] ?? EntryText(name: id, sub: nil, tagline: nil, intro: nil, notes: nil, steps: nil, pairing: nil, tip: nil) }
+
+    /// 參考價：資料存美元，依語言換成當地幣別的大約數字（兩位有效數字）
+    func money(_ usd: Int) -> String {
+        guard let f = content.fx[lang] ?? content.fx["en"] else { return "US$\(usd)" }
+        let v = Double(usd) * f.rate
+        let step: Double = v < 100 ? 1 : pow(10, floor(log10(v)) - 1)
+        let nf = NumberFormatter(); nf.locale = Locale(identifier: "en_US"); nf.numberStyle = .decimal; nf.maximumFractionDigits = 0
+        let rounded = (v / step).rounded() * step
+        return f.sym + (nf.string(from: NSNumber(value: rounded)) ?? "\(Int(rounded))")
+    }
+    func priceRange(_ a: Int, _ b: Int?) -> String {
+        if let b, b > 0 { return ui("price_about", ["a": money(a), "b": money(b)]) }
+        return ui("price_up", ["a": money(a)])
+    }
 
     func levelKey(_ k: String, _ drink: String) -> String { k == "sweetness" ? "lv_sweetness_\(drink == "whisky" ? "whisky" : "wine")" : "lv_\(k)" }
     func level(_ k: String, _ drink: String, _ v: Int) -> String {

@@ -420,3 +420,31 @@ input[type=range].unset { --p: 0%; }
 .jtoggle input:checked + .sw::after { transform: translateX(16px); }
 .jtoggle b { display: block; font-size: 14px; }
 .jtoggle small { display: block; font-size: 12px; color: var(--ink-3); margin-top: 1px; }
+
+/* 等級與參考價 */
+.tier { display: inline-flex; justify-content: center; min-width: 62px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; border: 1px solid var(--gold); color: var(--ink-2); }
+.tier.t-mid { background: color-mix(in srgb, var(--gold) 22%, transparent); color: var(--ink); }
+.tier.t-high { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tier-row { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.tier-row:first-child { border-top: 0; padding-top: 0; }
+.tier-row b { display: block; font: 700 16px/1.3 var(--serif-zh); }
+.tier-row span:not(.tier) { font-size: 13px; color: var(--ink-3); }
+.fine { margin: 8px 0 0; font-size: 12px; line-height: 1.6; color: var(--ink-3); }
+.fine.pad { margin: 10px 22px 0; padding: 0; }
+.ladder + .ladder { margin-top: 18px; }
+.ladder b { font: 700 15px/1.3 var(--serif-zh); }
+.ladder small { margin-left: 8px; color: var(--ink-3); font-size: 12px; }
+.ladder ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
+.ladder li { width: calc(52% + 48% * var(--k)); padding: 7px 12px; border-radius: 9px; font-size: 13.5px; background: color-mix(in srgb, var(--gold) calc(10% + 28% * var(--k)), transparent); }
+.award { display: grid; grid-template-columns: 46px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.award:first-of-type { border-top: 0; }
+.award em { font: 700 15px/1.4 var(--serif); color: var(--gold); }
+.award b { display: block; font-size: 14.5px; }
+.award span { font-size: 12px; color: var(--ink-3); }
+.grade-f { margin-top: 14px; }
+.grade-f > span { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-3); margin-bottom: 6px; }
+.grade-f em { font-style: normal; font-weight: 700; color: var(--gold); }
+.refp { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--paper-2); }
+.refp span { font-size: 11.5px; color: var(--ink-3); }
+.refp b { display: block; font: 700 17px/1.4 var(--serif-zh); }
+.refp small { font-size: 12px; color: var(--ink-3); }
