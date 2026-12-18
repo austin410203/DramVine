@@ -267,7 +267,7 @@ struct TierBadge: View {
         let high = id == "high"
         Text(Lib.shared.ui("tier_\(id)")).font(.system(size: 12, weight: .bold)).lineLimit(1)
             .foregroundStyle(high ? Color.white : Theme.ink)
-            .padding(.horizontal, 10).padding(.vertical, 5).frame(minWidth: 64)
+            .padding(.horizontal, 10).padding(.vertical, 5).frame(minWidth: 88)
             .background(high ? Theme.accent(drink) : id == "mid" ? Theme.gold.opacity(0.22) : Color.clear, in: Capsule())
             .overlay(Capsule().stroke(high ? Color.clear : Theme.gold))
     }
